@@ -49,7 +49,7 @@
       "additionalProperties": false,
       "properties": {
         "font_file": {
-          "default": "assets\\fonts\\Montserrat-ExtraBold.ttf",
+          "default": "assets/fonts/Montserrat-ExtraBold.ttf",
           "format": "path",
           "title": "Font File",
           "type": "string"
@@ -200,7 +200,7 @@
           "type": "string"
         },
         "fixtures_dir": {
-          "default": "tests\\fixtures\\llm",
+          "default": "tests/fixtures/llm",
           "format": "path",
           "title": "Fixtures Dir",
           "type": "string"
@@ -789,7 +789,7 @@
     "captions": {
       "$ref": "#/$defs/CaptionSettings",
       "default": {
-        "font_file": "assets\\fonts\\Montserrat-ExtraBold.ttf",
+        "font_file": "assets/fonts/Montserrat-ExtraBold.ttf",
         "font_name": "Montserrat ExtraBold",
         "font_size": 84,
         "highlight_bgr": "00E5FF",
@@ -823,7 +823,7 @@
       "type": "boolean"
     },
     "components_file": {
-      "default": "config\\components.yaml",
+      "default": "config/components.yaml",
       "format": "path",
       "title": "Components File",
       "type": "string"
@@ -853,7 +853,7 @@
         "critique_effort": "medium",
         "critique_model": "claude-haiku-5-5",
         "effort": "high",
-        "fixtures_dir": "tests\\fixtures\\llm",
+        "fixtures_dir": "tests/fixtures/llm",
         "ideate_effort": "medium",
         "ideate_model": "claude-sonnet-5-5",
         "max_tokens": 8000,

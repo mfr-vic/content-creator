@@ -349,13 +349,25 @@ SCHEMA_MODELS = {
 
 def _schemas() -> dict[str, str]:
     import importlib  # noqa: PLC0415
+    from pathlib import PurePath  # noqa: PLC0415
+
+    from pydantic.json_schema import GenerateJsonSchema  # noqa: PLC0415
+
+    class PosixDefaults(GenerateJsonSchema):
+        """Write path defaults with / so the schemas are the same on every OS."""
+
+        def encode_default(self, dft: Any) -> Any:
+            return dft.as_posix() if isinstance(dft, PurePath) else super().encode_default(dft)
 
     out = {}
     for name, ref in SCHEMA_MODELS.items():
         mod, _, cls = ref.partition(":")
         model = getattr(importlib.import_module(mod), cls)
         out[f"{name}.schema.json"] = (
-            json.dumps(model.model_json_schema(), indent=2, sort_keys=True) + "\n"
+            json.dumps(
+                model.model_json_schema(schema_generator=PosixDefaults), indent=2, sort_keys=True
+            )
+            + "\n"
         )
     return out
 

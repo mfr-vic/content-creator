@@ -6,9 +6,9 @@ Every threshold the spec labels (proposed) lives here so it can be changed witho
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, ClassVar, Literal
+from typing import Annotated, Any, ClassVar, Literal
 
-from pydantic import AliasChoices, BaseModel, ConfigDict, Field, SecretStr
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, PlainSerializer, SecretStr
 from pydantic_settings import (
     BaseSettings,
     PydanticBaseSettingsSource,
@@ -17,6 +17,8 @@ from pydantic_settings import (
 )
 
 DEFAULT_CONFIG = Path("config/storyforge.yaml")
+# Same JSON on every OS, so exported schemas and config hashes in cache keys match.
+FsPath = Annotated[Path, PlainSerializer(lambda p: p.as_posix(), return_type=str, when_used="json")]
 
 
 class Group(BaseModel):
@@ -36,7 +38,7 @@ class LLMSettings(Group):
     max_tokens: int = 8000
     # Server-side refusal fallback (beta) for models that support it (Opus/Sonnet 5.5).
     refusal_fallback: bool = True
-    fixtures_dir: Path = Path("tests/fixtures/llm")
+    fixtures_dir: FsPath = Path("tests/fixtures/llm")
     record: bool = False  # STORYFORGE_LLM__RECORD=1 writes real responses as fixtures
     ollama_base_url: str = "http://127.0.0.1:11434/v1"
 
@@ -67,7 +69,7 @@ class VisualsSettings(Group):
     routes: list[str] = ["stock_video", "stock_photo", "title_card"]
     stock_video_providers: list[str] = ["pexels", "pixabay"]
     stock_photo_providers: list[str] = ["pexels", "pixabay"]
-    gameplay_dir: Path | None = None  # local free-to-use gameplay clips (spec 9.6a)
+    gameplay_dir: FsPath | None = None  # local free-to-use gameplay clips (spec 9.6a)
     max_download_mb: int = 200
     max_source_duration_s: float = 1800
     search_cache_hours: int = 24
@@ -82,7 +84,7 @@ class CaptionSettings(Group):
     max_chars: int = 18
     max_gap_s: float = 0.6
     font_name: str = "Montserrat ExtraBold"
-    font_file: Path = Path("assets/fonts/Montserrat-ExtraBold.ttf")
+    font_file: FsPath = Path("assets/fonts/Montserrat-ExtraBold.ttf")
     font_size: int = 84
     outline: int = 6
     shadow: int = 2
@@ -106,7 +108,7 @@ class AudioSettings(Group):
     true_peak_db: float = -1.5
     lra: float = 11.0
     tolerance_lu: float = 1.0  # proposed
-    music_dir: Path | None = None
+    music_dir: FsPath | None = None
     music_gain_db: float = -15.0  # proposed: bed 12-18 dB below the voice
 
 
@@ -163,7 +165,7 @@ class PublishSettings(Group):
     disclosure_default: bool = True
     category_id: str = "22"  # placeholder; look it up with videoCategories.list
     max_uploads_per_day: int = 3
-    oauth_client_file: Path | None = None
+    oauth_client_file: FsPath | None = None
 
 
 class Settings(BaseSettings):
@@ -178,14 +180,14 @@ class Settings(BaseSettings):
     _yaml_path: ClassVar[Path] = DEFAULT_CONFIG
 
     commercial: bool = False
-    runs_dir: Path = Path("runs")
+    runs_dir: FsPath = Path("runs")
     max_parallel: int = 2
     max_cost_usd: float = 2.0
     tool_timeout_s: float = 900.0
-    principles_dir: Path = Path("principles")
-    prompts_dir: Path = Path("prompts")
-    components_file: Path = Path("config/components.yaml")
-    cas_dir: Path | None = None  # cross-run cache; None = platformdirs user cache
+    principles_dir: FsPath = Path("principles")
+    prompts_dir: FsPath = Path("prompts")
+    components_file: FsPath = Path("config/components.yaml")
+    cas_dir: FsPath | None = None  # cross-run cache; None = platformdirs user cache
 
     llm: LLMSettings = LLMSettings()
     tts: TTSSettings = TTSSettings()

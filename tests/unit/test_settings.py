@@ -33,3 +33,11 @@ def test_slice_returns_dotted_keys() -> None:
     sl = s.slice(["tts.engine", "critique"])
     assert sl["tts.engine"] == "fake"
     assert sl["critique"]["judge_samples"] == 1
+
+
+def test_paths_dump_with_forward_slashes() -> None:
+    # Config slices feed cache keys: the same config must hash the same on every OS.
+    s = load_settings(Path("tests/fixtures/config_smoke.yaml"))
+    dumped = s.model_dump(mode="json")
+    assert dumped["components_file"] == "config/components.yaml"
+    assert "\\" not in str(dumped)

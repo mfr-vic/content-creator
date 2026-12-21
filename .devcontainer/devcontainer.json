@@ -13,8 +13,7 @@
   "customizations": {
     "vscode": {
       "extensions": ["ms-python.python", "ms-python.vscode-pylance", "ms-python.debugpy",
-                     "charliermarsh.ruff", "tamasfe.even-better-toml", "redhat.vscode-yaml",
-                     "anthropic.claude-code"],
+                     "charliermarsh.ruff", "tamasfe.even-better-toml", "redhat.vscode-yaml"],
       "settings": { "python.defaultInterpreterPath": "/home/vscode/.venvs/storyforge/bin/python" }
     }
   }

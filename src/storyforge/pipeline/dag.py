@@ -1,4 +1,4 @@
-"""The hand-written orchestrator (spec section 6).
+"""The pipeline orchestrator.
 
 An ordered list of nine stages, each cached by a SHA-256 key over canonical inputs. The
 manifest is the only state store. Each stage writes into ``NN_stage.tmp-<pid>/``, which is

@@ -1,4 +1,4 @@
-"""Parsers for ffmpeg's loudnorm JSON and ebur128 summary (spec section 10)."""
+"""Parsers for ffmpeg's loudnorm JSON and ebur128 summary."""
 
 from __future__ import annotations
 

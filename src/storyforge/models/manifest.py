@@ -1,4 +1,4 @@
-"""Run manifest: the single source of truth for run state (spec section 5)."""
+"""Run manifest: the single source of truth for run state."""
 
 from __future__ import annotations
 

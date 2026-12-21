@@ -4,7 +4,7 @@ lineage: null
 description: Short, direct, second-person sentences in everyday words.
 hard_rules:
   - second_person_throughout
-  - no_word_over_three_syllables   # topic words exempt; the spec's two-syllable example proved unsatisfiable for most topics
+  - no_word_over_three_syllables   # topic words exempt; a two-syllable limit is unsatisfiable for most topics
 soft_targets:
   mean_sentence_length: {target: 9, tolerance: 3}
   question_rate: {target: 0.1, tolerance: 0.1}

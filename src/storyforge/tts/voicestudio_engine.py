@@ -1,4 +1,4 @@
-"""VoiceStudio over HTTP, unmodified (spec section 9.2). Phase 10.
+"""VoiceStudio over HTTP, unmodified.
 
 The app is AGPL-3.0-only: storyforge calls it over HTTP and copies none of its source. Its
 default OmniVoice weights are CC-BY-NC, which the licence gate refuses in commercial mode.

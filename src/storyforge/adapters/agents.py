@@ -1,9 +1,9 @@
 """Shared pieces of the agent-skill adapters (gbro, lemo-opuscar, onetake).
 
-These adapters are boundaries only in this version: ``prepare()`` reports why the route is
-not usable, so the router falls through. The contract, the registry entries and the gate
-behaviour are in place; ``author()`` would call the Claude Agent SDK as in spec 9.3, inside a
-dedicated HOME and a per-shot working folder, with a wall-clock timeout and max_budget_usd.
+These adapters are boundaries only: ``prepare()`` reports why the route is not usable, so the
+router falls through. The contract, the registry entries and the gate behaviour are in place;
+``author()`` would call the Claude Agent SDK inside a dedicated HOME and a per-shot working
+folder, with a wall-clock timeout and max_budget_usd.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ class AgentSkillRoute:
             import claude_agent_sdk  # noqa: F401, PLC0415
         except ImportError:
             return "claude-agent-sdk is not installed (uv sync --extra agent)"
-        return f"{self.skill}: adapter boundary only in this version; {self.install_hint}"
+        return f"{self.skill}: adapter not available yet; {self.install_hint}"
 
     def available(self, ctx: StageContext) -> str | None:
         return self.prepare(ctx)

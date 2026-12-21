@@ -12,7 +12,7 @@ dist/
 build/
 *.egg-info/
 
-# Secrets: never commit (spec section 13)
+# Secrets: never commit
 .env
 .env.*
 !.env.example
@@ -27,8 +27,6 @@ tests/_artifacts/
 evals/runs/
 licences.json
 
-# Local agent memory that would shadow AGENTS.md
-CLAUDE.local.md
 
 # Editors and OS
 .idea/

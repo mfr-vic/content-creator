@@ -1,4 +1,4 @@
-"""Versioned Jinja2 prompt files with front matter (spec section 6, prompt files).
+"""Versioned Jinja2 prompt files with front matter.
 
 ``prompts/<stage>/<name>.v<N>.j2``, never edited after release: a change creates the next
 version file. Front matter sits in a leading ``{#--- ... ---#}`` comment.

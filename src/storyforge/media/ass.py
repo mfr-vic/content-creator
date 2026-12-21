@@ -1,4 +1,4 @@
-"""ASS caption generation from word timings (spec section 10, captions).
+"""ASS caption generation from word timings.
 
 ``engage`` mode: 2-5 word chunks, one event per word with the active word popped, each
 word's event extended to the next word's start so nothing flickers. ``signal`` mode: only

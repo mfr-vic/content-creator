@@ -1,4 +1,4 @@
-"""gbro-collage-broll (spec 9.6): one halftone collage clip per line, 720x1280, 24 fps, 5 s.
+"""gbro-collage-broll: one halftone collage clip per line, 720x1280, 24 fps, 5 s.
 
 Gate 1 (metaphor) is meant to be an LLM call recorded as a Decision; gate 2 needs a still from
 an image generator or a human; gate 3 runs ``scripts/generate_video.py`` with

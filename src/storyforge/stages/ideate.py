@@ -1,4 +1,4 @@
-"""Stage 1: ideate. Generate many angles, score them, choose one (spec section 7).
+"""Stage 1: ideate. Generate many angles, score them, choose one.
 
 Generate-then-select: directions are stratified first, each direction is generated in its
 own call with no shared context, operators (combine, remote association, constraint,

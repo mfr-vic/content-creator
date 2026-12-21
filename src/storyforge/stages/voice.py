@@ -1,6 +1,6 @@
 """Stage 4: voice. Synthesise each line, keep word times valid, normalise once.
 
-Order (spec section 7, stage 4): synthesise per line; trim leading and trailing silence and
+Order: synthesise per line; trim leading and trailing silence and
 subtract the samples removed from the front from every word time; concatenate with silences
 of known length while adding the running offset; run two-pass linear loudnorm on the whole
 narration (a constant gain, so times do not move); write and validate ``timings.json``.

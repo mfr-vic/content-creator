@@ -1,9 +1,9 @@
-# Licence overrides for the Python dependency check (spec section 4).
+# Licence overrides for the Python dependency check.
 # PyPI metadata is inconsistent, so a package whose licence field is empty or free text gets
 # its SPDX id here after a person has read the package's licence file. Record the date.
-# Built from `pip-licenses --format=json` on 2026-12-21 (dev + licence groups, no extras).
+# Built from `pip-licenses --format=json` (dev + licence groups, no extras).
 overrides: {}
-  # example: jinja2: BSD-3-Clause   # LICENSE.txt read 2026-12-21
+  # example: jinja2: BSD-3-Clause   # LICENSE.txt read YYYY-MM-DD
 
 # Development tooling that storyforge never imports and never ships with a video.
 # Reported as a warning, not judged by the commercial rule.

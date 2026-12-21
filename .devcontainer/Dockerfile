@@ -1,4 +1,4 @@
-# Image tags are indicative (spec section 2); run `ffmpeg -version` after the first build.
+# Image tags are indicative; run `ffmpeg -version` after the first build.
 FROM mcr.microsoft.com/devcontainers/base:bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

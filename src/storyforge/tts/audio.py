@@ -1,7 +1,7 @@
 """Pure-Python int16 mono WAV helpers: read, write, trim, pad, concatenate.
 
 Trimming happens on samples so the front offset is exact and can be subtracted from every
-word time (spec section 7, stage 4, step 2).
+word time.
 """
 
 from __future__ import annotations

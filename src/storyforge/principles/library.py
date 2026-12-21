@@ -1,4 +1,4 @@
-"""Loader for the principles library under ``principles/`` (spec section 8).
+"""Loader for the principles library under ``principles/``.
 
 Each rule has an id, a label (F = study finding, P = proposed default, L = practitioner
 lore), a source, a check and a severity. No rule labelled P or L may be described as

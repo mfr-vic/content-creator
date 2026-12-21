@@ -1,4 +1,4 @@
-"""AI-disclosure record and per-platform metadata limits (spec section 11).
+"""AI-disclosure record and per-platform metadata limits.
 
 Default (proposed): the disclosure flag is true whenever a synthetic voice or a generative
 visual is used. YouTube takes ``status.containsSyntheticMedia`` by API; TikTok's ``is_aigc``

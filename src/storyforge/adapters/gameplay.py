@@ -1,4 +1,4 @@
-"""Free-to-use gameplay clips from a local folder (spec 9.6a).
+"""Free-to-use gameplay clips from a local folder.
 
 Each clip needs a sidecar ``<clip>.licence.yaml`` with ``source_url``, ``uploader_terms`` and
 ``checked_on``; clips without one are skipped. The component is non-commercial in the registry

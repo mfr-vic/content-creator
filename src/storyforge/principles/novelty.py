@@ -1,10 +1,10 @@
-"""Novelty and pool diversity (spec section 7, stage 1 scores).
+"""Novelty and pool diversity.
 
-The research names no embedding model, so the default embedder is a deterministic hashed
-bag of words and bigrams: cheap, reproducible, and good enough to catch near-duplicates.
-It is a placeholder to calibrate against human ratings; swap in a real embedding model
-through the :class:`Embedder` protocol. Embedding distance rewards nonsense, so novelty
-never passes an idea without the usefulness judge.
+The default embedder is a deterministic hashed bag of words and bigrams: cheap,
+reproducible, and good enough to catch near-duplicates. It is a placeholder to calibrate
+against human ratings; swap in a real embedding model through the :class:`Embedder`
+protocol. Embedding distance rewards nonsense, so novelty never passes an idea without the
+usefulness judge.
 """
 
 from __future__ import annotations

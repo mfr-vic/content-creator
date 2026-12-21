@@ -1,4 +1,4 @@
-"""Atomic file writes: a crash leaves the old file or nothing (spec section 6)."""
+"""Atomic file writes: a crash leaves the old file or nothing."""
 
 from __future__ import annotations
 

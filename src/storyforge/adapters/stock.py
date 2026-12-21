@@ -1,4 +1,4 @@
-"""Stock footage and photos from Pexels and Pixabay (spec 9.7).
+"""Stock footage and photos from Pexels and Pixabay.
 
 Rules: cache every search for ``visuals.search_cache_hours``; download only the file used;
 cache downloads by URL hash in the cross-run cache; store the provider's licence name per
@@ -303,7 +303,7 @@ class StockRoute:
             "creator_url": c.creator_url,
             "license_name": lic_name,
             "license_url": lic_url,
-            "license_checked_at": "2026-12-21",
+            "license_checked_at": now.date().isoformat(),
             "attribution_required": False,
             "attribution_text": f"{'Video' if c.kind == 'video' else 'Photo'} by "
             f"{c.creator_name} on {c.provider.title()}",

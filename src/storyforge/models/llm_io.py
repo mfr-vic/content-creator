@@ -2,7 +2,7 @@
 
 Kept small and separate from the storage models: constrained decoding may not enforce
 numeric bounds, so these carry no ``ge``/``le`` constraints and every value is validated
-again (clamped or rejected) after parsing (spec section 5).
+again (clamped or rejected) after parsing.
 """
 
 from __future__ import annotations

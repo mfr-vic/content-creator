@@ -1,4 +1,4 @@
-"""Variation budget: reuse caps over a rolling window of past runs (spec section 7, stage 1).
+"""Variation budget: reuse caps over a rolling window of past runs.
 
 Guards against the templated, mass-produced pattern that YouTube, TikTok and Instagram
 rules describe. Over-budget options are removed before selection, and the window state is

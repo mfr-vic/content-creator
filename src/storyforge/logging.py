@@ -1,4 +1,4 @@
-"""structlog setup: JSON lines per stage plus a console renderer (spec section 14).
+"""structlog setup: JSON lines per stage plus a console renderer.
 
 Event names are dotted and past tense: ``stage.started``, ``stage.cached``,
 ``llm.call.finished``, ``licence.gate.refused`` and so on.
@@ -24,7 +24,9 @@ def _is_secret_key(name: str) -> bool:
     return bool(SECRET_KEY.search(name)) and not SAFE_KEY.search(name)
 
 
-SECRET_VALUE = re.compile(r"(sk-ant-[A-Za-z0-9_\-]{8,}|Bearer\s+[A-Za-z0-9._\-]{8,})")
+SECRET_VALUE = re.compile(
+    r"(sk-ant-[A-Za-z0-9_\-]{8,}|Bearer\s+[A-Za-z0-9._\-]{8,}|(?<=[?&]key=)[^&'\"\s]+)"
+)
 
 
 def _scrub(value: Any) -> Any:

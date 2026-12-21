@@ -1,4 +1,4 @@
-"""Stage cache keys (spec section 6, caching and resumability).
+"""Stage cache keys.
 
 Hash file contents, never paths or mtimes; include only the config keys a stage reads;
 include upstream keys and upstream output hashes so invalidation cascades, including after

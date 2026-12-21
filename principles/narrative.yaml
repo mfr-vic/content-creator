@@ -1,28 +1,28 @@
-# Cross-template and style rules (spec section 8). All proposed unless labelled otherwise.
+# Cross-template and style rules. All proposed unless labelled otherwise.
 rules:
   - id: script.duration_estimate
     label: P
-    source: proposed default (spec section 7, stage 2)
+    source: proposed default
     statement: >-
       Estimated spoken duration (word count at the configured words per minute) is within
-      tolerance of the brief's target. The spec gives no words-per-minute figure; it is config.
+      tolerance of the brief's target. The words-per-minute figure is config.
     check: {kind: deterministic}
     severity: reject
   - id: causal.but_so
     label: L
-    source: practitioner heuristic (spec section 8)
+    source: practitioner heuristic
     statement: Each beat links to the previous one with "so" or "but", never "and then".
     check: {kind: deterministic}
     severity: warn
   - id: chekhov.loose_element
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: Every named entity in the first half recurs or is paid off (in words or visual intent) later.
     check: {kind: deterministic}
     severity: warn
   - id: chekhov.setup_before_payoff
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: Any named entity essential to the payoff appeared before it.
     check: {kind: deterministic}
     severity: reject
@@ -36,7 +36,7 @@ rules:
     severity: warn
   - id: defamiliarize.banned_words
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: When the operator is on, describe X without its usual name or its most associated words.
     check: {kind: deterministic}
     severity: reject

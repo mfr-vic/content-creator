@@ -1,4 +1,4 @@
-"""Emotional-arc matching (spec section 8, Reagan et al.).
+"""Emotional-arc matching (Reagan et al.).
 
 Per-beat valence is mean-centred and correlated with six template shapes; the best match
 labels the arc. No Fourier smoothing (``emo.no_fourier``): it assumes periodicity.

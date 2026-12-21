@@ -1,4 +1,4 @@
-"""Pure ffmpeg command builders (spec section 10). Each returns ``list[str]`` and never
+"""Pure ffmpeg command builders. Each returns ``list[str]`` and never
 touches the filesystem, so it can be golden-tested. Paths are passed as given, usually
 relative to the stage directory the command runs in.
 

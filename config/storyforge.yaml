@@ -29,7 +29,7 @@ tts:
   aligner: native             # native | faster-whisper | ctc (research only)
 
 script:
-  words_per_minute: 155       # open question in the spec
+  words_per_minute: 155       # proposed
   duration_tolerance: 0.25
   default_platform: youtube_shorts
   default_duration_s: 45

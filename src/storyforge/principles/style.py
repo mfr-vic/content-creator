@@ -1,4 +1,4 @@
-"""Style cards: hard rules (boolean, Oulipo-like) and measured soft targets (spec 8)."""
+"""Style cards: hard rules (boolean, Oulipo-like) and measured soft targets."""
 
 from __future__ import annotations
 

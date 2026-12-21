@@ -3,7 +3,7 @@
 Every scene is encoded video-only to one identical intermediate format, so the concat demuxer
 can join them with stream copy. Scene lengths are quantised to whole frames from the shot
 boundaries, so the joined video never drifts from the narration. ffmpeg failures are not
-retried; the stderr log path goes into the manifest error (spec 7, stage 7).
+retried; the stderr log path goes into the manifest error.
 """
 
 from __future__ import annotations

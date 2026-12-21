@@ -1,4 +1,4 @@
-"""The one helper every external tool runs through (spec section 6, subprocess handling).
+"""The one helper every external tool runs through.
 
 argv list only, never a shell string; a new process group; output streamed to a log
 file; a timeout that kills the whole group. On POSIX the group is killed with

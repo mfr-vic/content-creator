@@ -1,4 +1,4 @@
-# Hooks and payoff (spec section 8). Labels: F = study finding, P = proposed default,
+# Hooks and payoff. Labels: F = study finding, P = proposed default,
 # L = practitioner lore. Only F items are evidence; none of these predicts views.
 # Kang et al. 2009 and Banerjee & Urminsky 2021 are trivia and headline results, used as weak priors.
 rules:
@@ -35,31 +35,31 @@ rules:
     severity: log
   - id: hook.resolvable
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: The question has an answer the script can state in one sentence within the runtime.
     check: {kind: llm_judge, prompt: critique/hook_judge}
     severity: log
   - id: hook.rubric_total
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: Sum of the five hook items, 0 to 10; passes at 7.
     check: {kind: llm_judge, prompt: critique/hook_judge, params: {pass: 7}}
     severity: reject
   - id: payoff.answers_question
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: An NLI or LLM judge confirms payoff_sentence answers hook_question.
     check: {kind: llm_judge, prompt: critique/payoff_nli}
     severity: reject
   - id: payoff.verbatim
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: The payoff span exists verbatim in the narration.
     check: {kind: deterministic}
     severity: reject
   - id: payoff.position
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: The payoff sits in the final 40% of runtime for story formats, and before the last 2 seconds.
     check: {kind: deterministic}
     severity: warn

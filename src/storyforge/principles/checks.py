@@ -1,4 +1,4 @@
-"""Rule evaluators for the critique stage (spec section 8).
+"""Rule evaluators for the critique stage.
 
 Layer 1 (deterministic) and layer 2 (descriptors) are pure functions of the script. Layer 3
 reads the LLM judge outputs collected by the critique stage. Every rule whose check kind is

@@ -13,7 +13,7 @@ rules:
     severity: warn
   - id: mm.elements_per_shot
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: At most 3 distinct on-screen elements per shot.
     check: {kind: manual, params: {stage: verify}}
     severity: warn
@@ -31,7 +31,7 @@ rules:
     severity: warn
   - id: mm.caption_chunks
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: Default captions are 2 to 5 word chunks synchronised word by word; a full caption file is kept.
     check: {kind: doc}
     severity: config

@@ -1,4 +1,4 @@
-"""TikTok: a manual checklist (spec 11). Unaudited Direct Post forces private posts on a
+"""TikTok: a manual checklist. Unaudited Direct Post forces private posts on a
 private account, and the audit guidelines reject tools that post to your own accounts, so the
 default is that a person uploads the approved file in the app."""
 

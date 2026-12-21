@@ -1,4 +1,4 @@
-# Creativity rules, evaluated in the ideate stage (spec sections 7 and 8).
+# Creativity rules, evaluated in the ideate stage.
 # Semantic distance and human creativity ratings correlated only about .52 to .55 in one
 # comparison (Koivisto & Grassini 2023): the automatic scores are proxies, not creativity.
 rules:
@@ -10,7 +10,7 @@ rules:
     severity: reject
   - id: create.novelty_min
     label: P
-    source: proposed default (spec section 7, stage 1)
+    source: proposed default
     statement: >-
       Idea novelty (1 minus max cosine similarity to the archive and to a default idea from a
       plain prompt) is at least 0.25 against the default idea, calibrated per embedding model.
@@ -18,7 +18,7 @@ rules:
     severity: reject
   - id: create.pool_min_distance
     label: P
-    source: proposed default (spec section 7, stage 1)
+    source: proposed default
     statement: No two candidates within cosine distance 0.15; near-duplicates are dropped.
     check: {kind: ideate, params: {min_distance: 0.15}}
     severity: warn

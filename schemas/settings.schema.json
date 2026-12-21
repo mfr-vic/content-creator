@@ -327,7 +327,7 @@
     },
     "SafeZone": {
       "additionalProperties": false,
-      "description": "Proposed default box (1080x1920 coordinates) from third-party estimates (spec 11).",
+      "description": "Proposed default box (1080x1920 coordinates) from third-party estimates.",
       "properties": {
         "bottom": {
           "default": 1500,

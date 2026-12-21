@@ -1,4 +1,4 @@
-"""Direct Anthropic adapter (spec section 6).
+"""Direct Anthropic adapter.
 
 Structured output goes through ``messages.parse(output_format=Model)``. Adaptive thinking
 is on and effort is set explicitly (Opus 5.5 and Haiku 5.5 default to ``medium``).

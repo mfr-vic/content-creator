@@ -1,4 +1,4 @@
-"""LLM provider protocol (spec section 6, LLM provider layer)."""
+"""LLM provider protocol."""
 
 from __future__ import annotations
 

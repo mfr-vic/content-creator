@@ -1,4 +1,4 @@
-"""Kokoro-82M, the default narrator (spec section 9.1). Optional extra: ``tts-kokoro``.
+"""Kokoro-82M, the default narrator. Optional extra: ``tts-kokoro``.
 
 English (``lang_code`` a or b) yields word timestamps in ``result.tokens``; timestamps are
 relative to each Result's audio, so the running sample offset is added. Punctuation tokens
@@ -26,9 +26,7 @@ class KokoroEngine:
             import torch  # noqa: PLC0415
 
             if not hasattr(torch.jit, "script"):
-                # shortcut: misaki's curated-transformers 0.1 still decorates with
-                # torch.jit.script, removed in torch 2.16; it was only a speed-up, so a no-op
-                # is safe. Drop once misaki stops pulling curated-transformers.
+                # misaki still applies torch.jit.script (a speed-up only), gone in torch 2.16.
                 torch.jit.script = lambda obj=None, *_a, **_k: obj  # type: ignore[attr-defined]
             import kokoro  # noqa: PLC0415
             from kokoro import KPipeline  # noqa: PLC0415

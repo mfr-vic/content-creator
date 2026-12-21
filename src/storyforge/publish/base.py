@@ -1,4 +1,4 @@
-"""Publisher interface (spec 11, proposed): prepare, upload, status."""
+"""Publisher interface: prepare, upload, status."""
 
 from __future__ import annotations
 

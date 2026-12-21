@@ -1,6 +1,6 @@
 """Stage 0: prepare. Topic in, brief with facts and sources out. No brief, no script.
 
-Sources are user-supplied files (``--source``) for now; the spec leaves the fetcher open.
+Sources are user-supplied files (``--source``).
 Every source is sanitised, stored by hash with ``trust: untrusted``, and passed to the LLM
 inside an ``untrusted_research`` block with no tools.
 """

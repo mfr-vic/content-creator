@@ -1,6 +1,6 @@
-"""Word timing for engines without native timestamps (spec section 9.2).
+"""Word timing for engines without native timestamps.
 
-``reconcile`` implements the proposed algorithm for ASR output: normalise display and
+``reconcile`` handles ASR output: normalise display and
 recognised tokens the same way, align them with ``difflib.SequenceMatcher``, give matched
 tokens the recognised times, share each unmatched run between its two anchors in proportion
 to character count, enforce monotonic times and a 60 ms minimum, and report the match ratio.

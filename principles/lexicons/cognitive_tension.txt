@@ -1,4 +1,4 @@
-# seeded from the spec; approximates LIWC cognitive processes
+# approximates LIWC cognitive processes
 think
 know
 because

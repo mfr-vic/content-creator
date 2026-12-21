@@ -1,6 +1,7 @@
-"""Settings: init args > environment > .env > YAML file > secrets dir (spec section 4).
+"""Settings: init args > environment > .env > YAML file > secrets dir.
 
-Every threshold the spec labels (proposed) lives here so it can be changed without code.
+Thresholds marked "proposed" are conventions with no source; they live here so they can be
+changed without code.
 """
 
 from __future__ import annotations
@@ -69,7 +70,7 @@ class VisualsSettings(Group):
     routes: list[str] = ["stock_video", "stock_photo", "title_card"]
     stock_video_providers: list[str] = ["pexels", "pixabay"]
     stock_photo_providers: list[str] = ["pexels", "pixabay"]
-    gameplay_dir: FsPath | None = None  # local free-to-use gameplay clips (spec 9.6a)
+    gameplay_dir: FsPath | None = None  # local free-to-use gameplay clips
     max_download_mb: int = 200
     max_source_duration_s: float = 1800
     search_cache_hours: int = 24
@@ -95,7 +96,7 @@ class CaptionSettings(Group):
 
 
 class SafeZone(Group):
-    """Proposed default box (1080x1920 coordinates) from third-party estimates (spec 11)."""
+    """Proposed default box (1080x1920 coordinates) from third-party estimates."""
 
     top: int = 260
     bottom: int = 1500
@@ -138,7 +139,7 @@ class IdeateSettings(Group):
 
 
 class ScriptSettings(Group):
-    words_per_minute: float = 155.0  # open question in the spec; configurable
+    words_per_minute: float = 155.0  # proposed
     duration_tolerance: float = 0.25
     default_audience: str = "curious general audience, 18-45"
     default_platform: Literal["youtube_shorts", "tiktok", "reels"] = "youtube_shorts"
@@ -146,7 +147,7 @@ class ScriptSettings(Group):
 
 
 class CritiqueSettings(Group):
-    max_rounds: int = 2  # open question in the spec; configurable
+    max_rounds: int = 2  # proposed
     judge_samples: int = 3
     hook_pass: float = 7.0
 

@@ -1,4 +1,4 @@
-"""Stage 2: script. Beat sheet from the template, then narration lines (spec section 7).
+"""Stage 2: script. Beat sheet from the template, then narration lines.
 
 Checks here are structural only: schema valid, every line belongs to a beat, estimated
 spoken duration within tolerance, payoff sentence present verbatim. One redraft with the

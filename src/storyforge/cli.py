@@ -1,4 +1,4 @@
-"""``storyforge`` command line (spec section 6).
+"""``storyforge`` command line.
 
 Exit codes: 0 success, 1 stage failure, 2 usage error, 3 licence gate refused,
 4 approval missing, 5 external tool missing.

@@ -1,4 +1,4 @@
-"""Manifest load/save with forward-only migrations (spec section 5, migration rules).
+"""Manifest load/save with forward-only migrations.
 
 Bump ``schema_version`` on any removal, rename or type change. Migrations are pure
 dict-to-dict functions with one golden fixture each; the old file is copied to

@@ -1,4 +1,4 @@
-# Narrative templates (spec section 8). Runtime shares are proposed defaults. Summaries of
+# Narrative templates. Runtime shares are proposed defaults. Summaries of
 # the primary texts are from memory and three rely on encyclopedia pages; add page-level
 # citations before publishing anything about them. The first beat of every template carries
 # the hook function. ``story: false`` marks explainer shapes (tension peaks last).
@@ -93,7 +93,7 @@ templates:
       - {name: return_and_pass, function: turn, share: 0.20}
       - {name: payoff, function: payoff, share: 0.20}
   - id: explainer
-    source: proposed (spec section 8, arc.tension_peak non-fiction shape)
+    source: proposed
     from_memory: false
     check: tension peaks in the last segment
     story: false
@@ -106,7 +106,7 @@ templates:
 rules:
   - id: template.beats_covered
     label: P
-    source: proposed default (spec section 7, stage 2 structural checks)
+    source: proposed default
     statement: Every line belongs to a beat, lines follow template order, and every beat is narrated.
     check: {kind: deterministic}
     severity: reject
@@ -119,7 +119,7 @@ rules:
     applies_when: {template: in_medias_res}
   - id: template.overlap
     label: P
-    source: proposed default (spec section 8)
+    source: proposed default
     statement: Pairwise beat-function overlap between templates in use stays low, so variants are distinguishable.
     check: {kind: manual}
     severity: log

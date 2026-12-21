@@ -1,4 +1,4 @@
-"""YouTube upload with ``videos.insert`` (spec 11). Optional extra: ``upload``.
+"""YouTube upload with ``videos.insert``. Optional extra: ``upload``.
 
 ``privacyStatus`` is always sent explicitly (omitted, it defaults to public). The OAuth
 refresh token is kept in the OS keyring, never in the run directory. The resumable upload is
@@ -52,7 +52,7 @@ def credentials(client_file: Path | None) -> Any:  # pragma: no cover - needs a 
     except ImportError as e:
         raise RuntimeError("YouTube upload needs the upload extra: uv sync --extra upload") from e
     stored = keyring.get_password(KEYRING_SERVICE, "token")
-    creds = Credentials.from_authorized_user_info(json.loads(stored), SCOPES) if stored else None
+    creds = Credentials.from_authorized_user_info(json.loads(stored), SCOPES) if stored else None  # type: ignore[no-untyped-call,unused-ignore]
     if creds and creds.expired and creds.refresh_token:
         creds.refresh(Request())
     if not creds or not creds.valid:

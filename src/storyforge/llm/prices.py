@@ -1,4 +1,4 @@
-"""Cost from API-reported usage with a dated price table (spec section 14)."""
+"""Cost from API-reported usage with a dated price table."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Analytics read-back (spec 11): one ``metrics.jsonl`` record per video, platform and pull.
+"""Analytics read-back: one ``metrics.jsonl`` record per video, platform and pull.
 
 Only the YouTube retention pull is automated; TikTok's Display API has counts only and
 Instagram insights need a Business account, so those records are entered by hand.

@@ -1,5 +1,5 @@
 """Stage-facing LLM client: renders prompts, guards cost, stores requests and responses,
-and returns a :class:`LLMCallRecord` for the manifest (spec sections 6 and 14).
+and returns a :class:`LLMCallRecord` for the manifest.
 
 A succeeded LLM stage is not resampled on rerun; replay comes from the stage cache and
 audit from ``runs/<id>/llm/<call_id>.{request,response}.json``.

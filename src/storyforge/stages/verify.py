@@ -1,7 +1,7 @@
 """Stage 6: verify. Stop the run before the final encode if a component is wrong.
 
-Checks follow spec 7, stage 6. Labels say how much weight a check carries: facts and rules
-block; proposed thresholds, lore and third-party figures warn unless stated otherwise.
+Labels say how much weight a check carries: facts and rules block; proposed thresholds,
+lore and third-party figures warn unless stated otherwise.
 """
 
 from __future__ import annotations

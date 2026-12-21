@@ -1,4 +1,4 @@
-"""Instagram Reels: a manual checklist (spec 11). The Graph API has no AI-disclosure field, so
+"""Instagram Reels: a manual checklist. The Graph API has no AI-disclosure field, so
 the "AI info" label must be added in the app; posting by hand is the default."""
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
 
 A router tries the configured routes in order for each shot and falls through on failure.
 Cuts sit on the first spoken word of a line, so hard changes land at line and beat boundaries
-(spec 7, stage 5; Magliano & Zacks 2011). Scenes are rendered in assemble; this stage chooses
+(Magliano & Zacks 2011). Scenes are rendered in assemble; this stage chooses
 and fetches sources, then checks every downloaded clip with ffprobe.
 """
 
@@ -26,7 +26,7 @@ from storyforge.pipeline.context import StageContext, StageFailedError
 from storyforge.principles.text import lower_words
 from storyforge.tts.audio import wav_duration
 
-MIN_SHOT_S = 1.2  # proposed: a line shorter than this joins the previous shot in its beat
+MIN_SHOT_S = 1.2  # a line shorter than this joins the previous shot in its beat
 STOP = frozenset(
     """a an the and or but so of to in on at for with from by as is are was were
 be been it its this that these those you your we our they their he she his her i me my not no

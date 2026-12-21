@@ -1,4 +1,4 @@
-"""Deterministic hashing helpers (spec section 6, determinism rules)."""
+"""Deterministic hashing helpers."""
 
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 """Small, dependency-free text measures used by the checkers.
 
-These approximate what the spec asks of spaCy and LIWC with closed word lists, so every
-number they produce is indicative. The lists live in ``principles/lexicons/`` and are
+These approximate spaCy and LIWC measures with closed word lists, so every number they
+produce is indicative. The lists live in ``principles/lexicons/`` and are
 versioned with the rules that use them.
 """
 

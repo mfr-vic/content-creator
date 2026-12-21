@@ -1,4 +1,4 @@
-"""Licence gate (spec section 4, gate rules).
+"""Licence gate.
 
 1. Every component referenced by the resolved configuration must exist in the registry.
 2. In commercial mode, any enabled component with ``commercial_use: false``,

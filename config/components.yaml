@@ -1,4 +1,4 @@
-# Licence registry for the gate (spec section 4). A reading of licence files, not legal advice.
+# Licence registry for the gate. A reading of licence files, not legal advice.
 # verified_on: null means unverified, and the gate treats it as NOT cleared in commercial mode.
 schema_version: 1
 components:
@@ -31,7 +31,7 @@ components:
     verified_on: 2026-12-21
   espeak-ng:
     kind: system_tool
-    licence: GPL-3.0                 # COPYING in espeak-ng/espeak-ng, read 2026-12-21
+    licence: GPL-3.0                 # COPYING in espeak-ng/espeak-ng
     commercial_use: true             # invoked as a separate process, not linked or redistributed
     source: https://github.com/espeak-ng/espeak-ng/blob/master/COPYING
     verified_on: 2026-12-21
@@ -101,7 +101,7 @@ components:
     kind: stock_provider
     licence: uploader-label           # "free to use" is the uploader's label, not a licence
     commercial_use: false             # keep out of commercial runs until terms are read per clip
-    source: spec section 9.6a
+    source: local clips with a licence sidecar
     verified_on: null
   gbro-collage-broll:
     kind: agent_skill

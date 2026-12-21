@@ -1,4 +1,4 @@
-"""Frozen artefact models shared by every stage (spec section 5)."""
+"""Frozen artefact models shared by every stage."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ class Idea(Frozen):
     emotional_target: str
     score: Annotated[float, Field(ge=0, le=10)] | None = None
     rationale: str
-    # principles-library extension (spec section 5 table)
+    # principles-library extension
     mode: IdeationMode = "explore"
     operator: str | None = None
     direction: str | None = None

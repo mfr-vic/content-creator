@@ -1,4 +1,4 @@
-"""lemo-opuscar (spec 9.5): code-rendered film styles at ``--size 1080x1920``."""
+"""lemo-opuscar: code-rendered film styles at ``--size 1080x1920``."""
 
 from storyforge.adapters.agents import AgentSkillRoute
 

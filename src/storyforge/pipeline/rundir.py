@@ -1,4 +1,4 @@
-"""Run directory layout and path safety (spec sections 5 and 13)."""
+"""Run directory layout and path safety."""
 
 from __future__ import annotations
 

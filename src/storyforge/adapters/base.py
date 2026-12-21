@@ -1,7 +1,7 @@
 """Route adapter contract for the visuals stage.
 
 Each route turns one shot request into a source the assemble stage can render. Agent-skill
-routes split their work into three phases so that only one depends on an LLM (spec 7, stage 5):
+routes split their work into three phases so that only one depends on an LLM:
 ``prepare()`` checks the environment, ``author()`` makes the headless agent call, ``collect()``
 re-renders or verifies deterministically and copies the result. Plain routes implement only
 ``available()`` and ``fetch()``.

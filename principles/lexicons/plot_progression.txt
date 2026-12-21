@@ -65,7 +65,7 @@ unless
 since
 if
 when
-# closed adverb list from the spec
+# closed adverb list
 then
 just
 really

@@ -1,33 +1,33 @@
-# How to use stock footage from Pexels and Pixabay
+# Como usar vídeos e fotos de banco do Pexels e do Pixabay
 
-The default `visuals.routes` are `stock_video`, `stock_photo`, `title_card`. Without API
-keys both stock routes report "no stock provider API key is set" and every shot becomes a
-title card. This guide sets up the keys and explains what is cached and recorded.
+O padrão de `visuals.routes` é `stock_video`, `stock_photo`, `title_card`. Sem chaves de
+API, as duas rotas de banco informam "no stock provider API key is set" e todo shot vira
+title card. Este guia configura as chaves e explica o que fica em cache e o que é registrado.
 
-## 1. Get the keys
+## 1. Obtenha as chaves
 
-- Pexels: request a key on the Pexels API page
-  ([Pexels API docs](https://www.pexels.com/api/documentation/)).
-- Pixabay: the key is shown on the API documentation page when you are logged in
-  ([Pixabay API docs](https://pixabay.com/api/docs/)).
+- Pexels: peça a chave na página da API do Pexels
+  ([documentação da API do Pexels](https://www.pexels.com/api/documentation/)).
+- Pixabay: a chave aparece na página de documentação da API quando você está logado
+  ([documentação da API do Pixabay](https://pixabay.com/api/docs/)).
 
-## 2. Set them
+## 2. Configure as chaves
 
-Put them in the environment or in `.env` (never commit `.env`; `.env.example` lists the
-names):
+Coloque as chaves no ambiente ou no `.env` (nunca faça commit do `.env`; o `.env.example`
+lista os nomes):
 
 ```bash
 PEXELS_API_KEY=...
 PIXABAY_API_KEY=...
 ```
 
-`STORYFORGE_PEXELS_API_KEY` and `STORYFORGE_PIXABAY_API_KEY` also work. Check with
-`uv run storyforge doctor`, which prints `set` or `not set`, never the value.
+`STORYFORGE_PEXELS_API_KEY` e `STORYFORGE_PIXABAY_API_KEY` também funcionam. Confira com
+`uv run storyforge doctor`, que imprime `set` ou `not set` e nunca o valor.
 
-One key is enough: each route tries the providers in `visuals.stock_video_providers` and
-`visuals.stock_photo_providers` in order and skips one without a key.
+Uma chave basta: cada rota tenta os provedores de `visuals.stock_video_providers` e
+`visuals.stock_photo_providers` na ordem e pula o que não tem chave.
 
-## 3. Choose the order
+## 3. Escolha a ordem
 
 ```yaml
 visuals:
@@ -36,55 +36,58 @@ visuals:
   stock_photo_providers: [pexels, pixabay]
 ```
 
-Pexels is first because it filters portrait results server-side. Pixabay has no portrait
-filter, so the adapter keeps only files taller than wide, and its API terms forbid
-"systematic mass downloads", which is why the spec ranks it second.
+O Pexels vem primeiro porque filtra resultados em retrato no servidor. O Pixabay não tem
+filtro de retrato, então o adapter mantém só os arquivos mais altos que largos. Os termos da
+API do Pixabay também proíbem "systematic mass downloads", por isso ele fica em segundo.
 
-Coverr is in the registry but has no adapter in this version; listing `coverr` as a
-provider gives "no adapter" and falls through.
+O Coverr está no registro, mas não tem adapter. Listar `coverr` como provedor resulta em
+"no adapter" e a rota segue para o próximo.
 
-## What the adapter does
+## O que o adapter faz
 
-For each shot:
+Para cada shot:
 
-1. Query: the line's `visual_intent` (up to 80 characters), else its three longest
-   content words.
-2. Search, 15 results from Pexels or 20 from Pixabay, with safe search on for Pixabay.
-3. Skip clips already used in this video and videos shorter than the shot.
-4. Pexels video: take the smallest MP4 at least 1080 wide, else the widest. Pixabay video:
-   the widest portrait file. Photos: Pexels `large2x` or original; Pixabay
-   `largeImageURL`.
-5. Download, check with ffprobe, copy into `05_visuals/assets/`, and write a
-   `credits.json` entry.
+1. Consulta: o `visual_intent` da linha (até 80 caracteres) ou, na falta dele, as três
+   palavras de conteúdo mais longas.
+2. Busca 15 resultados no Pexels ou 20 no Pixabay, com safe search ligado no Pixabay.
+3. Pula clipes já usados neste vídeo e vídeos mais curtos que o shot.
+4. Vídeo do Pexels: pega o menor MP4 com pelo menos 1080 de largura ou, se não houver, o
+   mais largo. Vídeo do Pixabay: o arquivo em retrato mais largo. Fotos: `large2x` ou o
+   original no Pexels; `largeImageURL` no Pixabay.
+5. Baixa, confere com ffprobe, copia para `05_visuals/assets/` e grava uma entrada em
+   `credits.json`.
 
-A rate-limited search (HTTP 429), an HTTP error or a download over `visuals.max_download_mb`
-(200 MB) moves on to the next provider or route. There is no retry with backoff.
+Uma busca limitada por taxa (HTTP 429), um erro HTTP ou um download acima de
+`visuals.max_download_mb` (200 MB) faz a rota passar para o próximo provedor ou para a
+próxima rota. Não há retry com backoff.
 
-## Caching
+## Cache
 
-| Cache | Location | Key | Lifetime |
+| Cache | Local | Chave | Validade |
 |---|---|---|---|
-| Search results | `<cache>/storyforge/stock-search/<sha>.json` | URL plus query parameters, excluding the `key` parameter and all headers | `visuals.search_cache_hours` (24) |
-| Downloaded files | `<cache>/storyforge/stock-files/<sha[:32]><ext>` | download URL | not expired |
+| Resultados de busca | `<cache>/storyforge/stock-search/<sha>.json` | URL mais os parâmetros da consulta, sem o parâmetro `key` e sem os headers | `visuals.search_cache_hours` (24) |
+| Arquivos baixados | `<cache>/storyforge/stock-files/<sha[:32]><ext>` | URL de download | não expira |
 
-`<cache>` is `cas_dir` if set, else `platformdirs.user_cache_dir`. Files are copied into
-the run, so each run stays self-contained. API keys never enter a cache key or file name.
+`<cache>` é `cas_dir`, se estiver definido, ou `platformdirs.user_cache_dir`. Os arquivos são
+copiados para dentro do run, então cada run fica autocontido. As chaves de API nunca entram
+em chave de cache nem em nome de arquivo.
 
-## Licences
+## Licenças
 
-The registry entries (`config/components.yaml`) were read on 2026-12-21; both allow
-commercial use. From the spec (section 9.7), check the current terms yourself:
+As entradas do registro (`config/components.yaml`) permitem uso comercial para os dois
+provedores. Confira os termos atuais antes de publicar:
 
-| Provider | Notes |
+| Provedor | Observações |
 |---|---|
-| Pexels | Free, no attribution required; no selling unaltered copies; no depicting identifiable people in a bad light. API limits 200 requests per hour, 20,000 per month. |
-| Pixabay | Free; the API forbids systematic mass downloads and many automated queries. 100 requests per 60 seconds; requests should be cached for 24 hours. |
+| Pexels | Gratuito, sem atribuição obrigatória; não permite vender cópias sem alteração nem retratar pessoas identificáveis de forma negativa. A API limita a 200 requisições por hora e 20.000 por mês. |
+| Pixabay | Gratuito; a API proíbe downloads em massa sistemáticos e muitas consultas automatizadas. 100 requisições a cada 60 segundos; as requisições devem ficar em cache por 24 horas. |
 
-Each `credits.json` entry stores the provider, asset id, page and download URLs, creator,
-licence name and URL, `commercial_use`, the search query, the source window used, and the
-file's SHA-256. `license_checked_at` is the fixed date `2026-12-21` written by the adapter
-(the date the provider licences were read), not a per-download check. The YouTube
-description gets a "Footage: Pexels (names)." line.
+Cada entrada de `credits.json` guarda o provedor, o id do asset, as URLs da página e do
+download, o autor, o nome e a URL da licença, `commercial_use`, a consulta de busca, a janela
+usada do arquivo de origem e o SHA-256 do arquivo. `license_checked_at` é uma data fixa
+gravada pelo adapter, a data em que as licenças dos provedores foram lidas. O adapter não
+confere a licença a cada download. A descrição do YouTube recebe uma linha
+"Footage: Pexels (names).".
 
-Not implemented: the spec's rule to avoid or flag clips with recognisable faces for
-sensitive topics. Check the clips at `storyforge approve`, which lists every source URL.
+O adapter não evita nem sinaliza clipes com rostos reconhecíveis em temas sensíveis. Revise
+os clipes em `storyforge approve`, que lista todas as URLs de origem.

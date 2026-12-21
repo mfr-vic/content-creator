@@ -1,11 +1,12 @@
-# Rubric: hook (1-5)
+# Rubrica: gancho (1-5)
 
-Judge only the first spoken sentence or two. Write the justification before the score.
+Avalie só a primeira ou as duas primeiras frases faladas. Escreva a justificativa antes da
+nota.
 
-| Score | Anchor |
+| Nota | Âncora |
 |---|---|
-| 1 | No question is implied, or the hook is a generic opener ("Here is everything about...") |
-| 2 | A question is implied but vague, or several compete |
-| 3 | One clear question, but nothing concrete to hold on to |
-| 4 | One clear question with a concrete anchor (a number, a named thing, an object) |
-| 5 | As 4, and the viewer can make a guess but cannot be sure of the answer |
+| 1 | Nenhuma pergunta fica implícita, ou o gancho é uma abertura genérica ("Here is everything about...") |
+| 2 | Há uma pergunta implícita, mas ela é vaga, ou várias competem |
+| 3 | Uma pergunta clara, mas sem nada concreto em que se apoiar |
+| 4 | Uma pergunta clara com uma âncora concreta (um número, uma coisa com nome, um objeto) |
+| 5 | Igual ao 4, e o espectador consegue arriscar um palpite sem ter certeza da resposta |

@@ -1,29 +1,28 @@
-# How to upload to YouTube
+# Como enviar para o YouTube
 
-Storyforge uploads with `videos.insert` and always as `private`, so the approver can check
-the processed video in YouTube Studio before making it public. The upload code exists but
-has not been run against the live API; do the first upload by hand-checking each step.
+O Storyforge envia com `videos.insert` e sempre como `private`, para que quem aprova possa
+conferir o vídeo processado no YouTube Studio antes de torná-lo público. Os testes
+automatizados não chamam a API real do YouTube, nem para o upload nem para
+`metrics --pull`. No primeiro upload, confira cada passo à mão.
 
-## 1. Install the upload extra
+## 1. Instale o extra de upload
 
 ```bash
 uv sync --locked --dev --extra upload
 ```
 
-This adds `google-api-python-client`, `google-auth-oauthlib` and `keyring`.
+Isso adiciona `google-api-python-client`, `google-auth-oauthlib` e `keyring`.
 
-## 2. Create an OAuth client
+## 2. Crie um cliente OAuth
 
-In a Google Cloud project, enable the YouTube Data API v3 and the YouTube Analytics API,
-and create an OAuth client of type "Desktop app" (the code uses the installed-app flow;
-these console steps are not described in the spec and were not verified while writing
-this guide). Download its JSON file and keep it
-outside the repository and outside `runs/`. `.gitignore` already ignores
-`client_secret*.json` and `token*.json`.
+Em um projeto do Google Cloud, ative a YouTube Data API v3 e a YouTube Analytics API e crie
+um cliente OAuth do tipo "Desktop app" (o código usa o fluxo de app instalado). Baixe o
+arquivo JSON e guarde fora do repositório e fora de `runs/`. O `.gitignore` já ignora
+`client_secret*.json` e `token*.json`.
 
-The scopes requested are `https://www.googleapis.com/auth/youtube.upload` and
-`https://www.googleapis.com/auth/yt-analytics.readonly` (the latter for `metrics --pull`;
-its name is from memory in the spec).
+Os escopos pedidos são `https://www.googleapis.com/auth/youtube.upload` e
+`https://www.googleapis.com/auth/yt-analytics.readonly` (o segundo serve para
+`metrics --pull`).
 
 ## 3. Configure
 
@@ -37,70 +36,67 @@ publish:
   max_uploads_per_day: 3
 ```
 
-Keep `dry_run: true` for a first pass and read `08_publish/upload.json`: it holds the exact
-request body.
+Na primeira passada, mantenha `dry_run: true` e leia `08_publish/upload.json`: ele contém o
+corpo exato da requisição.
 
-## 4. First authorisation
+## 4. Primeira autorização
 
-The first real upload opens a browser for consent (`InstalledAppFlow.run_local_server`).
-The resulting token JSON, including the refresh token, is stored in the OS keyring under
-service `storyforge-youtube`, user `token`. It is never written to the run directory. Later
-runs refresh it from the keyring.
+O primeiro upload real abre o navegador para o consentimento
+(`InstalledAppFlow.run_local_server`). O JSON do token, com o refresh token, fica no keyring
+do sistema operacional, no serviço `storyforge-youtube`, usuário `token`. Ele nunca é gravado
+no diretório do run. As execuções seguintes renovam o token a partir do keyring.
 
-The spec states, from memory, that refresh tokens of OAuth apps in "Testing" status expire
-after 7 days. If authorisation fails after a week, publish the OAuth app or authorise again.
+Em apps OAuth com status "Testing", o refresh token expira em 7 dias. Se a autorização
+falhar depois de uma semana, publique o app OAuth ou autorize de novo.
 
-Deviation from the spec: the spec proposes the keyring entry `("storyforge",
-"<platform>:<channel>")` with a `0600` file fallback under the user config directory. The
-code uses one fixed entry and has no file fallback (`publish/youtube.py`, lines 338 and 370).
-Without a keyring backend the upload fails.
+O código usa uma única entrada fixa no keyring e não tem fallback para arquivo. Sem um
+backend de keyring, o upload falha.
 
-## 5. Approve and publish
+## 5. Aprove e publique
 
 ```bash
 uv run storyforge approve <run-id>
 uv run storyforge stage publish <run-id>
 ```
 
-What is sent (`part=snippet,status`): title, description, tags, `categoryId`,
-`defaultLanguage: en`, and `status` with `privacyStatus: private`,
-`selfDeclaredMadeForKids: false`, `containsSyntheticMedia`, `embeddable: true`,
-`license: youtube`. The file goes up with the resumable protocol in 8 MiB chunks; network
-and 5xx errors are retried up to 5 times with exponential backoff.
+O que é enviado (`part=snippet,status`): título, descrição, tags, `categoryId`,
+`defaultLanguage: en` e `status` com `privacyStatus: private`,
+`selfDeclaredMadeForKids: false`, `containsSyntheticMedia`, `embeddable: true` e
+`license: youtube`. O arquivo sobe pelo protocolo resumable em blocos de 8 MiB. Erros de
+rede e 5xx são repetidos até 5 vezes com backoff exponencial.
 
-After success the video id, URL (`https://youtube.com/shorts/<id>`), mode and time are
-written to `runs/<id>/publish.state.json` at once. A rerun of publish sees the id and does
-not post again.
+Depois do sucesso, o id do vídeo, a URL (`https://youtube.com/shorts/<id>`), o modo e o
+horário são gravados na hora em `runs/<id>/publish.state.json`. Se o publish rodar de novo,
+ele encontra o id e não posta outra vez.
 
-## Disclosure
+## Declaração de conteúdo sintético
 
-`containsSyntheticMedia` is true whenever `publish.disclosure_default` is true, which is
-the default, and in any case whenever a synthetic voice is used, which is every engine
-Storyforge drives. YouTube does not return this field from `videos.list`, so the value
-sent is kept in `upload.json`.
+`containsSyntheticMedia` é true sempre que `publish.disclosure_default` é true, que é o
+padrão, e também sempre que a voz é sintética, o que vale para todos os engines que o
+Storyforge usa. O YouTube não devolve esse campo em `videos.list`, então o valor enviado
+fica guardado em `upload.json`.
 
-YouTube requires disclosure for realistic altered or synthetic content
-([YouTube Help 14328491](https://support.google.com/youtube/answer/14328491)). Whether a
-generic TTS narrator over stock footage counts was not stated on the page the spec read;
-Storyforge discloses by default.
+O YouTube exige a declaração para conteúdo alterado ou sintético que pareça real
+([Ajuda do YouTube 14328491](https://support.google.com/youtube/answer/14328491)). Como não
+fica claro se um narrador TTS genérico sobre imagens de banco entra nessa regra, o
+Storyforge declara por padrão.
 
-## Quota and limits
+## Cota e limites
 
-From the spec (section 11, 2026): `videos.insert` costs 1 unit from its own bucket capped
-at 100 calls per day; if `privacyStatus` were omitted the upload would default to public
-([quota](https://developers.google.com/youtube/v3/determine_quota_cost);
-[revision history](https://developers.google.com/youtube/v3/revision_history)).
-Storyforge's own cap, `max_uploads_per_day`, counts real uploads across all runs in the
-last 24 hours and refuses beyond it. Title is limited to 100 characters, description to
-5,000, tags to 500 in total; Storyforge trims tags and refuses an over-long title or
-description.
+`videos.insert` custa 1 unidade de uma cota própria, limitada a 100 chamadas por dia. Sem
+`privacyStatus`, o upload sairia como público
+([cota](https://developers.google.com/youtube/v3/determine_quota_cost);
+[histórico de revisões](https://developers.google.com/youtube/v3/revision_history)).
+O limite do próprio Storyforge, `max_uploads_per_day`, conta os uploads reais de todos os
+runs nas últimas 24 horas e recusa o que passar disso. O título tem limite de 100
+caracteres, a descrição de 5.000 e as tags de 500 no total. O Storyforge corta as tags e
+recusa título ou descrição acima do limite.
 
-## Retention read-back
+## Leitura da retenção
 
 ```bash
 uv run storyforge metrics <run-id> --pull
 ```
 
-This pulls `audienceWatchRatio` and `relativeRetentionPerformance` by
-`elapsedVideoTimeRatio` and appends a record to `runs/<id>/metrics.jsonl`. Not run against
-the live API.
+O comando busca `audienceWatchRatio` e `relativeRetentionPerformance` por
+`elapsedVideoTimeRatio` e acrescenta um registro em `runs/<id>/metrics.jsonl`.

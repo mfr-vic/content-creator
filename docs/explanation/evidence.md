@@ -1,124 +1,133 @@
-# What the evidence does and does not support
+# O que as evidências sustentam e o que não sustentam
 
-The principles library (`principles/*.yaml`) encodes storytelling, creativity and
-multimedia rules. This page explains how much weight each kind of rule can carry. The
-sources and wording follow section 8 of the specification; citations marked "from memory"
-there were not reopened when the spec was written.
+A biblioteca de princípios (`principles/*.yaml`) codifica regras de narrativa, criatividade
+e multimídia. Esta página explica quanto peso cada tipo de regra aguenta.
 
-## Labels
+## Rótulos
 
-| Label | Meaning | What it allows |
+| Rótulo | Significado | O que permite |
 |---|---|---|
-| F | A study finding | May be cited as evidence, within the study's population and measure |
-| P | A proposed default written for this project | A starting value to keep in configuration and calibrate |
-| L | Practitioner lore | Treat as a hypothesis; never as proven |
-| F/P | The underlying finding is F; the check or threshold Storyforge applies is P | The definition is evidence; the check is not |
+| F | Achado de um estudo | Pode ser citado como evidência, dentro da população e da medida do estudo |
+| P | Padrão proposto, escrito para este projeto | Um valor inicial para manter na configuração e calibrar |
+| L | Folclore de quem produz | Tratar como hipótese; nunca como comprovado |
+| F/P | O achado de base é F; a verificação ou o limiar que o Storyforge aplica é P | A definição é evidência; a verificação não é |
 
-No P or L rule may be described as proven, in code, prompts, generated text or these docs.
+Nenhuma regra P ou L pode ser descrita como comprovada, seja no código, nos prompts, no
+texto gerado ou nesta documentação.
 
-## Three findings that limit every claim
+## Três achados que limitam qualquer afirmação
 
-1. **Arc shape did not predict popularity.** Boyd, Blackburn and Pennebaker found no
-   meaningful link between narrative arc shape and ratings for romance novels or films,
-   and concluded that structure was unrelated to how much audiences liked a story
+1. O formato do arco não previu popularidade. Boyd, Blackburn e Pennebaker não encontraram
+   ligação relevante entre o formato do arco narrativo e as avaliações de romances ou
+   filmes, e concluíram que a estrutura não tinha relação com o quanto o público gostava
+   de uma história
    ([Boyd et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7413736/)).
-2. **Theory-coded features barely predicted TikTok success.** A study coding about 10,000
-   TikTok videos on 77 theory-driven variables found most variables unrelated to platform
-   success and only modest gains over an account-size baseline
+2. Características codificadas a partir de teoria quase não previram sucesso no TikTok. Um
+   estudo que codificou cerca de 10.000 vídeos do TikTok em 77 variáveis derivadas de
+   teoria encontrou a maioria delas sem relação com o sucesso na plataforma e só ganhos
+   modestos sobre uma linha de base de tamanho da conta
    ([arXiv:2606.16053](https://arxiv.org/abs/2606.16053)).
-3. **No experiment on short-form retention was found.** No peer-reviewed experiment was
-   found that tests hook wording, cut rate, caption presence or duration against retention
-   on TikTok, Reels or Shorts.
+3. Não foi encontrado experimento sobre retenção em vídeo curto. Nenhum experimento
+   revisado por pares testa texto de gancho, ritmo de cortes, presença de legenda ou
+   duração contra retenção no TikTok, no Reels ou no Shorts.
 
-So the arcs, templates and hooks are planning parameters and descriptive checks. They give
-each video a declared structure that can be verified and varied. They do not predict views.
+Os arcos, templates e ganchos são, portanto, parâmetros de planejamento e verificações
+descritivas. Eles dão a cada vídeo uma estrutura declarada que pode ser verificada e
+variada. Não preveem visualizações.
 
-## What descriptive data shows
+## O que os dados descritivos mostram
 
-The opening is where viewers leave. In one Finnish advertiser's TikTok ads, about 85% of
-viewers who started were gone before the 25% mark
+É na abertura que o público vai embora. Nos anúncios de TikTok de um anunciante finlandês,
+cerca de 85% de quem começou a assistir já tinha saído antes da marca de 25%
 ([Salminen et al. 2024](https://jyx.jyu.fi/bitstreams/e568795f-bef8-4663-bc9d-444feb27a09a/download)).
-In data donated by 347 TikTok users, about 45% of views were watched to the end and 40%
-were skipped before halfway
+Em dados doados por 347 usuários do TikTok, cerca de 45% das visualizações foram até o fim
+e 40% foram puladas antes da metade
 ([Zannettou et al. 2024](https://pure.mpg.de/rest/items/item_3594318_1/component/file_3594319/content)).
-Both are small or single-source samples. They support caring about the first seconds; they
-do not show which openings work. `hook.first_3_seconds` is therefore labelled L.
+As duas amostras são pequenas ou de fonte única. Elas justificam cuidar dos primeiros
+segundos, mas não mostram quais aberturas funcionam. Por isso `hook.first_3_seconds` tem o
+rótulo L.
 
-## Hooks and payoff
+## Ganchos e payoff
 
-Curiosity in Kang and colleagues' trivia experiments was an inverted U against confidence,
-peaking near 50%, in three small samples of 19, 16 and 30 people
+Nos experimentos de trivia de Kang e colegas, a curiosidade seguiu um U invertido em
+relação à confiança, com pico perto de 50%, em três amostras pequenas de 19, 16 e 30
+pessoas
 ([Kang et al. 2009](https://www.cmu.edu/dietrich/sds/docs/loewenstein/WickCandleLearning.pdf)).
-On the Upworthy archive, a preliminary working paper found higher clicks with
-forward-reference language, numbers and concreteness, and lower clicks with questions and
-direct address, at roughly 3% relative per standard deviation
+No arquivo do Upworthy, um working paper preliminar encontrou mais cliques com linguagem
+de referência adiante, números e concretude, e menos cliques com perguntas e tratamento
+direto ao leitor, na ordem de 3% relativos por desvio padrão
 ([Banerjee & Urminsky 2021](https://home.uchicago.edu/ourminsky/Banerjee_Urminsky_Headlines.pdf)).
-These are trivia and headline results, used as weak priors. Every hook rule is P, and the
-0.2 to 0.7 "partial knowledge" band should be calibrated on human ratings because LLM
-judges are overconfident.
+São resultados de trivia e de manchetes, usados como priors fracos. Toda regra de gancho é
+P, e a faixa de "conhecimento parcial" de 0.2 a 0.7 deve ser calibrada com avaliações
+humanas, porque juízes LLM são confiantes demais.
 
-Open loops are not justified by memory: a 2025 meta-analysis found no general memory
-advantage for unfinished tasks, though the tendency to resume interrupted tasks was
-supported
+Loops abertos não se justificam pela memória: uma meta-análise de 2025 não encontrou
+vantagem geral de memória para tarefas inacabadas, embora a tendência de retomar tarefas
+interrompidas tenha se confirmado
 ([Ghibellini & Meier 2025](https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html)).
-`hook.no_zeigarnik_claim` (F) records this.
+`hook.no_zeigarnik_claim` (F) registra isso.
 
-## Emotional arcs
+## Arcos emocionais
 
-Reagan and colleagues found six arc shapes in 1,327 Project Gutenberg novels using
-10,000-word windows
+Reagan e colegas encontraram seis formatos de arco em 1.327 romances do Project Gutenberg,
+usando janelas de 10.000 palavras
 ([Reagan et al. 2016](https://epjdatascience.springeropen.com/articles/10.1140/epjds/s13688-016-0093-1)).
-The same group found dictionary sentiment unreliable on short text, the best dictionary
-reaching F1 0.44 on single sentences
-([arXiv:1512.00531](https://ar5iv.labs.arxiv.org/html/1512.00531)). The finding concerns
-novels. A 60 to 150 word script is a very different object, so the arc match rules are P
-and warn only.
+O mesmo grupo mostrou que o sentimento por dicionário é pouco confiável em texto curto: o
+melhor dicionário chegou a F1 0.44 em frases isoladas
+([arXiv:1512.00531](https://ar5iv.labs.arxiv.org/html/1512.00531)). O achado vale para
+romances. Um roteiro de 60 a 150 palavras é um objeto muito diferente, então as regras de
+correspondência de arco são P e só geram aviso.
 
-## Multimedia rules
+## Regras de multimídia
 
-Mayer's chapter gives median effect sizes from laboratory learning studies (coherence
-d = 0.86, signaling d = 0.70, redundancy d = 0.10, temporal contiguity d = 1.31, segmenting
-d = 0.67, personalization d = 1.00, human over machine voice d = 0.74)
+O capítulo de Mayer traz tamanhos de efeito medianos de estudos de aprendizagem em
+laboratório (coerência d = 0.86, sinalização d = 0.70, redundância d = 0.10, contiguidade
+temporal d = 1.31, segmentação d = 0.67, personalização d = 1.00, voz humana sobre voz de
+máquina d = 0.74)
 ([Mayer](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf)).
-They come from instructional lessons measured by tests, mostly with students, not from
-entertainment video or watch time. The rules built on them are F/P. A subtitle experiment
-with 125 non-native speakers found essentially no effect of subtitles on test scores
-([van der Zee et al.](https://econtent.hogrefe.com/doi/10.1027/1864-1105/a000208)), so
-caption benefits for retention remain lore (`mm.captions_lore`, L). The human-over-machine
-voice result predates modern neural TTS (`mm.voice_open`).
+Eles vêm de aulas instrucionais medidas por testes, na maioria com estudantes, e não de
+vídeo de entretenimento nem de tempo de exibição. As regras construídas sobre eles são F/P.
+Um experimento de legendas com 125 falantes não nativos praticamente não encontrou efeito
+das legendas nas notas dos testes
+([van der Zee et al.](https://econtent.hogrefe.com/doi/10.1027/1864-1105/a000208)), então o
+benefício das legendas para retenção continua sendo folclore (`mm.captions_lore`, L). O
+resultado da voz humana sobre a de máquina é anterior ao TTS neural moderno
+(`mm.voice_open`).
 
-## Creativity scores
+## Pontuações de criatividade
 
-Semantic distance and human creativity ratings correlated only about .52 to .55 in one
-comparison of chatbots and people
-([Koivisto & Grassini 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10502005/)), so the
-automatic novelty score is not creativity. Access to GPT-4 ideas raised story novelty by
-8.1% and usefulness by 9.0% in a preregistered experiment, and made the stories more
-similar to each other
-([Doshi & Hauser 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532)). Storyforge keeps
-novelty and usefulness as two numbers for that reason (`create.two_scores`, P).
+Distância semântica e avaliações humanas de criatividade tiveram correlação de apenas .52
+a .55 em uma comparação entre chatbots e pessoas
+([Koivisto & Grassini 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10502005/)), então a
+pontuação automática de novidade não mede criatividade. Em um experimento pré-registrado,
+o acesso a ideias do GPT-4 aumentou a novidade das histórias em 8,1% e a utilidade em
+9,0%, e deixou as histórias mais parecidas entre si
+([Doshi & Hauser 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532)). Por esse motivo
+o Storyforge mantém novidade e utilidade como dois números separados
+(`create.two_scores`, P).
 
-In this implementation the novelty embedder is a dependency-free hashing bag of words
-(`hashing-bow-512`). It catches near-duplicates; it has not been validated against human
-ratings at all.
+O embedder de novidade é um bag of words com hashing, sem dependências
+(`hashing-bow-512`). Ele pega quase duplicatas e não foi validado contra avaliações
+humanas.
 
-## Lore and experiments
+## Folclore e experimentos
 
-"A cut every 2 to 3 seconds", "burned-in captions raise retention" and "ideal length is 21
-to 34 seconds" were found only as practitioner claims. The spec recommends encoding them as
-experiment variables. `principles/experiments/caption-mode.yaml` is one such pre-registered
-comparison (status `draft`): engage against signal captions, 3-second hold rate on YouTube
-Shorts, at least 20 videos per variant, a permutation test.
+"Um corte a cada 2 a 3 segundos", "legendas queimadas aumentam a retenção" e "a duração
+ideal é de 21 a 34 segundos" só foram encontrados como afirmações de quem produz. O projeto
+trata essas afirmações como variáveis de experimento.
+`principles/experiments/caption-mode.yaml` é uma comparação pré-registrada desse tipo
+(status `draft`): legendas engage contra signal, taxa de permanência aos 3 segundos no
+YouTube Shorts, pelo menos 20 vídeos por variante, um teste de permutação.
 
-## How the implementation narrows this further
+## Como a implementação restringe isso ainda mais
 
-- Arc checks never gate scripts under 150 words and never feed a popularity prediction
-  (`arc.never_gate`, F).
-- LIWC, spaCy, VADER and NRC-VAD are not used. Word-list rates come from small closed lists
-  in `principles/lexicons/` that approximate LIWC categories. Every number computed from
-  them is indicative.
-- An LLM judge measures agreement with a rubric, not quality or retention.
+- As verificações de arco nunca bloqueiam roteiros com menos de 150 palavras e nunca
+  alimentam uma previsão de popularidade (`arc.never_gate`, F).
+- LIWC, spaCy, VADER e NRC-VAD não são usados. As taxas por lista de palavras vêm de listas
+  pequenas e fechadas em `principles/lexicons/`, que aproximam categorias do LIWC. Todo
+  número calculado a partir delas é indicativo.
+- Um juiz LLM mede a concordância com uma rubrica. Ele não mede qualidade nem retenção.
 
-The only ground truth the project accepts is retention data from published videos. After a
-few dozen videos, `metrics.jsonl` joined to the manifests would be the first dataset the
-spec found that tests these rules on short-form video.
+A única verdade de referência que o projeto aceita são os dados de retenção de vídeos
+publicados. Depois de algumas dezenas de vídeos, o `metrics.jsonl` cruzado com os
+manifestos forma um conjunto de dados que testa essas regras em vídeo curto.

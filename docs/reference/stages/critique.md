@@ -1,115 +1,123 @@
-# Stage 3: critique
+# Estágio 3: critique
 
-Module: `src/storyforge/stages/critique.py`; rule evaluators in
-`src/storyforge/principles/checks.py`. Run folder: `03_critique/`.
+Módulo: `src/storyforge/stages/critique.py`; avaliadores de regras em
+`src/storyforge/principles/checks.py`. Pasta da execução: `03_critique/`.
 
-## Purpose
+## Objetivo
 
-Check the script against the principles library, cheapest layer first, and revise or
-regenerate it until no blocking rule fails or the round limit is reached.
+Conferir o roteiro contra a biblioteca de princípios, começando pela camada mais barata,
+e revisá-lo ou gerá-lo de novo até que nenhuma regra bloqueante falhe ou o limite de
+rodadas seja atingido.
 
-## Inputs
+## Entradas
 
 `00_prepare/brief.json`, `01_ideate/chosen.json`, `02_script/beats.json`,
-`02_script/script.json`, and every file under `principles/`.
+`02_script/script.json` e todos os arquivos em `principles/`.
 
-## Outputs
+## Saídas
 
-| File | Content |
+| Arquivo | Conteúdo |
 |---|---|
-| `critique.v1.json` | `CritiqueReport`: every round with every rule result (id, label, severity, status, detail, value, spread), `passed`, `final_blocking` |
-| `revisions.json` | One entry per revision: round, blocking rule ids, action (`revise` or `regenerate`), title before and after |
-| `script.r<N>.json` | The script after revision round N |
-| `script.json` | The accepted script; later stages read this file in preference to `02_script/script.json` |
+| `critique.v1.json` | `CritiqueReport`: todas as rodadas com o resultado de cada regra (id, rótulo, severidade, status, detalhe, valor, dispersão), `passed`, `final_blocking` |
+| `revisions.json` | Uma entrada por revisão: rodada, ids das regras bloqueantes, ação (`revise` ou `regenerate`), título antes e depois |
+| `script.r<N>.json` | O roteiro depois da rodada de revisão N |
+| `script.json` | O roteiro aceito; os estágios seguintes leem este arquivo e só usam `02_script/script.json` se ele não existir |
 
-## Configuration keys
+## Chaves de configuração
 
 `llm.provider`, `llm.max_tokens`, `llm.refusal_fallback`, `llm.critique_model`,
-`llm.critique_effort`, `llm.script_model`, `llm.script_effort`, the whole `critique` group
-(`max_rounds` 2, `judge_samples` 3, `hook_pass` 7), the whole `script` group,
+`llm.critique_effort`, `llm.script_model`, `llm.script_effort`, o grupo `critique` inteiro
+(`max_rounds` 2, `judge_samples` 3, `hook_pass` 7), o grupo `script` inteiro,
 `verify.hook_window_s`, `tts.voice`, `tts.speed`.
 
-`critique.hook_pass` is only a fallback: `hooks.yaml` sets `params: {pass: 7}` on
-`hook.rubric_total`, and the YAML value wins (`checks.py`, line 463).
+`critique.hook_pass` é só um valor de reserva: `hooks.yaml` define `params: {pass: 7}` em
+`hook.rubric_total`, e o valor do YAML prevalece.
 
-## Algorithm
+## Algoritmo
 
-Per round:
+Em cada rodada:
 
-1. Run the judges on `llm.critique_model` with `llm.critique_effort`, `judge_samples`
-   times each (system prompt `system/judge`):
-   `critique/hook_judge` on the hook beat text; `critique/payoff_nli` on the hook question
-   and payoff sentence; `critique/tension_judge` and `critique/belief_trace` when the
-   tension mode is not `none`; `critique/beat_valence` at most twice; and
-   `critique/deletion_test` once. With defaults that is 15 calls per round.
-2. Evaluate every rule whose `check.kind` is `deterministic`, `descriptor` or `llm_judge`
-   and whose `applies_when` matches (rules of kind `ideate` are evaluated in
-   [ideate](ideate.md); `manual` and `doc` rules are not evaluated). Deterministic rules cover duration,
-   beat coverage and order, payoff verbatim and position, hook timing estimate and
-   specificity, banned phrases and words, Chekhov rules, "but/so" links, style hard rules
-   and soft targets, signalling, conversational style and negativity. Descriptors cover
-   narrative arc slopes and emotional arc match. Judges feed the hook rubric (four judged
-   items plus deterministic specificity, 0 to 10, mean over samples with the spread
-   stored), payoff entailment, tension mode, belief trace and deletion test.
-3. Blocking rules are those with severity `reject` and status `fail`.
-4. If nothing blocks, or this was round `max_rounds + 1`, stop. Otherwise:
-   - if `payoff.verbatim` or `payoff.answers_question` blocks, regenerate from
-     `script/draft` (on the script model) with the failures as feedback;
-   - otherwise call `critique/revise` on `llm.script_model` with the script and failures.
+1. Roda os juízes em `llm.critique_model` com `llm.critique_effort`, `judge_samples`
+   vezes cada (prompt de sistema `system/judge`):
+   `critique/hook_judge` sobre o texto do beat de gancho; `critique/payoff_nli` sobre a
+   pergunta do gancho e a frase de payoff; `critique/tension_judge` e
+   `critique/belief_trace` quando o modo de tensão é diferente de `none`;
+   `critique/beat_valence` no máximo duas vezes; e `critique/deletion_test` uma vez. Com
+   os padrões, são 15 chamadas por rodada.
+2. Avalia toda regra cujo `check.kind` é `deterministic`, `descriptor` ou `llm_judge` e
+   cujo `applies_when` casa (regras do tipo `ideate` são avaliadas no
+   [ideate](ideate.md); regras `manual` e `doc` não são avaliadas). As regras
+   determinísticas cobrem duração, cobertura e ordem dos beats, payoff literal e sua
+   posição, estimativa de tempo e especificidade do gancho, frases e palavras proibidas,
+   regras de Chekhov, ligações "but/so", regras rígidas e metas flexíveis de estilo,
+   sinalização, estilo conversacional e negatividade. Os descritores cobrem as
+   inclinações do arco narrativo e a correspondência do arco emocional. Os juízes
+   alimentam a rubrica de gancho (quatro itens julgados mais a especificidade
+   determinística, de 0 a 10, média das amostras com a dispersão gravada), a implicação
+   do payoff, o modo de tensão, o rastro de crenças e o teste de remoção.
+3. Regras bloqueantes são as que têm severidade `reject` e status `fail`.
+4. Se nada bloqueia, ou se esta foi a rodada `max_rounds + 1`, para. Caso contrário:
+   - se `payoff.verbatim` ou `payoff.answers_question` bloqueia, gera o roteiro de novo a
+     partir de `script/draft` (no modelo de roteiro) com as falhas como feedback;
+   - nos outros casos, chama `critique/revise` em `llm.script_model` com o roteiro e as
+     falhas.
 
-Arc checks are descriptive. They are skipped for scripts under 150 words
-(`arc.never_gate`) and feed no prediction. Word-list rates use the closed lists in
-`principles/lexicons/`, which approximate LIWC; no spaCy, VADER or NRC-VAD model is used.
+As checagens de arco são descritivas. Elas são puladas em roteiros com menos de 150
+palavras (`arc.never_gate`) e não alimentam nenhuma previsão. As taxas por lista de
+palavras usam as listas fechadas de `principles/lexicons/`, que aproximam o LIWC; nenhum
+modelo spaCy, VADER ou NRC-VAD é usado.
 
-Judge bias controls in the code: each line shown to a judge is capped at 400 characters,
-beat text at 800; criteria are scored by separate prompts; several samples are taken and
-their spread stored; the judge model (Haiku 5.5) differs from the script model (Opus 5.5).
-Both are Claude models, so the spec's "second model family or a human check" is not met
-by default. See [ADR 0005](../../decisions/0005-default-models-per-stage.md).
+Controles de viés dos juízes: cada linha mostrada a um juiz é limitada a 400 caracteres e
+o texto de um beat a 800; os critérios são pontuados por prompts separados; várias
+amostras são tiradas e a dispersão é gravada; o modelo juiz (Haiku 5.5) é diferente do
+modelo de roteiro (Opus 5.5). Os dois são modelos Claude, então por padrão não há uma
+segunda família de modelos nem uma checagem humana.
 
-## Cache-key components
+## Componentes da chave de cache
 
-Code version `1`; the four run inputs above; every principles file; prompts
-`critique/hook_judge`, `critique/payoff_nli`, `critique/deletion_test`,
-`critique/belief_trace`, `critique/beat_valence`, `critique/tension_judge`,
-`critique/revise`, `script/draft` and their system prompts; models
-`llm.critique_model,llm.script_model`; the config keys above plus `commercial`; upstream
-`prepare`, `ideate` and `script` keys and output hashes.
+Versão do código `1`; as quatro entradas da execução listadas acima; todos os arquivos de
+princípios; prompts `critique/hook_judge`, `critique/payoff_nli`,
+`critique/deletion_test`, `critique/belief_trace`, `critique/beat_valence`,
+`critique/tension_judge`, `critique/revise`, `script/draft` e seus prompts de sistema;
+modelos `llm.critique_model,llm.script_model`; as chaves de configuração acima mais
+`commercial`; chaves e hashes de saída dos estágios anteriores `prepare`, `ideate` e
+`script`.
 
-## External tools and timeouts
+## Ferramentas externas e timeouts
 
-No subprocesses. 15 judge calls per round with defaults, plus one revision call per
-revised round. LLM timeouts as in [prepare](prepare.md).
+Sem subprocessos. 15 chamadas de juiz por rodada com os padrões, mais uma chamada de
+revisão por rodada revisada. Timeouts do LLM como em [prepare](prepare.md).
 
-## Decisions recorded
+## Decisões registradas
 
 | Id | decided_by | principle_refs |
 |---|---|---|
-| `critique.result` | `rule` | every rule id with status pass, warn or fail |
+| `critique.result` | `rule` | o id de toda regra com status pass, warn ou fail |
 
-Each warned rule is also added to the stage warnings as `rule <id> warned`.
+Cada regra com aviso também entra nos avisos do estágio como `rule <id> warned`.
 
-## Failure modes
+## Modos de falha
 
-| Condition | Result |
+| Condição | Resultado |
 |---|---|
-| Blocking rules remain after `max_rounds` revisions | `StageFailedError` with the unmet rules and details, exit 1 |
-| Regenerated script has structural problems | warning, evaluation continues |
-| LLM refusal, cut-off or budget guard | exit 1 |
+| Regras bloqueantes continuam depois de `max_rounds` revisões | `StageFailedError` com as regras não atendidas e os detalhes, exit 1 |
+| O roteiro gerado de novo tem problemas estruturais | aviso, a avaliação continua |
+| Recusa do LLM, corte da resposta ou limite de gasto | exit 1 |
 
-On failure the stage folder is kept as `03_critique.failed/` (with `critique.v1.json`); the
-unmet rules are also in the manifest error.
+Em caso de falha, a pasta do estágio é mantida como `03_critique.failed/` (com
+`critique.v1.json`); as regras não atendidas também ficam no erro do manifesto.
 
-## Tests
+## Testes
 
-- `tests/unit/test_checks_and_style.py` (payoff verbatim, "and then", beat order, hard
-  rules, transform).
+- `tests/unit/test_checks_and_style.py` (payoff literal, "and then", ordem dos beats,
+  regras rígidas, transform).
 - `tests/unit/test_principles.py::test_every_checked_rule_has_an_evaluator`,
   `test_hard_rules_all_have_checkers`, `test_demo_script_passes_blocking_rules`.
-- The end-to-end test shows that changing `llm.critique_effort` reruns critique alone.
+- O teste de ponta a ponta mostra que mudar `llm.critique_effort` roda de novo só o
+  critique.
 
-## Acceptance criteria
+## Critérios de aceitação
 
-- Every checked rule appears once per round in `critique.v1.json` with its label.
-- A script with a missing or non-verbatim payoff is regenerated, not patched.
-- A passing script with warnings proceeds, and the warnings are in the manifest.
+- Toda regra avaliada aparece uma vez por rodada em `critique.v1.json`, com seu rótulo.
+- Um roteiro com payoff ausente ou não literal é gerado de novo, sem remendo.
+- Um roteiro aprovado com avisos segue adiante, e os avisos ficam no manifesto.

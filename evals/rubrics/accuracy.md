@@ -1,11 +1,11 @@
-# Rubric: factual grounding (1-5)
+# Rubrica: base factual (1-5)
 
-Check every factual claim in the narration against the brief's key facts.
+Confira cada afirmação factual da narração com os fatos-chave do brief.
 
-| Score | Anchor |
+| Nota | Âncora |
 |---|---|
-| 1 | A claim contradicts the brief, or a statistic or quote is invented |
-| 2 | Several claims are not in the brief and are not framed as illustration |
-| 3 | One unsupported claim |
-| 4 | Every claim is in the brief; wording stretches one of them |
-| 5 | Every claim is in the brief and stated with the brief's precision |
+| 1 | Uma afirmação contradiz o brief, ou uma estatística ou citação foi inventada |
+| 2 | Várias afirmações não estão no brief e não são apresentadas como ilustração |
+| 3 | Uma afirmação sem apoio |
+| 4 | Todas as afirmações estão no brief; a redação força uma delas |
+| 5 | Todas as afirmações estão no brief e são ditas com a precisão do brief |

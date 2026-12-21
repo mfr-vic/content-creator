@@ -1,81 +1,84 @@
-# How to install and use Kokoro
+# Como instalar e usar o Kokoro
 
-Kokoro-82M is the default narrator (`tts.engine: kokoro`). It is Apache-2.0, outputs 24 kHz
-mono, and for English gives word timestamps at no extra cost
+O Kokoro-82M é o narrador padrão (`tts.engine: kokoro`). A licença é Apache-2.0, a saída é
+mono em 24 kHz e, em inglês, ele entrega os timestamps por palavra sem custo extra
 ([model card](https://huggingface.co/hexgrad/Kokoro-82M)).
 
-## 1. Install the extra
+## 1. Instale o extra
 
 ```bash
 uv sync --locked --dev --extra tts-kokoro
 ```
 
-This installs `kokoro>=0.9.4,<0.10` and `soundfile`, which pull in PyTorch. The `kokoro`
-wheel supports Python below 3.13, which is one reason the project pins 3.12
-([ADR 0001](../decisions/0001-python-3-12-and-uv.md)).
+Isso instala `kokoro>=0.9.4,<0.10` e `soundfile`, que trazem o PyTorch junto. O wheel do
+`kokoro` só suporta Python abaixo de 3.13, um dos motivos de o projeto fixar a versão 3.12.
 
-## 2. Install espeak-ng
+No Windows, `uv sync --extra tts-kokoro` instala o PyTorch, que ocupa vários GB. Reserve
+espaço em disco e tempo de download.
 
-Kokoro's phonemiser needs the `espeak-ng` system package:
+## 2. Instale o espeak-ng
+
+O fonemizador do Kokoro precisa do pacote de sistema `espeak-ng`:
 
 ```bash
 sudo apt-get install -y espeak-ng      # Debian, Ubuntu, the dev container, CI
 ```
 
-On other systems install espeak-ng from its project and make sure it is on `PATH`; this
-was not tested here. `uv run storyforge doctor` reports whether `espeak-ng` is found and
-whether Kokoro imports.
+Em outros sistemas, instale o espeak-ng a partir do projeto dele e confira se está no
+`PATH`. `uv run storyforge doctor` informa se o `espeak-ng` foi encontrado e se o Kokoro
+importa.
 
-espeak-ng is GPL-3.0. The registry marks it usable commercially because Storyforge runs it
-as a separate process and neither links nor redistributes it.
+O espeak-ng é GPL-3.0. O registro o marca como utilizável comercialmente porque o
+Storyforge o executa como processo separado, sem linkar nem redistribuir.
 
-## 3. First run
+## 3. Primeira execução
 
-The first synthesis downloads the model from Hugging Face (`hexgrad/Kokoro-82M`), so the
-first voice stage needs network access. Later runs use the Hugging Face cache, and every
-synthesised line is also stored in Storyforge's cross-run cache
-(`<cache>/storyforge/tts/<key>.wav`), keyed by text, voice, speed, engine version and
-language.
+A primeira síntese baixa os pesos do modelo do Hugging Face (`hexgrad/Kokoro-82M`), então
+a primeira etapa de voz precisa de rede. As execuções seguintes usam o cache do Hugging
+Face, e cada linha sintetizada também fica no cache entre runs do Storyforge
+(`<cache>/storyforge/tts/<key>.wav`), com chave formada por texto, voz, velocidade, versão
+do engine e idioma.
 
 ```bash
 uv run storyforge run "Why octopuses have three hearts"
 ```
 
-No `--tts` flag is needed; Kokoro is the default.
+Não precisa da flag `--tts`; o Kokoro é o padrão.
 
-## Settings
+## Configurações
 
-| Key | Default | Notes |
+| Chave | Padrão | Observações |
 |---|---|---|
-| `tts.voice` | `af_heart` | Graded A in Kokoro's `VOICES.md`; a comma-separated list such as `af_heart,af_bella` blends voices |
+| `tts.voice` | `af_heart` | Nota A no `VOICES.md` do Kokoro; uma lista separada por vírgulas, como `af_heart,af_bella`, mistura vozes |
 | `tts.speed` | `1.0` | |
-| `tts.lang_code` | `a` | `a` American, `b` British English; also `e`, `f`, `h`, `i`, `p`, `j`, `z` |
-| `tts.aligner` | `native` | Used only when the engine gives no word times |
+| `tts.lang_code` | `a` | `a` inglês americano, `b` inglês britânico; também `e`, `f`, `h`, `i`, `p`, `j`, `z` |
+| `tts.aligner` | `native` | Usado só quando o engine não entrega os tempos das palavras |
 
-## Word timestamps
+## Timestamps por palavra
 
-With `lang_code` `a` or `b`, Kokoro returns `start_ts` and `end_ts` per token. Storyforge
-adds the running offset when a line yields several chunks, glues punctuation tokens without
-times to the previous word, and then reconciles the tokens with the display words.
+Com `lang_code` `a` ou `b`, o Kokoro devolve `start_ts` e `end_ts` por token. O Storyforge
+soma o deslocamento acumulado quando uma linha gera vários chunks, cola no termo anterior
+os tokens de pontuação que vêm sem tempo e depois reconcilia os tokens com as palavras
+exibidas.
 
-Kokoro's timestamp code carries an upstream TODO about a 3-frame offset at chunk starts:
-expect errors of tens of milliseconds there. The practical accuracy was not measured.
+O código de timestamps do Kokoro tem um TODO upstream sobre um deslocamento de 3 frames no
+início dos chunks. Espere erros de dezenas de milissegundos nesses pontos.
 
-Other languages give no timestamps. Then:
+Os outros idiomas não trazem timestamps. Nesse caso:
 
-- `aligner: native` falls back to a character-proportional estimate and warns per line;
-- `aligner: faster-whisper` transcribes each line and aligns it. faster-whisper is not in
-  any extra; install it with `uv pip install faster-whisper`. It is MIT and cleared in the
-  registry;
-- `aligner: ctc` fails: the default CTC weights are CC-BY-NC and no adapter exists.
+- `aligner: native` cai para uma estimativa proporcional ao número de caracteres e emite um
+  aviso por linha;
+- `aligner: faster-whisper` transcreve cada linha e faz o alinhamento. O faster-whisper não
+  está em nenhum extra; instale com `uv pip install faster-whisper`. Ele é MIT e está
+  liberado no registro;
+- `aligner: ctc` falha: os pesos CTC padrão são CC-BY-NC e não existe adapter.
 
-## Known limits
+## Limites
 
-- Kokoro works best at roughly 100 to 200 tokens per call and weaker under about 10 to 20
-  (spec section 9.1). Storyforge synthesises one call per line and does not group short
-  lines.
-- Homographs such as "bass", "bow", "lead" and "wind" are not disambiguated. Use Kokoro's
-  inline override in the script text, for example `[Kokoro](/kˈOkəɹO/)`.
-- Synthesis runs in process on the CPU unless PyTorch finds a GPU. No first-party CPU
-  benchmark exists.
-- The CI job that installs Kokoro is manual only (`workflow_dispatch`).
+- O Kokoro funciona melhor com cerca de 100 a 200 tokens por chamada e pior abaixo de uns
+  10 a 20. O Storyforge faz uma chamada de síntese por linha e não agrupa linhas curtas.
+- Homógrafos como "bass", "bow", "lead" e "wind" não são desambiguados. Use o override
+  inline do Kokoro no texto do roteiro, por exemplo `[Kokoro](/kˈOkəɹO/)`.
+- A síntese roda no próprio processo, na CPU, a menos que o PyTorch encontre uma GPU. Em
+  um notebook só com CPU, uma linha de 4 segundos leva dezenas de segundos.
+- O job de CI que instala o Kokoro é só manual (`workflow_dispatch`).

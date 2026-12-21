@@ -1,68 +1,67 @@
-# How to implement an agent-skill route
+# Como implementar uma rota de agent skill
 
-Three visual routes, `gbro` (gbro-collage-broll), `opuscar` (lemo-opuscar) and `onetake`,
-are adapter boundaries only. Listing them in `visuals.routes` is safe: each reports why it is
-unavailable and the router falls through to the next route. This guide describes the
-boundary and what an implementation must do. Read
-[ADR 0006](../decisions/0006-agent-skill-isolation.md) and
-[security](../explanation/security.md) first.
+Três rotas visuais, `gbro` (gbro-collage-broll), `opuscar` (lemo-opuscar) e `onetake`, têm
+só o contrato do adapter. Listar qualquer uma em `visuals.routes` é seguro: cada uma informa
+por que está indisponível e o roteador segue para a próxima rota. Este guia descreve o
+contrato e o que uma implementação precisa fazer. Leia antes a página de
+[segurança](../explanation/security.md).
 
-## The boundary
+## O contrato
 
-`src/storyforge/adapters/agents.py`, class `AgentSkillRoute`:
+`src/storyforge/adapters/agents.py`, classe `AgentSkillRoute`:
 
-| Method | Now | Contract |
+| Método | Hoje | Contrato |
 |---|---|---|
-| `prepare(ctx)` | Returns a reason: non-commercial skill in a commercial run (onetake only), `claude` CLI not on `PATH`, `claude-agent-sdk` not installed (`uv sync --extra agent`), or "adapter boundary only in this version" | Return `None` when the environment is ready |
-| `author(ctx, req)` | Raises `RouteUnavailableError` | The only LLM-dependent phase: run the headless agent, return `AgentJob(session_id, cost_usd, workdir)` |
-| `collect(ctx, req, job)` | Raises `RouteUnavailableError` | Deterministic: re-render or verify by calling the skill's scripts directly, check the file with ffprobe, copy the MP4 into `05_visuals/assets/`, return `Fetched` |
-| `fetch(ctx, req)` | Calls the three in order and adds `job.cost_usd` to `ctx.extra["agent_cost_usd"]`, which the orchestrator adds to `totals.agent_cost_usd` | Keep as is |
+| `prepare(ctx)` | Devolve um motivo: skill não comercial em run comercial (só onetake), CLI `claude` fora do `PATH`, `claude-agent-sdk` não instalado (`uv sync --extra agent`) ou o aviso "adapter boundary only" | Devolver `None` quando o ambiente está pronto |
+| `author(ctx, req)` | Lança `RouteUnavailableError` | A única fase que depende de LLM: roda o agente headless e devolve `AgentJob(session_id, cost_usd, workdir)` |
+| `collect(ctx, req, job)` | Lança `RouteUnavailableError` | Determinístico: renderiza de novo ou verifica chamando os scripts da skill diretamente, confere o arquivo com ffprobe, copia o MP4 para `05_visuals/assets/` e devolve `Fetched` |
+| `fetch(ctx, req)` | Chama os três em ordem e soma `job.cost_usd` em `ctx.extra["agent_cost_usd"]`, que o orquestrador soma em `totals.agent_cost_usd` | Manter como está |
 
-Each skill is in `config/components.yaml` with a pinned commit and licence. The gate
-refuses `onetake` (PolyForm Noncommercial) in commercial runs, and the route refuses
-itself as well.
+Cada skill está em `config/components.yaml` com commit fixado e licença. O gate de licença
+recusa `onetake` (PolyForm Noncommercial) em runs comerciais, e a própria rota também se
+recusa.
 
-## Steps to implement `author()` and `collect()`
+## Passos para implementar `author()` e `collect()`
 
-1. Remove the "adapter boundary only" return from `prepare()` for that route, and check
-   whatever else the skill needs (node, ffmpeg 7 for lemo-opuscar, an image source for
-   gbro stills).
-2. Create a fresh working folder per shot, outside the Storyforge Git repository. Set
-   `runs_dir` outside the repository, or use a temporary folder and copy vetted outputs
-   back. Copy the pinned skill into `<workdir>/.claude/skills/<skill>/`. Never use the
-   skill's own clone as the working folder and never copy its `.claude/settings.json` or
-   `.mcp.json`.
-3. Call the Claude Agent SDK with:
+1. Remova de `prepare()` o retorno "adapter boundary only" daquela rota e confira o que mais
+   a skill precisa (node, ffmpeg 7 para o lemo-opuscar, uma fonte de imagem para os stills
+   do gbro).
+2. Crie uma pasta de trabalho nova por shot, fora do repositório Git do Storyforge. Defina
+   `runs_dir` fora do repositório ou use uma pasta temporária e copie de volta só as saídas
+   conferidas. Copie a skill fixada para a pasta de skills de projeto que o Claude Agent
+   SDK lê dentro de `<workdir>`. Nunca use o clone da skill como pasta de trabalho e nunca
+   copie o `settings.json` nem o `.mcp.json` dele.
+3. Chame o Claude Agent SDK com:
    - `cwd=<workdir>`, `setting_sources=["project"]`, `skills=[<skill>]`;
-   - minimal `allowed_tools`, `disallowed_tools=["WebFetch", "WebSearch"]`,
-     `permission_mode="dontAsk"` (never `bypassPermissions`);
-   - `max_turns`, `max_budget_usd=visuals.agent_budget_usd`, and an outer
-     `asyncio.timeout(visuals.agent_timeout_s)`;
-   - an explicit, minimal `env` and a dedicated `HOME`;
-   - scoped Bash rules such as `Bash(ffmpeg *)` only with the Bash sandbox enabled and
-     writes limited to the work folder.
-   Check at the `init` message that the skill loaded. Record `total_cost_usd`, turns,
-   session id and subtype.
-4. In `collect()`, assume the agent may have exited 0 without a valid file. Check that the
-   file exists, ffprobe parses it, and size, frame rate and duration are within tolerance.
-   For gbro the spec gives 720x1280, 24 fps, about 5 s, no audio stream; assemble upscales
-   with lanczos.
-5. Run skills that drive a browser in a hardened container: `--cap-drop ALL`,
-   `--security-opt no-new-privileges`, `--read-only`, `--network none` with a proxy that
-   injects the API key.
-6. Cache results by script-line hash in the cross-run cache, since agent renders are slow
-   or paid.
-7. Fill in the verify placeholders `collage.qa` and `onetake.continuity`.
-8. Add the agent cost to the per-run budget check (`max_cost_usd` is currently checked only
-   before LLM calls).
+   - `allowed_tools` mínimo, `disallowed_tools=["WebFetch", "WebSearch"]`,
+     `permission_mode="dontAsk"` (nunca `bypassPermissions`);
+   - `max_turns`, `max_budget_usd=visuals.agent_budget_usd` e um
+     `asyncio.timeout(visuals.agent_timeout_s)` por fora;
+   - um `env` explícito e mínimo e um `HOME` dedicado;
+   - regras de Bash com escopo, como `Bash(ffmpeg *)`, só com o sandbox do Bash ligado e
+     escrita limitada à pasta de trabalho.
+   Confira na mensagem `init` se a skill carregou. Registre `total_cost_usd`, os turnos, o
+   id da sessão e o subtype.
+4. Em `collect()`, considere que o agente pode ter saído com 0 sem um arquivo válido.
+   Confira se o arquivo existe, se o ffprobe consegue ler e se tamanho, taxa de quadros e
+   duração estão dentro da tolerância. O gbro gera 720x1280, 24 fps, cerca de 5 s, sem
+   faixa de áudio; o assemble faz upscale com lanczos.
+5. Rode as skills que controlam um navegador em um container endurecido: `--cap-drop ALL`,
+   `--security-opt no-new-privileges`, `--read-only`, `--network none` com um proxy que
+   injeta a chave de API.
+6. Guarde os resultados no cache entre runs, com o hash da linha do roteiro como chave,
+   porque os renders de agente são lentos ou pagos.
+7. Preencha os placeholders de verify `collage.qa` e `onetake.continuity`.
+8. Inclua o custo do agente na checagem de orçamento por run (`max_cost_usd` hoje só é
+   conferido antes das chamadas de LLM).
 
-## Open items from the spec
+## Pendências por skill
 
-| Skill | Open before implementing |
+| Skill | Resolver antes de implementar |
 |---|---|
-| gbro-collage-broll | Its default Google video model is shut down; the request body against `gemini-omni-1.1-flash`, price per second, quotas and Google's commercial terms for generated video are unverified; no image generator for stills outside Codex |
-| lemo-opuscar | Portrait quality untested; 30 to 60 minutes of agent time per film; needs ffmpeg 7 or later |
-| onetake | Non-commercial unless a Pro licence is recorded; its verifier probes at 1920x1080 |
+| gbro-collage-broll | O modelo de vídeo padrão do Google que ela usa foi desativado; o corpo da requisição para `gemini-omni-1.1-flash`, o preço por segundo, as cotas e os termos comerciais do Google para vídeo gerado precisam ser confirmados; não há gerador de imagem para os stills fora do Codex |
+| lemo-opuscar | Qualidade em retrato não testada; 30 a 60 minutos de agente por filme; precisa de ffmpeg 7 ou mais novo |
+| onetake | Não comercial, a menos que uma licença Pro esteja registrada; o verificador dela mede em 1920x1080 |
 
-The spec also notes that the sandbox settings JSON and the Python `SandboxSettings` type
-were not read.
+Confira também o JSON de configuração do sandbox e o tipo `SandboxSettings` do SDK em
+Python antes de escrever as regras do passo 3.

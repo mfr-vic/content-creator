@@ -1,20 +1,21 @@
-# Prompt evaluation
+# Avaliação de prompts
 
-Fixed briefs and rubrics for comparing prompt versions (spec section 12).
+Briefs e rubricas fixos para comparar versões de prompt.
 
-| Layer | What | Where it runs |
+| Camada | O quê | Onde roda |
 |---|---|---|
-| 1. Deterministic | the critique rules in `principles/` (verbatim payoff, beats covered, duration, style hard rules) | `evals/run.py`, any provider; CI with the demo or fixture provider |
-| 2. Rubric judges | anchored 1-5 rubrics in `evals/rubrics/`, scored by an LLM judge | manually, with a spend cap |
-| 3. Pairwise | the same case under two prompt versions, judged side by side in random order | manually |
-| 4. Human spot check | 20 to 30 items rated by a person, used to calibrate layers 2 and 3 | manually |
+| 1. Determinística | as regras de critique em `principles/` (payoff literal, beats cobertos, duração, regras rígidas de estilo) | `evals/run.py`, com qualquer provedor; no CI, com o provedor demo ou fixture |
+| 2. Juízes por rubrica | rubricas ancoradas de 1 a 5 em `evals/rubrics/`, pontuadas por um juiz LLM | manualmente, com teto de gasto |
+| 3. Pareada | o mesmo caso em duas versões de prompt, julgado lado a lado em ordem aleatória | manualmente |
+| 4. Conferência humana | 20 a 30 itens avaliados por uma pessoa, usados para calibrar as camadas 2 e 3 | manualmente |
 
-Run layer 1 over every case:
+Para rodar a camada 1 em todos os casos:
 
 ```bash
 uv run python evals/run.py --llm fake            # offline
 uv run python evals/run.py --llm anthropic       # real calls: costs money
 ```
 
-Results go to `evals/runs/<timestamp>/summary.json` (gitignored). The judge layers are not
-automated here; when they are, run them through the Message Batches API with a budget.
+Os resultados vão para `evals/runs/<timestamp>/summary.json` (fora do Git). As camadas com
+juiz não são automatizadas. Para rodá-las em volume, use a Message Batches API com um teto
+de gasto.

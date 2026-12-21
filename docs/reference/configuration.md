@@ -1,139 +1,136 @@
-# Configuration reference
+# Referência de configuração
 
-Source of truth: `src/storyforge/settings.py`. The JSON Schema is exported to
+A definição fica em `src/storyforge/settings.py`. O JSON Schema é exportado para
 `schemas/settings.schema.json`.
 
-## Sources and precedence
+## Fontes e precedência
 
-Highest first:
+Da maior para a menor:
 
-1. Init arguments. The CLI passes `--llm`, `--tts` and `--commercial/--non-commercial`
-   this way.
-2. Environment variables with prefix `STORYFORGE_` and `__` between levels, for example
-   `STORYFORGE_LLM__SCRIPT_MODEL=claude-sonnet-5-5` or `STORYFORGE_COMMERCIAL=true`.
-3. `.env` in the working directory.
-4. The YAML file: `config/storyforge.yaml`, or the file given with `-c/--config`. A
-   missing file means no YAML layer.
-5. The secrets directory source of pydantic-settings.
-6. The defaults below.
+1. Argumentos de inicialização. A CLI passa `--llm`, `--tts` e
+   `--commercial/--non-commercial` por aqui.
+2. Variáveis de ambiente com o prefixo `STORYFORGE_` e `__` entre os níveis, por exemplo
+   `STORYFORGE_LLM__SCRIPT_MODEL=claude-sonnet-5-5` ou `STORYFORGE_COMMERCIAL=true`.
+3. O `.env` do diretório de trabalho.
+4. O arquivo YAML: `config/storyforge.yaml`, ou o arquivo passado com `-c/--config`. Se o
+   arquivo não existe, essa camada fica vazia.
+5. O diretório de segredos do pydantic-settings.
+6. Os valores padrão abaixo.
 
-Unknown top-level keys are ignored (`extra="ignore"`); unknown keys inside a group are
-rejected (`extra="forbid"`).
+Chaves desconhecidas no nível raiz são ignoradas (`extra="ignore"`). Chaves desconhecidas
+dentro de um grupo são rejeitadas (`extra="forbid"`).
 
-The resolved settings, without secrets, are written to `runs/<id>/config.snapshot.yaml` and
-hashed into `manifest.config_sha256`. Each stage's cache key includes only the keys that
-stage reads; see the stage pages.
+A configuração resolvida, sem segredos, é gravada em `runs/<id>/config.snapshot.yaml` e o
+hash dela vai para `manifest.config_sha256`. A chave de cache de cada estágio inclui só as
+chaves que aquele estágio lê; veja as páginas dos estágios.
 
-## Status column
+## Coluna Status
 
-| Value | Meaning |
+| Valor | Significado |
 |---|---|
-| proposed | The spec or the code marks it as a design default with no cited source. Keep it in configuration and calibrate it. |
-| open | The spec lists it as an open question with no figure (section 17). |
-| fact | A platform or format value the spec cites, or a technical constant. |
-| unread | Defined in `settings.py` but not read by any code in this version. |
-| (blank) | An implementation choice. |
+| proposed | Padrão de projeto sem fonte citada. Mantenha na configuração e calibre. |
+| open | Questão em aberto, sem valor de referência. |
+| fact | Valor de plataforma ou de formato com fonte, ou constante técnica. |
+| unread | Definido em `settings.py`, mas nenhum código lê. |
+| (vazio) | Escolha de implementação. |
 
-The spec states that all groups beyond `llm` and the top level are proposed (section 4).
-The table marks the individual values the spec or the code calls proposed.
+## Nível raiz
 
-## Top level
-
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `commercial` | `false` | | `true` makes the licence gate refuse non-commercial or unverified components. Fixed per run at creation. |
-| `runs_dir` | `runs` | | Move it outside the repository if you enable agent skills ([security](../explanation/security.md)) |
+| `commercial` | `false` | | Com `true`, o gate de licença recusa componentes não comerciais ou não verificados. Fixado por execução na criação. |
+| `runs_dir` | `runs` | | Coloque fora do repositório se você habilitar agent skills ([segurança](../explanation/security.md)) |
 | `max_parallel` | `2` | unread | |
-| `max_cost_usd` | `2.0` | proposed | Per-run LLM spend guard, checked before every LLM call |
-| `tool_timeout_s` | `900.0` | | Default timeout for every external tool run through `ctx.tool` |
+| `max_cost_usd` | `2.0` | proposed | Teto de gasto com LLM por execução, verificado antes de cada chamada |
+| `tool_timeout_s` | `900.0` | | Timeout padrão de toda ferramenta externa executada por `ctx.tool` |
 | `principles_dir` | `principles` | | |
 | `prompts_dir` | `prompts` | | |
-| `components_file` | `config/components.yaml` | | Licence registry |
-| `cas_dir` | `null` | | Cross-run cache; `null` means `platformdirs.user_cache_dir("storyforge")` |
+| `components_file` | `config/components.yaml` | | Registro de licenças |
+| `cas_dir` | `null` | | Cache entre execuções; `null` equivale a `platformdirs.user_cache_dir("storyforge")` |
 
 ## llm
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `provider` | `anthropic` | | `anthropic`, `fake` (offline demo), `fixture` (recorded replies), `ollama` |
-| `ideate_model` | `claude-sonnet-5-5` | proposed | Used by prepare and ideate |
-| `script_model` | `claude-opus-5-5` | proposed | Used by script, and by critique for revisions |
-| `critique_model` | `claude-haiku-5-5` | proposed | Judges |
-| `arbitration_model` | `claude-opus-5-5` | unread | Optional arbitration pass in the spec, not implemented |
+| `provider` | `anthropic` | | `anthropic`, `fake` (demonstração offline), `fixture` (respostas gravadas), `ollama` |
+| `ideate_model` | `claude-sonnet-5-5` | proposed | Usado por prepare e ideate |
+| `script_model` | `claude-opus-5-5` | proposed | Usado por script, e por critique nas revisões |
+| `critique_model` | `claude-haiku-5-5` | proposed | Juízes |
+| `arbitration_model` | `claude-opus-5-5` | unread | Não há passo de arbitragem |
 | `ideate_effort` | `medium` | proposed | |
 | `script_effort` | `high` | proposed | |
 | `critique_effort` | `medium` | proposed | |
 | `effort` | `high` | unread | |
-| `max_tokens` | `8000` | | Doubled once on a `max_tokens` stop |
-| `refusal_fallback` | `true` | | Server-side refusal fallback beta for Opus 5.5 and Sonnet 5.5 ([ADR 0005](../decisions/0005-default-models-per-stage.md)) |
-| `fixtures_dir` | `tests/fixtures/llm` | | Where the fixture provider reads and recording writes |
-| `record` | `false` | | `true` writes each parsed reply as a fixture ([how-to](../how-to/record-llm-fixtures.md)) |
+| `max_tokens` | `8000` | | Dobrado uma vez quando a resposta para em `max_tokens` |
+| `refusal_fallback` | `true` | | Beta de fallback de recusa no servidor para Opus 5.5 e Sonnet 5.5 |
+| `fixtures_dir` | `tests/fixtures/llm` | | Onde o provedor fixture lê e onde a gravação escreve |
+| `record` | `false` | | Com `true`, grava cada resposta validada como fixture ([guia](../how-to/record-llm-fixtures.md)) |
 | `ollama_base_url` | `http://127.0.0.1:11434/v1` | | |
 
 ## tts
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
 | `engine` | `kokoro` | | `kokoro`, `voicestudio`, `fake` |
-| `voice` | `af_heart` | | Kokoro voice id |
+| `voice` | `af_heart` | | Id da voz do Kokoro |
 | `speed` | `1.0` | | |
-| `lang_code` | `a` | | Kokoro language; native word times only for `a` and `b` |
-| `pause_within_beat_ms` | `200` | proposed | Spec range 150 to 250 ms, "a convention with no source" |
-| `pause_section_ms` | `500` | proposed | Spec range 400 to 600 ms |
-| `trim_threshold_db` | `-50.0` | | Silence threshold for trimming |
-| `aligner` | `native` | | `native`, `faster-whisper`, `ctc` (research only; fails) |
-| `min_match_ratio` | `0.9` | proposed | Below this a line is re-synthesised once |
+| `lang_code` | `a` | | Idioma do Kokoro; tempos de palavra nativos só para `a` e `b` |
+| `pause_within_beat_ms` | `200` | proposed | Faixa de 150 a 250 ms, convenção sem fonte |
+| `pause_section_ms` | `500` | proposed | Faixa de 400 a 600 ms |
+| `trim_threshold_db` | `-50.0` | | Limiar de silêncio para o corte |
+| `aligner` | `native` | | `native`, `faster-whisper`, `ctc` (só para pesquisa; falha) |
+| `min_match_ratio` | `0.9` | proposed | Abaixo disso, a linha é sintetizada de novo uma vez |
 
 ### tts.voicestudio
 
-| Key | Default | Notes |
+| Chave | Padrão | Notas |
 |---|---|---|
 | `url` | `http://127.0.0.1:3900` | |
 | `model` | `tts-1` | |
-| `engine_component` | `voicestudio-omnivoice` | Registry id judged by the gate (CC-BY-NC) |
+| `engine_component` | `voicestudio-omnivoice` | Id do registro avaliado pelo gate (CC-BY-NC) |
 | `voice` | `default` | |
 | `clone` | `false` | |
-| `consent_ref` | `null` | Required when `clone` is true |
+| `consent_ref` | `null` | Obrigatório quando `clone` é true |
 
 ## visuals
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `routes` | `[stock_video, stock_photo, title_card]` | proposed | Tried in order per shot; also `test`, `gameplay`, `gbro`, `opuscar`, `onetake` |
+| `routes` | `[stock_video, stock_photo, title_card]` | proposed | Tentadas em ordem para cada cena; também `test`, `gameplay`, `gbro`, `opuscar`, `onetake` |
 | `stock_video_providers` | `[pexels, pixabay]` | proposed | |
 | `stock_photo_providers` | `[pexels, pixabay]` | proposed | |
-| `gameplay_dir` | `null` | | Folder of clips with `.licence.yaml` sidecars |
-| `max_download_mb` | `200` | | Per file |
+| `gameplay_dir` | `null` | | Pasta de clipes com arquivos `.licence.yaml` ao lado |
+| `max_download_mb` | `200` | | Por arquivo |
 | `max_source_duration_s` | `1800` | unread | |
-| `search_cache_hours` | `24` | proposed | Spec adapter rule |
-| `agent_budget_usd` | `2.0` | unread | For agent-skill routes, not implemented |
-| `agent_timeout_s` | `3600` | unread | Same |
+| `search_cache_hours` | `24` | proposed | Validade do cache de busca |
+| `agent_budget_usd` | `2.0` | unread | Previsto para as rotas de agent skill |
+| `agent_timeout_s` | `3600` | unread | Idem |
 | `title_card_colors` | `[0x1d3557, 0x457b9d, 0xe63946, 0x2a9d8f]` | | |
 
 ## captions
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `mode` | `engage` | proposed | `engage` (word by word) or `signal` (key terms only) |
-| `max_words` | `3` | proposed | Spec: 2 to 5 word chunks |
+| `mode` | `engage` | proposed | `engage` (palavra por palavra) ou `signal` (só termos-chave) |
+| `max_words` | `3` | proposed | Blocos de 2 a 5 palavras |
 | `max_chars` | `18` | | |
-| `max_gap_s` | `0.6` | | A longer pause starts a new chunk |
+| `max_gap_s` | `0.6` | | Uma pausa maior abre um bloco novo |
 | `font_name` | `Montserrat ExtraBold` | | |
-| `font_file` | `assets/fonts/Montserrat-ExtraBold.ttf` | | OFL-1.1; part of the assemble cache key |
+| `font_file` | `assets/fonts/Montserrat-ExtraBold.ttf` | | OFL-1.1; entra na chave de cache do assemble |
 | `font_size` | `84` | | |
 | `outline` | `6` | | |
 | `shadow` | `2` | | |
-| `y` | `1250` | proposed | Spec band about y 1150 to 1400 |
-| `margin_x` | `120` | proposed | 840 px line width centred at x = 540 |
-| `highlight_bgr` | `00E5FF` | | ASS colour of the active word |
-| `pop` | `true` | | Short scale animation on the active word |
+| `y` | `1250` | proposed | Faixa aproximada de y 1150 a 1400 |
+| `margin_x` | `120` | proposed | Linha de 840 px centralizada em x = 540 |
+| `highlight_bgr` | `00E5FF` | | Cor ASS da palavra ativa |
+| `pop` | `true` | | Animação curta de escala na palavra ativa |
 
 ## safe_zone
 
-In 1080x1920 coordinates. Proposed values from third-party estimates (spec section 11); no
-platform publishes official figures.
+Em coordenadas de 1080x1920. São valores propostos a partir de estimativas de terceiros;
+nenhuma plataforma publica números oficiais.
 
-| Key | Default |
+| Chave | Padrão |
 |---|---|
 | `top` | `260` |
 | `bottom` | `1500` |
@@ -142,105 +139,105 @@ platform publishes official figures.
 
 ## audio
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `target_lufs` | `-14.0` | proposed | The spec found no official loudness target for Shorts, Reels or TikTok |
+| `target_lufs` | `-14.0` | proposed | Não há alvo oficial de loudness para Shorts, Reels ou TikTok |
 | `true_peak_db` | `-1.5` | proposed | |
 | `lra` | `11.0` | | |
-| `tolerance_lu` | `1.0` | proposed | Verify and assemble fail outside it |
-| `music_dir` | `null` | | Tracks with `.licence.yaml` sidecars ([how-to](../how-to/music.md)) |
-| `music_gain_db` | `-15.0` | proposed | Spec: bed 12 to 18 dB below the voice |
+| `tolerance_lu` | `1.0` | proposed | Fora dessa margem, verify e assemble falham |
+| `music_dir` | `null` | | Faixas com arquivos `.licence.yaml` ao lado ([guia](../how-to/music.md)) |
+| `music_gain_db` | `-15.0` | proposed | Trilha de 12 a 18 dB abaixo da voz |
 
 ## video
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `width` | `1080` | fact | One master format for all three platforms |
+| `width` | `1080` | fact | Um formato master para as três plataformas |
 | `height` | `1920` | fact | |
 | `fps` | `30` | | |
 | `crf` | `18` | | |
 | `preset` | `slow` | | |
 | `maxrate` | `12M` | | |
 | `bufsize` | `24M` | | |
-| `duration_tolerance_s` | `0.5` | | `final.mp4` against the narration |
-| `max_duration_s` | `180.0` | fact | YouTube Shorts limit, spec section 11 |
+| `duration_tolerance_s` | `0.5` | | `final.mp4` em relação à narração |
+| `max_duration_s` | `180.0` | fact | Limite do YouTube Shorts |
 
 ## variation
 
-| Key | Default | Status |
+| Chave | Padrão | Status |
 |---|---|---|
 | `window` | `10` | proposed |
 | `max_reuse` | `{style: 3, arc: 4, template: 3, hook_archetype: 3}` | proposed |
 
 ## ideate
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `n_directions` | `8` | proposed | Spec: 8 to 12 |
+| `n_directions` | `8` | proposed | Faixa de 8 a 12 |
 | `ideas_per_direction` | `2` | proposed | |
-| `novelty_min` | `0.25` | proposed | Against the default idea; calibrated for no embedder |
+| `novelty_min` | `0.25` | proposed | Em relação à ideia padrão; calibrado para uso sem embedder |
 | `pool_min_distance` | `0.15` | proposed | |
 | `min_pool` | `6` | proposed | |
 
 ## script
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `words_per_minute` | `155.0` | open | The spec gives no figure |
-| `duration_tolerance` | `0.25` | proposed | Fraction of the target duration |
+| `words_per_minute` | `155.0` | open | Sem valor de referência |
+| `duration_tolerance` | `0.25` | proposed | Fração da duração alvo |
 | `default_audience` | `curious general audience, 18-45` | | |
-| `default_platform` | `youtube_shorts` | | Also `tiktok`, `reels` |
+| `default_platform` | `youtube_shorts` | | Também `tiktok`, `reels` |
 | `default_duration_s` | `45.0` | | |
 
 ## critique
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
-| `max_rounds` | `2` | open | Revisions; up to `max_rounds + 1` evaluation rounds |
+| `max_rounds` | `2` | open | Revisões; até `max_rounds + 1` rodadas de avaliação |
 | `judge_samples` | `3` | proposed | |
-| `hook_pass` | `7.0` | proposed | Fallback only: `params.pass` on `hook.rubric_total` in `principles/hooks.yaml` takes precedence |
+| `hook_pass` | `7.0` | proposed | Só como fallback: `params.pass` de `hook.rubric_total` em `principles/hooks.yaml` tem precedência |
 
 ## verify
 
-| Key | Default | Status |
+| Chave | Padrão | Status |
 |---|---|---|
-| `hook_window_s` | `3.0` | lore (the 3-second hook is practitioner lore) |
+| `hook_window_s` | `3.0` | lore (o gancho de 3 segundos é folclore de quem produz) |
 | `contiguity_s` | `0.5` | proposed |
 | `similarity_window` | `10` | proposed |
 | `similarity_max` | `0.6` | proposed |
 
 ## publish
 
-| Key | Default | Status | Notes |
+| Chave | Padrão | Status | Notas |
 |---|---|---|---|
 | `platforms` | `[youtube]` | | `youtube`, `tiktok`, `instagram` |
-| `privacy` | `private` | | Any other value blocks the YouTube upload |
-| `dry_run` | `true` | | Nothing leaves the machine until this is `false` |
+| `privacy` | `private` | | Qualquer outro valor bloqueia o upload no YouTube |
+| `dry_run` | `true` | | Nada sai da máquina enquanto isso não for `false` |
 | `disclosure_default` | `true` | proposed | |
-| `category_id` | `"22"` | | Placeholder from memory in the spec; look it up with `videoCategories.list` |
-| `max_uploads_per_day` | `3` | proposed | Real uploads across all runs in 24 hours |
-| `oauth_client_file` | `null` | | OAuth client JSON for YouTube |
+| `category_id` | `"22"` | | Valor provisório; confirme com `videoCategories.list` |
+| `max_uploads_per_day` | `3` | proposed | Uploads reais somando todas as execuções em 24 horas |
+| `oauth_client_file` | `null` | | JSON do cliente OAuth do YouTube |
 
-## Secrets
+## Segredos
 
-Secrets are `SecretStr` fields, excluded from the snapshot and the manifest. Each accepts
-the conventional variable name or the `STORYFORGE_` form.
+Segredos são campos `SecretStr`, fora do snapshot e do manifesto. Cada um aceita o nome
+convencional da variável ou a forma com `STORYFORGE_`.
 
-| Field | Variables | Read by |
+| Campo | Variáveis | Lido por |
 |---|---|---|
-| `anthropic_api_key` | `ANTHROPIC_API_KEY`, `STORYFORGE_ANTHROPIC_API_KEY` | Anthropic provider |
-| `pexels_api_key` | `PEXELS_API_KEY`, `STORYFORGE_PEXELS_API_KEY` | stock routes |
-| `pixabay_api_key` | `PIXABAY_API_KEY`, `STORYFORGE_PIXABAY_API_KEY` | stock routes |
-| `gemini_api_key` | `GEMINI_API_KEY`, `STORYFORGE_GEMINI_API_KEY` | unread (gbro route not implemented) |
-| `omnivoice_api_key` | `OMNIVOICE_API_KEY`, `STORYFORGE_OMNIVOICE_API_KEY` | VoiceStudio engine |
+| `anthropic_api_key` | `ANTHROPIC_API_KEY`, `STORYFORGE_ANTHROPIC_API_KEY` | provedor Anthropic |
+| `pexels_api_key` | `PEXELS_API_KEY`, `STORYFORGE_PEXELS_API_KEY` | rotas de stock |
+| `pixabay_api_key` | `PIXABAY_API_KEY`, `STORYFORGE_PIXABAY_API_KEY` | rotas de stock |
+| `gemini_api_key` | `GEMINI_API_KEY`, `STORYFORGE_GEMINI_API_KEY` | unread (a rota gbro não está implementada) |
+| `omnivoice_api_key` | `OMNIVOICE_API_KEY`, `STORYFORGE_OMNIVOICE_API_KEY` | motor VoiceStudio |
 
-The YouTube OAuth token is not a setting; it is kept in the OS keyring
-([YouTube upload](../how-to/youtube-upload.md)).
+O token OAuth do YouTube não é um ajuste de configuração. Ele fica no keyring do sistema
+([upload no YouTube](../how-to/youtube-upload.md)).
 
-## Values in principles YAML
+## Valores nos YAML de principles
 
-Some thresholds also appear as `check.params` in `principles/*.yaml`. Where both exist, the
-code is not consistent: `hook.rubric_total` uses the YAML `pass` before
-`critique.hook_pass`, while ideate uses `ideate.novelty_min` and
-`ideate.pool_min_distance` and ignores the YAML `min` and `min_distance`. Change both when
-you change one.
+Alguns limiares também aparecem como `check.params` em `principles/*.yaml`. Quando o valor
+existe nos dois lugares, o código não é consistente: `hook.rubric_total` usa o `pass` do
+YAML antes de `critique.hook_pass`, enquanto o ideate usa `ideate.novelty_min` e
+`ideate.pool_min_distance` e ignora o `min` e o `min_distance` do YAML. Ao mudar um, mude
+o outro.

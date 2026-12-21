@@ -1,110 +1,113 @@
-# Caching and the manifest
+# Cache e manifesto
 
-This page explains how Storyforge decides whether a stage must run, and what the manifest
-records. The decisions behind it are [ADR 0002](../decisions/0002-hand-written-stage-dag.md),
-[ADR 0003](../decisions/0003-manifest-as-single-source-of-truth.md) and
-[ADR 0004](../decisions/0004-replay-based-reproducibility.md).
+Esta página explica como o Storyforge decide se um estágio precisa rodar e o que o
+manifesto registra.
 
-## The run directory
+## O diretório da execução
 
 ```text
 runs/<run_id>/
-  manifest.json          the run record, rewritten atomically after every stage
-  .lock                  held by the process running the run
-  config.snapshot.yaml   resolved settings without secrets
-  input.json, inputs/    topic, brief file and source copies from the CLI
+  manifest.json          o registro da execução, regravado de forma atômica após cada estágio
+  .lock                  mantido pelo processo que está rodando a execução
+  config.snapshot.yaml   configuração resolvida, sem segredos
+  input.json, inputs/    tema, arquivo de brief e cópias das fontes vindas da CLI
   00_prepare/ ... 08_publish/
   logs/<stage>.jsonl, logs/<stage>.<tool>.<label>.<n>.stderr.log
   llm/<call_id>.request.json, llm/<call_id>.response.json
-  publish.state.json     after a real upload
-  metrics.jsonl          after `storyforge metrics`
+  publish.state.json     depois de um upload real
+  metrics.jsonl          depois de `storyforge metrics`
 ```
 
-## The cache key
+## A chave de cache
 
-`Pipeline.cache_key` (`src/storyforge/pipeline/dag.py`) hashes a canonical JSON object with:
+`Pipeline.cache_key` (`src/storyforge/pipeline/dag.py`) faz o hash de um objeto JSON
+canônico com:
 
-| Field | Content |
+| Campo | Conteúdo |
 |---|---|
-| `stage` | Name |
-| `code_version` | `StageSpec.version`, bumped by hand when code changes output |
-| `inputs` | SHA-256 of each declared file: repo inputs (principles, registry, font), upstream run files, root inputs (`input.json`, `inputs/`) |
-| `config` | Only the config keys the stage declares, plus `commercial`, plus the approval hash for publish |
-| `prompts` | Template SHA-256 of each declared prompt and its system prompt |
-| `model` | The configured model ids for the stage, comma-joined |
-| `tools` | First line of `<tool> -version` for each declared tool, or `missing` |
-| `upstream` | For each dependency: its cache key and its output hashes |
+| `stage` | Nome |
+| `code_version` | `StageSpec.version`, incrementado à mão quando o código muda a saída |
+| `inputs` | SHA-256 de cada arquivo declarado: entradas do repositório (principles, registro, fonte), arquivos de estágios anteriores, entradas raiz (`input.json`, `inputs/`) |
+| `config` | Só as chaves de configuração que o estágio declara, mais `commercial`, mais o hash da aprovação no publish |
+| `prompts` | SHA-256 do template de cada prompt declarado e do system prompt dele |
+| `model` | Os ids de modelo configurados para o estágio, separados por vírgula |
+| `tools` | Primeira linha de `<tool> -version` para cada ferramenta declarada, ou `missing` |
+| `upstream` | Para cada dependência: a chave de cache e os hashes de saída dela |
 
-Determinism rules: hash contents, never paths or modification times; JSON with sorted keys
-and no spaces; floats rounded to 6 places; text normalised to NFC with `\n`; no timestamps,
-hostnames or secrets.
+Regras de determinismo: o hash é do conteúdo, nunca de caminhos ou datas de modificação;
+JSON com chaves ordenadas e sem espaços; floats arredondados para 6 casas; texto
+normalizado em NFC com `\n`; sem timestamps, hostnames ou segredos.
 
-Including upstream output hashes is an extension of the spec's key, which lists only
-upstream keys. It means a `--force` rerun that produces different output invalidates later
-stages, and one that produces identical output does not.
+Como a chave inclui os hashes de saída das dependências, um `--force` que produz saída
+diferente invalida os estágios seguintes, e um que produz saída idêntica não invalida.
 
-## The stage contract
+## O contrato do estágio
 
-1. Every dependency must be `succeeded` or `cached`, or the stage fails.
-2. Before `assemble` and `publish`, the licence gate runs again, over the assets too.
-3. Compute the key. If the record says `succeeded` or `cached` with the same key, and every
-   recorded output exists with its recorded hash, mark the stage `cached` and stop.
-4. Otherwise mark it `running`, write into `NN_stage.tmp-<pid>/`, and on success replace the
-   old folder with `os.replace`, hash every output file, and save the manifest.
-5. On failure, move the temporary folder to `NN_stage.failed/` for inspection (never cached)
-   and record `failed` with the error.
+1. Toda dependência precisa estar em `succeeded` ou `cached`, senão o estágio falha.
+2. Antes de `assemble` e de `publish`, o gate de licença roda de novo, agora também sobre
+   os assets.
+3. A chave é calculada. Se o registro diz `succeeded` ou `cached` com a mesma chave, e toda
+   saída registrada existe com o hash registrado, o estágio é marcado como `cached` e para
+   por aí.
+4. Caso contrário, o estágio é marcado como `running` e escreve em `NN_stage.tmp-<pid>/`.
+   Em caso de sucesso, a pasta antiga é substituída com `os.replace`, cada arquivo de saída
+   recebe seu hash e o manifesto é salvo.
+5. Em caso de falha, a pasta temporária vai para `NN_stage.failed/` para inspeção (nunca
+   entra no cache) e o estágio fica como `failed`, com o erro.
 
-A crash therefore leaves either the old complete stage folder or none. `os.replace` is
-atomic only within one filesystem; keep `runs_dir` on one mount.
+Uma queda no meio deixa a pasta antiga completa do estágio ou nenhuma. O `os.replace` só é
+atômico dentro de um mesmo sistema de arquivos, então mantenha o `runs_dir` em uma única
+montagem.
 
-## What is not in a key
+## O que não entra na chave
 
-Some inputs are read but deliberately or currently not hashed:
+Algumas entradas são lidas mas não entram no hash:
 
-| Stage | Not in the key |
+| Estágio | Fora da chave |
 |---|---|
-| ideate | earlier runs (variation window, novelty archive) |
-| voice | the TTS package version (it is in the per-line cache key) |
-| visuals | stock search results, API key presence, `gameplay_dir` contents |
-| verify | earlier runs used for `similarity.recent` |
-| assemble | music file contents |
+| ideate | execuções anteriores (janela de variação, arquivo de novidade) |
+| voice | a versão do pacote de TTS (ela está na chave de cache por linha) |
+| visuals | resultados de busca de stock, presença de chave de API, conteúdo de `gameplay_dir` |
+| verify | execuções anteriores usadas em `similarity.recent` |
+| assemble | conteúdo dos arquivos de música |
 
-Use `--force <stage>` when one of these changes and you want the stage to run again.
+Use `--force <stage>` quando uma delas mudar e você quiser que o estágio rode de novo.
 
-## The cross-run cache
+## O cache entre execuções
 
-Expensive pure results are shared across runs under `cas_dir` or the platform user cache
-directory:
+Resultados puros e caros são compartilhados entre execuções em `cas_dir`, ou no diretório
+de cache do usuário da plataforma:
 
-| Folder | Content | Key |
+| Pasta | Conteúdo | Chave |
 |---|---|---|
-| `tts/` | Line audio and word times | text, voice, speed, engine name and version, language |
-| `stock-search/` | Search responses, for `search_cache_hours` | URL and public parameters |
-| `stock-files/` | Downloaded files | download URL |
+| `tts/` | Áudio de cada linha e tempos das palavras | texto, voz, velocidade, nome e versão do motor, idioma |
+| `stock-search/` | Respostas de busca, por `search_cache_hours` | URL e parâmetros públicos |
+| `stock-files/` | Arquivos baixados | URL de download |
 
-Files are copied into the run, so a run folder is self-contained. Deviation from the spec:
-the spec proposes `~/.cache/storyforge/cas/<sha256[:2]>/<sha256>` with copies or hard
-links; the code uses the three flat folders above and always copies.
+Os arquivos são sempre copiados para dentro da execução, então a pasta de uma execução é
+autossuficiente.
 
-## What the manifest records
+## O que o manifesto registra
 
-- Run metadata: schema version (1), run id, creation time, storyforge version, git commit,
-  `commercial`, `config_sha256`, `prices_as_of`, topic.
-- `components`: every component id the licence gate judged, with its licence.
-- `environment`: Python version, platform, storyforge version, ffmpeg version line,
-  `uv.lock` SHA-256.
-- Per stage: status, cache key, start and finish time, duration, attempts, input and output
-  hashes, decisions, LLM call records, tool runs (argv, cwd, exit code, timeout flag,
-  duration, log path, tool version), warnings, error.
-- `approval`: approver, time, SHA-256 of `final.mp4`, note.
-- `totals`: wall time of stages actually run, LLM cost, agent cost, input and output tokens,
-  time in external tools, output duration.
+- Metadados da execução: versão do schema (1), id da execução, horário de criação, versão
+  do storyforge, commit do git, `commercial`, `config_sha256`, `prices_as_of`, tema.
+- `components`: o id de cada componente avaliado pelo gate de licença, com sua licença.
+- `environment`: versão do Python, plataforma, versão do storyforge, linha de versão do
+  ffmpeg, SHA-256 do `uv.lock`.
+- Por estágio: status, chave de cache, horário de início e de fim, duração, tentativas,
+  hashes de entrada e de saída, decisões, registros das chamadas de LLM, execuções de
+  ferramentas (argv, cwd, código de saída, flag de timeout, duração, caminho do log, versão
+  da ferramenta), avisos, erro.
+- `approval`: aprovador, horário, SHA-256 do `final.mp4`, nota.
+- `totals`: tempo de relógio dos estágios que rodaram de fato, custo de LLM, custo de
+  agente, tokens de entrada e de saída, tempo em ferramentas externas, duração da saída.
 
-Every dollar figure is an estimate from `src/storyforge/llm/prices.yaml` (dated
-2026-12-21); the invoice is authoritative.
+Todo valor em dólar é uma estimativa calculada a partir de
+`src/storyforge/llm/prices.yaml`. O que vale é a fatura.
 
-## Decisions
+## Decisões
 
-A `Decision` has `id` (such as `script.template`), `stage`, `choice`, `alternatives`,
-`rationale`, `principle_refs`, `decided_by` (`llm`, `rule`, `config` or `human`) and an optional
-`confidence`. `storyforge approve` prints every decision before asking for approval.
+Uma `Decision` tem `id` (como `script.template`), `stage`, `choice`, `alternatives`,
+`rationale`, `principle_refs`, `decided_by` (`llm`, `rule`, `config` ou `human`) e um
+`confidence` opcional. O `storyforge approve` imprime todas as decisões antes de pedir a
+aprovação.

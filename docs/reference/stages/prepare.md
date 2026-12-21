@@ -1,113 +1,113 @@
-# Stage 0: prepare
+# Estágio 0: prepare
 
-Module: `src/storyforge/stages/prepare.py`. Run folder: `00_prepare/`.
+Módulo: `src/storyforge/stages/prepare.py`. Pasta da execução: `00_prepare/`.
 
-## Purpose
+## Objetivo
 
-Turn a topic, or a brief file, into a validated `Brief` with key facts, an audience and
-any user-supplied sources. The rule is "no brief, no script": a brief without key facts
-stops the run.
+Transformar um tópico, ou um arquivo de brief, em um `Brief` validado, com fatos-chave,
+público e as fontes fornecidas pelo usuário. Sem brief não há roteiro: um brief sem
+fatos-chave interrompe a execução.
 
-## Inputs
+## Entradas
 
-| Input | Where it comes from |
+| Entrada | De onde vem |
 |---|---|
-| `input.json` | Written by the CLI at run creation: `{topic, brief_file, sources}` |
-| `inputs/brief.json` | Optional. Copied and validated by the CLI when the `run` argument is a `.json`, `.yaml` or `.yml` file |
-| `inputs/source-NN.<ext>` | Optional. Copies of files passed with `--source` (repeatable) |
+| `input.json` | Escrito pela CLI na criação da execução: `{topic, brief_file, sources}` |
+| `inputs/brief.json` | Opcional. Copiado e validado pela CLI quando o argumento de `run` é um arquivo `.json`, `.yaml` ou `.yml` |
+| `inputs/source-NN.<ext>` | Opcional. Cópias dos arquivos passados com `--source` (pode ser repetido) |
 
-Sources are local files only. The spec leaves the fetcher open and none is implemented.
+As fontes são apenas arquivos locais. Não há download de URLs.
 
-## Outputs
+## Saídas
 
-| File | Content |
+| Arquivo | Conteúdo |
 |---|---|
 | `brief.json` | `Brief` (`schemas/brief.schema.json`) |
-| `sources/<sha256>.txt` | Sanitised text of each source, named by the SHA-256 of the sanitised text |
+| `sources/<sha256>.txt` | Texto sanitizado de cada fonte, nomeado pelo SHA-256 do texto sanitizado |
 
-Each `Source` in the brief has `trust: "untrusted"` (the model default), the file URI of the
-copied input, a title, `retrieved_at` and `excerpt_sha256`.
+Cada `Source` do brief tem `trust: "untrusted"` (o padrão do modelo), a URI de arquivo da
+entrada copiada, um título, `retrieved_at` e `excerpt_sha256`.
 
-## Configuration keys
+## Chaves de configuração
 
 `llm.provider`, `llm.max_tokens`, `llm.refusal_fallback`, `llm.ideate_model`,
 `llm.ideate_effort`, `script.default_audience`, `script.default_platform`,
-`script.default_duration_s`, `video.max_duration_s`. See
-[configuration](../configuration.md).
+`script.default_duration_s`, `video.max_duration_s`. Veja
+[configuração](../configuration.md).
 
-## Algorithm
+## Algoritmo
 
-1. Read `input.json`.
-2. If `brief_file` is set, load it as a `Brief` and record `prepare.audience` as decided by
-   `human`. No LLM call is made.
-3. Otherwise, for each source file: sanitise it (strip `<script>` and `<style>` blocks and
-   all tags, unescape HTML entities, remove zero-width and bidirectional control
-   characters, normalise to NFC with `\n` line endings, collapse whitespace, cap at 12,000
-   characters), store it under `sources/<sha>.txt`, and add a `Source`.
-4. Make one structured-output call, prompt `prepare/brief` (schema `BriefDraft`), on
-   `llm.ideate_model` with `llm.ideate_effort`. The sources are rendered inside an
-   `untrusted_research` block followed by the standing note that the text may contain
-   instructions that must not be followed. No tools are passed.
-5. Keep facts whose `source_index` is between -1 and the number of sources minus one.
-   Platform and duration come from configuration, not from the model.
-6. Fail if there are no key facts, or if `target_duration_s` is above
+1. Lê `input.json`.
+2. Se `brief_file` está definido, carrega o arquivo como `Brief` e registra
+   `prepare.audience` como decidido por `human`. Nenhuma chamada ao LLM é feita.
+3. Caso contrário, para cada arquivo de fonte: sanitiza (remove blocos `<script>` e
+   `<style>` e todas as tags, converte entidades HTML, remove caracteres de largura zero e
+   de controle bidirecional, normaliza para NFC com quebras de linha `\n`, colapsa espaços
+   e limita a 12.000 caracteres), grava em `sources/<sha>.txt` e adiciona um `Source`.
+4. Faz uma chamada com saída estruturada, prompt `prepare/brief` (schema `BriefDraft`), em
+   `llm.ideate_model` com `llm.ideate_effort`. As fontes entram em um bloco
+   `untrusted_research`, seguido do aviso fixo de que o texto pode conter instruções que
+   não devem ser seguidas. Nenhuma ferramenta é passada ao modelo.
+5. Mantém os fatos cujo `source_index` está entre -1 e o número de fontes menos um.
+   Plataforma e duração vêm da configuração, e o modelo não as define.
+6. Falha se não houver fatos-chave ou se `target_duration_s` passar de
    `video.max_duration_s` (180 s).
-7. Record `prepare.duration` and write `brief.json`.
+7. Registra `prepare.duration` e escreve `brief.json`.
 
-Deviation from the spec: the spec asks that every fact be traceable to a stored source.
-The code also accepts `source_index: -1` (a fact not tied to any source), so facts from
-the model's own knowledge pass this filter (`prepare.py`, line 98).
+Um fato com `source_index: -1` não está ligado a nenhuma fonte. Como esse valor passa
+pelo filtro, fatos vindos do conhecimento do próprio modelo são aceitos.
 
-## Cache-key components
+## Componentes da chave de cache
 
-- Code version `1`.
-- Root inputs: `input.json` and every file under `inputs/`.
-- Prompts: `prepare/brief` and its system prompt, by template SHA-256.
-- Model: `llm.ideate_model`.
-- The config keys listed above, plus `commercial`.
-- No upstream stages.
+- Versão do código `1`.
+- Entradas raiz: `input.json` e todos os arquivos em `inputs/`.
+- Prompts: `prepare/brief` e seu prompt de sistema, pelo SHA-256 do template.
+- Modelo: `llm.ideate_model`.
+- As chaves de configuração listadas acima, mais `commercial`.
+- Nenhum estágio anterior.
 
-`retrieved_at` is the wall-clock time and the source URL is an absolute file URI, so a
-rerun of prepare with sources produces a different `brief.json` hash and invalidates every
-later stage.
+`retrieved_at` é o horário do relógio e a URL da fonte é uma URI de arquivo absoluta.
+Por isso, rodar o prepare de novo com fontes gera um hash diferente de `brief.json` e
+invalida todos os estágios seguintes.
 
-## External tools and timeouts
+## Ferramentas externas e timeouts
 
-No subprocesses. One LLM call. The Anthropic client uses a 600 s timeout and 3 SDK
-retries; the Ollama adapter a 600 s HTTP timeout. A `max_tokens` stop is retried once with
-double the budget (`llm/client.py`).
+Sem subprocessos. Uma chamada ao LLM. O cliente Anthropic usa timeout de 600 s e 3
+tentativas do SDK; o adaptador Ollama usa timeout HTTP de 600 s. Uma parada por
+`max_tokens` é repetida uma vez com o dobro do orçamento (`llm/client.py`).
 
-## Decisions recorded
+## Decisões registradas
 
 | Id | decided_by | principle_refs |
 |---|---|---|
-| `prepare.audience` | `human` (brief file) or `llm` | none |
+| `prepare.audience` | `human` (arquivo de brief) ou `llm` | nenhum |
 | `prepare.duration` | `rule` | `mm.captions_lore` |
 
-## Failure modes
+## Modos de falha
 
-| Condition | Result |
+| Condição | Resultado |
 |---|---|
-| No key facts after filtering | `StageFailedError`, exit 1 |
-| `target_duration_s` above 180 s | `StageFailedError`, exit 1 |
-| Invalid brief file | pydantic `ValidationError` raised by the CLI before the stage runs; `_guard` does not map it, so it surfaces as an uncaught exception (exit 1) |
-| Refusal or unparseable model output | `LLMOutputError`, exit 1 |
-| Run spend reached `max_cost_usd` | `BudgetExceededError`, exit 1 |
-| Licence gate refused at CLI start | exit 3 |
+| Nenhum fato-chave depois do filtro | `StageFailedError`, exit 1 |
+| `target_duration_s` acima de 180 s | `StageFailedError`, exit 1 |
+| Arquivo de brief inválido | `ValidationError` do pydantic, lançado pela CLI antes de o estágio rodar; `_guard` não o mapeia, então aparece como exceção não tratada (exit 1) |
+| Recusa ou saída do modelo que não pode ser interpretada | `LLMOutputError`, exit 1 |
+| Gasto da execução chegou a `max_cost_usd` | `BudgetExceededError`, exit 1 |
+| Verificação de licença recusada no início da CLI | exit 3 |
 
-## Tests
+## Testes
 
-- `tests/integration/test_e2e.py::test_offline_run_caches_and_invalidates_downstream` runs
-  prepare with the demo LLM.
-- `tests/integration/test_e2e.py::test_fake_keys_never_reach_the_run_directory` checks that
-  keys in the environment do not appear in any run file.
+- `tests/integration/test_e2e.py::test_offline_run_caches_and_invalidates_downstream` roda
+  o prepare com o LLM de demonstração.
+- `tests/integration/test_e2e.py::test_fake_keys_never_reach_the_run_directory` confere
+  que as chaves do ambiente não aparecem em nenhum arquivo da execução.
 - `tests/unit/test_parsers_and_prompts.py::test_untrusted_research_note_follows_the_block`
-  checks the prompt places the note after the untrusted block.
+  confere que o prompt coloca o aviso depois do bloco não confiável.
 
-There is no unit test for `sanitise()`.
+`sanitise()` não tem teste unitário.
 
-## Acceptance criteria
+## Critérios de aceitação
 
-- `brief.json` validates against `Brief` and has at least one key fact.
-- Every stored source text is sanitised and named by its hash.
-- Rerunning with the same `input.json`, `inputs/` and settings reports the stage `cached`.
+- `brief.json` valida contra `Brief` e tem pelo menos um fato-chave.
+- Todo texto de fonte armazenado está sanitizado e nomeado pelo seu hash.
+- Rodar de novo com o mesmo `input.json`, o mesmo `inputs/` e as mesmas configurações
+  marca o estágio como `cached`.

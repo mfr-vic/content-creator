@@ -1,114 +1,116 @@
-# Stage 8: publish
+# Estágio 8: publish
 
-Module: `src/storyforge/stages/publish.py`; platform code in `src/storyforge/publish/`.
-Run folder: `08_publish/`.
+Módulo: `src/storyforge/stages/publish.py`; código das plataformas em
+`src/storyforge/publish/`. Pasta da execução: `08_publish/`.
 
-## Purpose
+## Objetivo
 
-Send an approved `final.mp4` to the configured platforms with the right AI disclosure, or,
-in dry-run mode (the default), write exactly what would be sent. Record the result so a
-rerun never posts twice.
+Enviar um `final.mp4` aprovado para as plataformas configuradas com a declaração correta
+de uso de IA ou, no modo dry-run (o padrão), escrever exatamente o que seria enviado.
+Registrar o resultado para que uma nova execução nunca publique duas vezes.
 
-## Inputs
+## Entradas
 
-| Input | Use |
+| Entrada | Uso |
 |---|---|
-| `07_assemble/final.mp4` | The file; its SHA-256 must equal the approval |
-| `manifest.approval` | Written by `storyforge approve` |
-| `03_critique/script.json`, `00_prepare/brief.json`, `01_ideate/chosen.json` | Title, description, tags |
-| `05_visuals/shots.json`, `05_visuals/credits.json` | Disclosure and description credits |
-| `publish.state.json` (run root) | Platform ids from earlier real uploads |
-| `publish.state.json` of other runs | Upload count over the last 24 hours |
+| `07_assemble/final.mp4` | O arquivo; seu SHA-256 precisa ser igual ao da aprovação |
+| `manifest.approval` | Escrito por `storyforge approve` |
+| `03_critique/script.json`, `00_prepare/brief.json`, `01_ideate/chosen.json` | Título, descrição, tags |
+| `05_visuals/shots.json`, `05_visuals/credits.json` | Declaração e créditos da descrição |
+| `publish.state.json` (raiz da execução) | Ids de plataforma de uploads reais anteriores |
+| `publish.state.json` de outras execuções | Contagem de uploads nas últimas 24 horas |
 
-## Outputs
+## Saídas
 
-| File | Content |
+| Arquivo | Conteúdo |
 |---|---|
-| `approval.json` | Copy of the approval |
-| `upload.json` | Run id, file, SHA-256, approver, disclosure object, metadata, per-platform results (mode `dry_run`, `api` or `manual`, and the request body sent or that would be sent) |
-| `tiktok_checklist.md`, `instagram_checklist.md` | Manual posting steps, when those platforms are configured |
-| `../publish.state.json` | Written at the run root after a real upload, outside the stage folder |
+| `approval.json` | Cópia da aprovação |
+| `upload.json` | Id da execução, arquivo, SHA-256, aprovador, objeto de declaração, metadados, resultados por plataforma (modo `dry_run`, `api` ou `manual`, e o corpo da requisição enviado ou que seria enviado) |
+| `tiktok_checklist.md`, `instagram_checklist.md` | Passos de publicação manual, quando essas plataformas estão configuradas |
+| `../publish.state.json` | Escrito na raiz da execução depois de um upload real, fora da pasta do estágio |
 
-Deviation from the spec: the spec puts `metrics.jsonl` in `08_publish/`. The code writes
-`metrics.jsonl` and `publish.state.json` at the run root (`cli.py` line 487,
-`stages/publish.py` line 583), so they survive a rerun of this stage.
+`metrics.jsonl` e `publish.state.json` ficam na raiz da execução, então sobrevivem quando
+este estágio roda de novo.
 
-## Configuration keys
+## Chaves de configuração
 
-The whole `publish` group (`platforms` `[youtube]`, `privacy` private, `dry_run` true,
+O grupo `publish` inteiro (`platforms` `[youtube]`, `privacy` private, `dry_run` true,
 `disclosure_default` true, `category_id` "22", `max_uploads_per_day` 3,
-`oauth_client_file`), and the whole `tts` group (for the disclosure record).
+`oauth_client_file`) e o grupo `tts` inteiro (para o registro da declaração).
 
-## Algorithm
+## Algoritmo
 
-1. Refuse with exit 4 if there is no approval, or if its `output_sha256` differs from the
-   SHA-256 of `final.mp4`. Write `approval.json`.
-2. Build the disclosure object: `ai_voice` is always true (every engine is synthetic),
-   `voice_source`, `cloned_from` and `consent_ref` for VoiceStudio clones,
-   `generative_visuals` (collage and agent-render shots), and
-   `contains_synthetic_media`, true when `disclosure_default` is true, a synthetic voice is
-   used, or a generative visual exists. YouTube takes it by API; TikTok and Instagram need
-   a manual step.
-3. Metadata: title from the script; description from the hook question, the footage
-   credits and "Narration: synthetic voice."; tags from topic, angle and template,
-   trimmed to YouTube's 500-character total. Title over 100 or description over 5,000
-   characters is a blocking problem. When TikTok is configured, burned-in text that looks
-   like a URL is a blocking problem.
-4. For each platform, skip it with a warning if `publish.state.json` already has a
-   platform video id.
-5. YouTube: privacy must be `private`. With `dry_run`, record the `videos.insert` body
-   (`privacyStatus` always set, `containsSyntheticMedia` from the disclosure). Otherwise
-   check the 24-hour upload cap across runs, upload with the resumable protocol
-   (`part=snippet,status`, 8 MiB chunks, up to 5 attempts with exponential backoff on
-   network and 5xx errors), and write `publish.state.json` at once.
-6. TikTok and Instagram: check caption limits (2,200 UTF-16 units; Instagram 30
-   hashtags) and write the checklist.
-7. Write `upload.json` and record `publish.mode`.
+1. Recusa com exit 4 se não há aprovação, ou se o `output_sha256` dela é diferente do
+   SHA-256 de `final.mp4`. Escreve `approval.json`.
+2. Monta o objeto de declaração: `ai_voice` é sempre true (toda engine é sintética);
+   `voice_source`, `cloned_from` e `consent_ref` para clones do VoiceStudio;
+   `generative_visuals` (shots de colagem e de render de agente); e
+   `contains_synthetic_media`, que é true quando `disclosure_default` é true, quando uma
+   voz sintética é usada ou quando existe um visual generativo. O YouTube recebe a
+   declaração pela API; TikTok e Instagram exigem um passo manual.
+3. Metadados: título vindo do roteiro; descrição com a pergunta do gancho, os créditos
+   das imagens e "Narration: synthetic voice."; tags a partir do tópico, do ângulo e do
+   template, cortadas no total de 500 caracteres do YouTube. Título com mais de 100
+   caracteres ou descrição com mais de 5.000 é um problema bloqueante. Quando o TikTok
+   está configurado, texto queimado no vídeo que pareça uma URL é um problema bloqueante.
+4. Para cada plataforma, pula com um aviso se `publish.state.json` já tem um id de vídeo
+   dessa plataforma.
+5. YouTube: a privacidade precisa ser `private`. Com `dry_run`, registra o corpo de
+   `videos.insert` (`privacyStatus` sempre definido, `containsSyntheticMedia` vindo da
+   declaração). Caso contrário, confere o teto de uploads em 24 horas entre execuções,
+   envia com o protocolo resumable (`part=snippet,status`, blocos de 8 MiB, até 5
+   tentativas com backoff exponencial em erros de rede e 5xx) e escreve
+   `publish.state.json` em seguida.
+6. TikTok e Instagram: confere os limites de legenda (2.200 unidades UTF-16; no
+   Instagram, 30 hashtags) e escreve o checklist.
+7. Escreve `upload.json` e registra `publish.mode`.
 
-The orchestrator reruns the licence gate, including the assets, before this stage.
+O orquestrador roda de novo a verificação de licença, incluindo os assets, antes deste
+estágio.
 
-## Cache-key components
+## Componentes da chave de cache
 
-Code version `1`; `07_assemble/final.mp4` and `05_visuals/credits.json`; every principles
-file and `config/components.yaml`; the config keys above plus `commercial` and the
-approval's `output_sha256`, so a new approval reruns publish; upstream `prepare`, `ideate`,
-`critique`, `visuals` and `assemble` keys and output hashes.
+Versão do código `1`; `07_assemble/final.mp4` e `05_visuals/credits.json`; todos os
+arquivos de princípios e `config/components.yaml`; as chaves de configuração acima mais
+`commercial` e o `output_sha256` da aprovação, de modo que uma nova aprovação faz o
+publish rodar de novo; chaves e hashes de saída dos estágios anteriores `prepare`,
+`ideate`, `critique`, `visuals` e `assemble`.
 
-## External tools and timeouts
+## Ferramentas externas e timeouts
 
-No subprocesses. YouTube calls use `google-api-python-client` (extra `upload`) with OAuth
-credentials from the OS keyring; no explicit HTTP timeout is set. The upload code has not
-been run against the live API.
+Sem subprocessos. As chamadas ao YouTube usam `google-api-python-client` (extra `upload`)
+com credenciais OAuth guardadas no keyring do sistema operacional; nenhum timeout HTTP
+explícito é definido.
 
-## Decisions recorded
+## Decisões registradas
 
 | Id | decided_by | principle_refs |
 |---|---|---|
-| `publish.mode` | `config` | none |
+| `publish.mode` | `config` | nenhum |
 
-If the stage fails after an upload, `publish.state.json` in the run root already records
-it, so a rerun does not post again.
+Se o estágio falha depois de um upload, o `publish.state.json` na raiz da execução já tem
+o registro, então uma nova execução não publica de novo.
 
-## Failure modes
+## Modos de falha
 
-| Condition | Result |
+| Condição | Resultado |
 |---|---|
-| No approval, or approval for a different file | `ApprovalMissingError`, exit 4 |
-| Licence gate refuses before the stage | exit 3 |
-| Metadata over limits, privacy not private, URL in burned text (TikTok) | `StageFailedError`, exit 1 |
-| Upload cap reached | `StageFailedError`, exit 1 |
-| OAuth client file missing, `upload` extra not installed | `RuntimeError`, exit 1 |
+| Sem aprovação, ou aprovação de outro arquivo | `ApprovalMissingError`, exit 4 |
+| A verificação de licença recusa antes do estágio | exit 3 |
+| Metadados acima dos limites, privacidade diferente de private, URL no texto queimado (TikTok) | `StageFailedError`, exit 1 |
+| Teto de uploads atingido | `StageFailedError`, exit 1 |
+| Arquivo do cliente OAuth ausente, extra `upload` não instalado | `RuntimeError`, exit 1 |
 
-## Tests
+## Testes
 
 - `tests/unit/test_publish.py::test_disclosure_defaults_to_true_for_synthetic_voice`,
   `test_youtube_body_always_sets_privacy`, `test_metadata_limits`.
-- `tests/integration/test_e2e.py::test_full_run_to_publish_dry_run`: exit 4 before
-  approval, dry-run modes per platform, checklist present, exit 4 after the file changes
-  (slow, needs ffmpeg).
+- `tests/integration/test_e2e.py::test_full_run_to_publish_dry_run`: exit 4 antes da
+  aprovação, modos dry-run por plataforma, checklist presente, exit 4 depois que o
+  arquivo muda (lento, precisa do ffmpeg).
 
-## Acceptance criteria
+## Critérios de aceitação
 
-- Publish never runs without an approval bound to the exact file.
-- `upload.json` records the disclosure value sent or to be sent.
-- A rerun after a real upload does not post again.
+- O publish nunca roda sem uma aprovação ligada ao arquivo exato.
+- `upload.json` registra o valor de declaração enviado ou a enviar.
+- Uma nova execução depois de um upload real não publica de novo.

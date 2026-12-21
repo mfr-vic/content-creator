@@ -1,134 +1,133 @@
-# CLI reference
+# Referência da CLI
 
-Source: `src/storyforge/cli.py` (Typer). Entry point: `storyforge` (`uv run storyforge ...`)
-or `python -m storyforge`.
+Código: `src/storyforge/cli.py` (Typer). Ponto de entrada: `storyforge`
+(`uv run storyforge ...`) ou `python -m storyforge`.
 
-## Global options
+## Opções globais
 
-These go before the command.
+Vêm antes do comando.
 
-| Option | Effect |
+| Opção | Efeito |
 |---|---|
-| `-c, --config PATH` | YAML config file (default `config/storyforge.yaml`). Must exist, or the CLI exits 2. |
-| `-v, --verbose` | Repeatable. Any value above 0 turns on debug logging. |
-| `--llm NAME` | Overrides `llm.provider`: `anthropic`, `fake`, `fixture`, `ollama` |
-| `--tts NAME` | Overrides `tts.engine`: `kokoro`, `voicestudio`, `fake` |
+| `-c, --config PATH` | Arquivo de configuração YAML (padrão `config/storyforge.yaml`). Precisa existir, senão a CLI sai com 2. |
+| `-v, --verbose` | Pode ser repetida. Qualquer valor acima de 0 liga o log de debug. |
+| `--llm NAME` | Sobrescreve `llm.provider`: `anthropic`, `fake`, `fixture`, `ollama` |
+| `--tts NAME` | Sobrescreve `tts.engine`: `kokoro`, `voicestudio`, `fake` |
 
-Example: `uv run storyforge --llm fake --tts fake run "Why octopuses have three hearts"`.
+Exemplo: `uv run storyforge --llm fake --tts fake run "Why octopuses have three hearts"`.
 
-## Exit codes
+## Códigos de saída
 
-| Code | Meaning | Raised by |
+| Código | Significado | Origem |
 |---|---|---|
-| 0 | success | |
-| 1 | stage failure | `StageFailedError`, `BudgetExceededError`, `LLMOutputError`, `RunLockedError`, uncaught errors |
-| 2 | usage error | Typer usage errors, a missing run (`FileNotFoundError`), a missing config file |
-| 3 | licence gate refused | `GateRefusedError`; printed as a list of reasons |
-| 4 | approval missing | `ApprovalMissingError`; also when you answer "no" in `approve` |
-| 5 | external tool missing | `ToolMissingError` (ffmpeg, ffprobe); also `doctor` when a required tool is absent |
+| 0 | sucesso | |
+| 1 | falha de estágio | `StageFailedError`, `BudgetExceededError`, `LLMOutputError`, `RunLockedError`, erros não tratados |
+| 2 | erro de uso | erros de uso do Typer, execução inexistente (`FileNotFoundError`), arquivo de configuração ausente |
+| 3 | gate de licença recusou | `GateRefusedError`; impresso como uma lista de motivos |
+| 4 | falta aprovação | `ApprovalMissingError`; também quando você responde "no" no `approve` |
+| 5 | ferramenta externa ausente | `ToolMissingError` (ffmpeg, ffprobe); também o `doctor` quando falta uma ferramenta obrigatória |
 
-## Commands
+## Comandos
 
 ### `run TOPIC`
 
-Create a run and execute stages up to `--until`.
+Cria uma execução e roda os estágios até `--until`.
 
-| Option | Default | Effect |
+| Opção | Padrão | Efeito |
 |---|---|---|
-| `TOPIC` | required | A topic string, or a path to a brief file (`.json`, `.yaml`, `.yml`) |
-| `--until STAGE` | `assemble` | Last stage to run. Publish needs `--until publish` or `stage publish`. |
-| `--run ID` | generated | Name the run, or reuse an existing run with that id |
-| `--commercial / --non-commercial` | from settings | Commercial mode for a new run |
-| `--force STAGE` | none | Ignore the cache for this stage; repeatable |
-| `--source PATH` | none | Research file copied into `inputs/`; repeatable; only used when the run is created |
+| `TOPIC` | obrigatório | Um tema em texto, ou o caminho de um arquivo de brief (`.json`, `.yaml`, `.yml`) |
+| `--until STAGE` | `assemble` | Último estágio a rodar. O publish exige `--until publish` ou `stage publish`. |
+| `--run ID` | gerado | Dá nome à execução, ou reutiliza uma execução existente com esse id |
+| `--commercial / --non-commercial` | da configuração | Modo comercial de uma execução nova |
+| `--force STAGE` | nenhum | Ignora o cache desse estágio; pode ser repetida |
+| `--source PATH` | nenhum | Arquivo de pesquisa copiado para `inputs/`; pode ser repetida; só vale na criação da execução |
 
-The run id is `YYYYMMDD-HHMMSS-<first 6 hex of the topic's SHA-256>`. The command prints the
-run id, then a table of stage, status, time, tokens and cost.
+O id da execução é `YYYYMMDD-HHMMSS-<6 primeiros caracteres hex do SHA-256 do tema>`. O
+comando imprime o id e depois uma tabela com estágio, status, tempo, tokens e custo.
 
 ### `resume RUN_ID`
 
-Continue an existing run. Cached stages are skipped.
+Continua uma execução existente. Estágios em cache são pulados.
 
-| Option | Default |
+| Opção | Padrão |
 |---|---|
 | `--until STAGE` | `assemble` |
-| `--force STAGE` | none, repeatable |
+| `--force STAGE` | nenhum, pode ser repetida |
 
 ### `stage <name> RUN_ID [--force]`
 
-One subcommand per stage: `prepare`, `ideate`, `script`, `critique`, `voice`, `visuals`,
-`verify`, `assemble`, `publish`. Runs only that stage of an existing run. Every upstream
-stage must already be `succeeded` or `cached`. `--force` ignores the cache.
+Um subcomando por estágio: `prepare`, `ideate`, `script`, `critique`, `voice`, `visuals`,
+`verify`, `assemble`, `publish`. Roda só aquele estágio de uma execução existente. Todos os
+estágios anteriores já precisam estar em `succeeded` ou `cached`. `--force` ignora o cache.
 
 ### `approve RUN_ID`
 
-Print a review (video path, sources and licences from `credits.json`, every stage warning,
-every decision, manual disclosure steps for the configured platforms, the AI disclosure
-flag) and ask for confirmation. On "yes", record an `Approval` in the manifest with the
-approver, time, note and the SHA-256 of `07_assemble/final.mp4`.
+Imprime uma revisão (caminho do vídeo, fontes e licenças do `credits.json`, todos os avisos
+dos estágios, todas as decisões, os passos manuais de divulgação das plataformas
+configuradas, a flag de divulgação de IA) e pede confirmação. Com "yes", grava no manifesto
+um `Approval` com o aprovador, o horário, a nota e o SHA-256 de `07_assemble/final.mp4`.
 
-| Option | Default |
+| Opção | Padrão |
 |---|---|
-| `--by NAME` | the OS user name |
-| `--note TEXT` | none |
-| `-y, --yes` | ask |
+| `--by NAME` | o nome do usuário do sistema |
+| `--note TEXT` | nenhum |
+| `-y, --yes` | pergunta |
 
-Exit 1 if `final.mp4` does not exist or the run is locked; exit 2 if the run does not
-exist; exit 4 if you decline.
+Sai com 1 se o `final.mp4` não existe ou a execução está travada, com 2 se a execução não
+existe e com 4 se você recusar.
 
 ### `report RUN_ID`
 
-Print the stage table and totals from the manifest. Exit 2 if the run does not exist.
+Imprime a tabela de estágios e os totais do manifesto. Sai com 2 se a execução não existe.
 
 ### `schema [--out DIR] [--check]`
 
-Export the JSON Schemas of `Brief`, `Idea`, `BeatSheet`, `Script`, `WordTiming`, `Shot`,
-`Chosen`, `Ideas`, `CritiqueReport`, `VerifyReport`, `Manifest` and `Settings` to
-`schemas/<name>.schema.json`. `--check` compares instead of writing and exits 1 on drift.
-
-Deviation from the spec: the spec names the files
-`schemas/<name>.v<schema_version>.schema.json`; the code writes them without the version.
+Exporta os JSON Schemas de `Brief`, `Idea`, `BeatSheet`, `Script`, `WordTiming`, `Shot`,
+`Chosen`, `Ideas`, `CritiqueReport`, `VerifyReport`, `Manifest` e `Settings` para
+`schemas/<name>.schema.json`. `--check` compara em vez de escrever e sai com 1 se houver
+diferença.
 
 ### `doctor`
 
-Report `ffmpeg` and `ffprobe` (required), `espeak-ng`, `node` and `claude` (optional),
-whether `ANTHROPIC_API_KEY`, `PEXELS_API_KEY` and `PIXABAY_API_KEY` are set (never their
-values), whether Kokoro is installed, and the licence gate result in the configured mode.
-Exit 3 if the gate refuses, else 5 if a required tool is missing.
+Informa a situação de `ffmpeg` e `ffprobe` (obrigatórios), de `espeak-ng`, `node` e
+`claude` (opcionais), se `ANTHROPIC_API_KEY`, `PEXELS_API_KEY` e `PIXABAY_API_KEY` estão
+definidas (nunca os valores), se o Kokoro está instalado e o resultado do gate de licença
+no modo configurado. Sai com 3 se o gate recusar; caso contrário, com 5 se faltar uma
+ferramenta obrigatória.
 
-`doctor` does not check that ffmpeg has libass. Check with
+O `doctor` não verifica se o ffmpeg tem libass. Confira com
 `ffmpeg -hide_banner -filters | grep " ass "`.
 
 ### `metrics RUN_ID`
 
-Append one record to `runs/<id>/metrics.jsonl`.
+Acrescenta um registro em `runs/<id>/metrics.jsonl`.
 
-| Option | Default | Effect |
+| Opção | Padrão | Efeito |
 |---|---|---|
 | `--platform NAME` | `youtube` | |
-| `--video-id ID` | from `publish.state.json` | |
-| `--set field=value` | none | Repeatable; the value is parsed as JSON when possible |
-| `--pull` | off | YouTube only: pull the audience retention curve through the Analytics API |
+| `--video-id ID` | de `publish.state.json` | |
+| `--set field=value` | nenhum | Pode ser repetida; o valor é lido como JSON quando possível |
+| `--pull` | desligado | Só YouTube: busca a curva de retenção de audiência pela Analytics API |
 
-Recognised fields: `views`, `likes`, `comments`, `shares`, `saves`, `avg_view_duration_s`,
-`avg_view_pct`, `skip_rate_3s`, `retention_curve`. Each record also carries the creative
-variables of the run (template, arc, style card, tension mode, hook type, duration,
-caption mode, voice). The `--pull` path has not been run against the live API.
+Campos reconhecidos: `views`, `likes`, `comments`, `shares`, `saves`, `avg_view_duration_s`,
+`avg_view_pct`, `skip_rate_3s`, `retention_curve`. Cada registro também leva as variáveis
+criativas da execução (template, arco, style card, modo de tensão, tipo de gancho, duração,
+modo de legenda, voz).
 
 ### `version`
 
-Print the package version.
+Imprime a versão do pacote.
 
-## Other entry points
+## Outros pontos de entrada
 
-`python -m storyforge.licence.gate` runs the licence gate for CI:
+`python -m storyforge.licence.gate` roda o gate de licença no CI:
 
-| Option | Default |
+| Opção | Padrão |
 |---|---|
 | `--config PATH` | `config/storyforge.yaml` |
-| `--components PATH` | `components_file` from the settings |
-| `--pip-licenses PATH` | none; output of `pip-licenses --format=json` |
+| `--components PATH` | `components_file` da configuração |
+| `--pip-licenses PATH` | nenhum; saída de `pip-licenses --format=json` |
 | `--overrides PATH` | `config/licence_overrides.yaml` |
-| `--commercial` / `--non-commercial` | from the settings |
+| `--commercial` / `--non-commercial` | da configuração |
 
-It exits 3 when refused, else 0.
+Sai com 3 quando o gate recusa e com 0 nos demais casos.

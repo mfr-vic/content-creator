@@ -1,11 +1,11 @@
-# Rubric: payoff (1-5)
+# Rubrica: payoff (1-5)
 
-Compare the hook question with the payoff sentence.
+Compare a pergunta do gancho com a frase de payoff.
 
-| Score | Anchor |
+| Nota | Âncora |
 |---|---|
-| 1 | The payoff does not answer the question |
-| 2 | It answers a different or broader question |
-| 3 | It answers the question but only by restating facts given earlier |
-| 4 | It answers the question in one sentence that the script has set up |
-| 5 | As 4, and it reframes an earlier line so the viewer sees it differently |
+| 1 | O payoff não responde à pergunta |
+| 2 | Responde a uma pergunta diferente ou mais ampla |
+| 3 | Responde à pergunta, mas só repetindo fatos já dados antes |
+| 4 | Responde à pergunta em uma frase que o roteiro preparou |
+| 5 | Igual ao 4, e dá novo sentido a uma linha anterior, que o espectador passa a ver de outro jeito |

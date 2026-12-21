@@ -1,13 +1,12 @@
-# How to add background music
+# Como adicionar música de fundo
 
-Assemble can mix one music track under the narration. No music source in the spec's
-survey combines an API with clear commercial terms, so music comes from a local folder of
-tracks a person downloaded, with the licence written down at import.
+O assemble pode mixar uma faixa de música por baixo da narração. A música vem de uma pasta
+local com faixas que uma pessoa baixou, e a licença é anotada na hora de importar.
 
-## 1. Make a music folder with sidecars
+## 1. Crie uma pasta de música com sidecars
 
-Supported extensions: `.mp3`, `.wav`, `.flac`, `.m4a`, `.ogg`. Next to each track, add a
-sidecar with the same stem and the suffix `.licence.yaml`:
+Extensões aceitas: `.mp3`, `.wav`, `.flac`, `.m4a`, `.ogg`. Ao lado de cada faixa, crie um
+sidecar com o mesmo nome base e o sufixo `.licence.yaml`:
 
 ```text
 music/
@@ -23,15 +22,15 @@ source_url: https://example.org/track-page    # optional, for your records
 checked_on: 2026-12-21                        # optional
 ```
 
-| Field | Read by the code | Meaning |
+| Campo | Lido pelo código | Significado |
 |---|---|---|
-| `licence` | yes, into the `assemble.music` decision | The licence name |
-| `commercial_use` | yes | Must be `true` for the track to be used in a commercial run |
-| other fields | kept as strings, not used | Your own notes |
+| `licence` | sim, vai para a decisão `assemble.music` | O nome da licença |
+| `commercial_use` | sim | Precisa ser `true` para a faixa entrar em um run comercial |
+| outros campos | guardados como texto, sem uso | Anotações suas |
 
-Tracks without a sidecar are skipped with a warning.
+Faixas sem sidecar são puladas com um aviso.
 
-## 2. Point the settings at it
+## 2. Aponte a configuração para a pasta
 
 ```yaml
 audio:
@@ -39,24 +38,26 @@ audio:
   music_gain_db: -15     # proposed: bed 12 to 18 dB below the voice
 ```
 
-## What happens
+## O que acontece
 
-1. Assemble lists the tracks that have a sidecar and picks one by the SHA-256 of the run
-   id, so the same run always gets the same track.
-2. In a commercial run, a track whose sidecar lacks `commercial_use: true` is not used; the
-   video gets no music and a warning.
-3. The track is looped, lowered by `music_gain_db`, and ducked under the voice with a
-   sidechain compressor. The mix is normalised with two-pass loudnorm to
+1. O assemble lista as faixas que têm sidecar e escolhe uma pelo SHA-256 do id do run,
+   então o mesmo run sempre recebe a mesma faixa.
+2. Em um run comercial, uma faixa cujo sidecar não tem `commercial_use: true` fica de fora;
+   o vídeo sai sem música e com um aviso.
+3. A faixa entra em loop, é atenuada em `music_gain_db` e passa por ducking sob a voz com
+   um compressor sidechain. A mixagem é normalizada com loudnorm em duas passadas até
    `audio.target_lufs`.
-4. The decision `assemble.music` records the track name, its licence and the gain.
+4. A decisão `assemble.music` registra o nome da faixa, a licença e o ganho.
 
-## Limits
+## Limites
 
-- Music is not an asset in the licence gate: it is not in `shots.json`, not checked by
-  `licence.assets` in verify, and not listed in `credits.json` or the YouTube description.
-  Add credits by hand if the licence requires them.
-- The music files are not in the assemble cache key. Changing a track's contents without
-  changing `audio` settings does not rerun assemble; use `--force assemble`.
-- On YouTube, a Short over one minute with any active copyright claim is blocked globally,
-  and YouTube Audio Library music does not receive a Content ID claim (spec section 11,
-  [YouTube Help](https://support.google.com/youtube/answer/15424877)).
+- A música não é um asset no gate de licença: não está em `shots.json`, não passa por
+  `licence.assets` no verify e não aparece em `credits.json` nem na descrição do YouTube.
+  Adicione os créditos à mão se a licença exigir.
+- Os arquivos de música não entram na chave de cache do assemble. Trocar o conteúdo de uma
+  faixa sem mudar as configurações de `audio` não faz o assemble rodar de novo; use
+  `--force assemble`.
+- No YouTube, um Short com mais de um minuto e qualquer reivindicação de direitos autorais
+  ativa é bloqueado no mundo todo, e as músicas da YouTube Audio Library não recebem
+  reivindicação de Content ID
+  ([Ajuda do YouTube](https://support.google.com/youtube/answer/15424877)).

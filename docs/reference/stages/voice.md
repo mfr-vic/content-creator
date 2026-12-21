@@ -1,112 +1,121 @@
-# Stage 4: voice
+# Estágio 4: voice
 
-Module: `src/storyforge/stages/voice.py`; engines in `src/storyforge/tts/`. Run folder:
-`04_voice/`.
+Módulo: `src/storyforge/stages/voice.py`; engines em `src/storyforge/tts/`. Pasta da
+execução: `04_voice/`.
 
-## Purpose
+## Objetivo
 
-Synthesise the narration line by line, produce word timings that stay valid through
-trimming, joining and loudness normalisation, and write one normalised narration file.
+Sintetizar a narração linha por linha, produzir tempos de palavra que continuam válidos
+depois do corte de silêncio, da junção e da normalização de loudness, e escrever um único
+arquivo de narração normalizado.
 
-## Inputs
+## Entradas
 
-| Input | Use |
+| Entrada | Uso |
 |---|---|
-| `03_critique/script.json` (or `02_script/script.json` if absent) | Lines, voice, speed |
-| `00_prepare/brief.json` | Target duration, for the duration warning |
-| Cross-run TTS cache | `<cas_dir or user cache>/storyforge/tts/<key>.wav` and `.json` |
+| `03_critique/script.json` (ou `02_script/script.json`, se não existir) | Linhas, voz, velocidade |
+| `00_prepare/brief.json` | Duração alvo, para o aviso de duração |
+| Cache de TTS entre execuções | `<cas_dir or user cache>/storyforge/tts/<key>.wav` e `.json` |
 
-## Outputs
+## Saídas
 
-| File | Content |
+| Arquivo | Conteúdo |
 |---|---|
-| `L001.wav`, `L002.wav`, ... | Trimmed line audio, 24 kHz mono 16-bit |
-| `timings.json` | List of `WordTiming`: `line_id`, `index`, `word`, `start_s`, `end_s` |
-| `voice.wav` | Full narration after two-pass loudnorm, 48 kHz stereo `pcm_s16le` |
+| `L001.wav`, `L002.wav`, ... | Áudio de cada linha já cortado, 24 kHz mono 16 bits |
+| `timings.json` | Lista de `WordTiming`: `line_id`, `index`, `word`, `start_s`, `end_s` |
+| `voice.wav` | Narração completa depois do loudnorm em duas passagens, 48 kHz estéreo `pcm_s16le` |
 
-## Configuration keys
+## Chaves de configuração
 
-The whole `tts` group (engine, voice, speed, `lang_code`, `pause_within_beat_ms` 200,
+O grupo `tts` inteiro (engine, voz, velocidade, `lang_code`, `pause_within_beat_ms` 200,
 `pause_section_ms` 500, `trim_threshold_db` -50, `aligner`, `min_match_ratio` 0.9,
-`voicestudio`), the whole `audio` group, `script.duration_tolerance`. The pause lengths and
-`min_match_ratio` are proposed values.
+`voicestudio`), o grupo `audio` inteiro, `script.duration_tolerance`. As durações das
+pausas e `min_match_ratio` são valores propostos.
 
-## Algorithm
+## Algoritmo
 
-1. Fail with exit 5 if `ffmpeg` is not on `PATH`.
-2. For each line, look up the cross-run cache by SHA-256 of
-   `(text, voice, speed, engine name, engine version, lang_code)`. On a miss, synthesise;
-   resample to 24 kHz if the engine returns another rate; store WAV and word list.
-3. Trim leading and trailing silence below `trim_threshold_db` (20 ms kept), and subtract
-   the removed front duration from every native word time.
-4. Time the display words:
-   - engine timings present (Kokoro with `lang_code` `a` or `b`, the fake engine):
-     reconcile them with the display words (`tts/align.py`);
-   - otherwise `aligner: faster-whisper` transcribes the trimmed line and reconciles;
-   - `aligner: ctc` fails (research-only weights, no adapter);
-   - `aligner: native` with no engine timings uses a character-proportional estimate and
-     warns.
-5. If the match ratio is below `min_match_ratio`, re-synthesise the line once bypassing the
-   cache, then fail.
-6. Join lines with silence of known length: `pause_within_beat_ms` inside a beat,
-   `pause_section_ms` at a beat change. Add the running offset to each word.
-7. Check the invariants: starts non-decreasing, `start <= end`, no word past the audio end.
-8. Run two-pass `loudnorm` (`audio.target_lufs` -14, `true_peak_db` -1.5, `lra` 11) on the
-   joined narration. If pass 2 is not `linear`, warn.
-9. Write `timings.json`; warn if the total is outside `script.duration_tolerance` of the
-   target; record `voice.engine`.
+1. Falha com exit 5 se `ffmpeg` não está no `PATH`.
+2. Para cada linha, consulta o cache entre execuções pelo SHA-256 de
+   `(text, voice, speed, engine name, engine version, lang_code)`. Se não encontra,
+   sintetiza; reamostra para 24 kHz se a engine devolve outra taxa; grava o WAV e a lista
+   de palavras.
+3. Corta o silêncio inicial e final abaixo de `trim_threshold_db` (20 ms são mantidos) e
+   subtrai a duração removida do início de todos os tempos nativos de palavra.
+4. Calcula o tempo das palavras exibidas:
+   - quando a engine fornece tempos (Kokoro com `lang_code` `a` ou `b`, a engine fake),
+     eles são reconciliados com as palavras exibidas (`tts/align.py`);
+   - caso contrário, `aligner: faster-whisper` transcreve a linha cortada e reconcilia;
+   - `aligner: ctc` falha (os pesos são só para pesquisa e não há adaptador);
+   - `aligner: native` sem tempos da engine usa uma estimativa proporcional ao número de
+     caracteres e emite um aviso.
+5. Se a taxa de correspondência fica abaixo de `min_match_ratio`, sintetiza a linha de
+   novo uma vez, ignorando o cache, e depois falha.
+6. Junta as linhas com silêncios de duração conhecida: `pause_within_beat_ms` dentro de
+   um beat, `pause_section_ms` na troca de beat. Soma o deslocamento acumulado a cada
+   palavra.
+7. Confere os invariantes: inícios não decrescentes, `start <= end`, nenhuma palavra
+   depois do fim do áudio.
+8. Roda o `loudnorm` em duas passagens (`audio.target_lufs` -14, `true_peak_db` -1.5,
+   `lra` 11) sobre a narração já unida. Se a segunda passagem não for `linear`, emite um
+   aviso.
+9. Escreve `timings.json`; emite um aviso se o total estiver fora de
+   `script.duration_tolerance` do alvo; registra `voice.engine`.
 
-## Cache-key components
+## Componentes da chave de cache
 
-Code version `1`; `03_critique/script.json` and `00_prepare/brief.json`; the config keys
-above plus `commercial`; tool version: first line of `ffmpeg -version`; upstream `prepare`
-and `critique` keys and output hashes. No prompts, no model.
+Versão do código `1`; `03_critique/script.json` e `00_prepare/brief.json`; as chaves de
+configuração acima mais `commercial`; versão da ferramenta: primeira linha de
+`ffmpeg -version`; chaves e hashes de saída dos estágios anteriores `prepare` e
+`critique`. Sem prompts e sem modelo.
 
-The TTS package version is not in the stage key; it is in the per-line cache key.
+A versão do pacote de TTS não entra na chave do estágio. Ela entra na chave de cache de
+cada linha.
 
-## External tools and timeouts
+## Ferramentas externas e timeouts
 
-| Tool | Call | Timeout |
+| Ferramenta | Chamada | Timeout |
 |---|---|---|
-| ffmpeg | `loudnorm1` (measure), `loudnorm2` (apply, `-ar 48000`) | `tool_timeout_s` (900 s), process group killed on expiry |
-| Kokoro | in process | none |
-| VoiceStudio | HTTP to `tts.voicestudio.url` | 660 s |
-| faster-whisper | in process, `small` model on CPU | none |
+| ffmpeg | `loudnorm1` (medição), `loudnorm2` (aplicação, `-ar 48000`) | `tool_timeout_s` (900 s); o grupo de processos é encerrado quando o tempo acaba |
+| Kokoro | no próprio processo | nenhum |
+| VoiceStudio | HTTP para `tts.voicestudio.url` | 660 s |
+| faster-whisper | no próprio processo, modelo `small` em CPU | nenhum |
 
-Logs go to `logs/voice.ffmpeg.<label>.<n>.stderr.log`.
+Os logs vão para `logs/voice.ffmpeg.<label>.<n>.stderr.log`.
 
-## Decisions recorded
+## Decisões registradas
 
 | Id | decided_by | principle_refs |
 |---|---|---|
-| `voice.engine` | `config` | none |
+| `voice.engine` | `config` | nenhum |
 
-`config` means the choice comes straight from settings rather than from a rule or a model.
+`config` indica que a escolha vem direto das configurações, sem passar por uma regra ou
+por um modelo.
 
-## Failure modes
+## Modos de falha
 
-| Condition | Result |
+| Condição | Resultado |
 |---|---|
-| ffmpeg not on `PATH` | `ToolMissingError`, exit 5 |
-| A line synthesises to silence | `StageFailedError`, exit 1 |
-| Match ratio below threshold twice | `StageFailedError` naming the line, exit 1 |
-| `aligner: ctc` with an engine that has no timings | `StageFailedError`, exit 1 |
-| Timing invariants violated | `StageFailedError` with up to five problems, exit 1 |
-| ffmpeg exits non-zero or times out | `ToolError` wrapped as `StageFailedError` with the log path, exit 1 |
-| Kokoro not installed | `RuntimeError` naming `uv sync --extra tts-kokoro`, exit 1 |
-| Cloned VoiceStudio voice without `consent_ref` | `VoiceRefusedError`, exit 1 |
+| ffmpeg fora do `PATH` | `ToolMissingError`, exit 5 |
+| Uma linha é sintetizada como silêncio | `StageFailedError`, exit 1 |
+| Taxa de correspondência abaixo do limite duas vezes | `StageFailedError` com o nome da linha, exit 1 |
+| `aligner: ctc` com uma engine sem tempos | `StageFailedError`, exit 1 |
+| Invariantes de tempo violados | `StageFailedError` com até cinco problemas, exit 1 |
+| ffmpeg termina com código diferente de zero ou estoura o timeout | `ToolError` encapsulado em `StageFailedError` com o caminho do log, exit 1 |
+| Kokoro não instalado | `RuntimeError` citando `uv sync --extra tts-kokoro`, exit 1 |
+| Voz clonada do VoiceStudio sem `consent_ref` | `VoiceRefusedError`, exit 1 |
 
-## Tests
+## Testes
 
-- `tests/unit/test_timing.py`: proportional timing, reconciliation of numbers and gaps,
-  monotonic clamping, exact front offset after trimming, fake TTS word shift,
-  `check_invariants`.
-- `tests/golden/test_media_builders.py::test_audio_and_final_builders` snapshots the
-  loudnorm command lines.
+- `tests/unit/test_timing.py`: tempo proporcional, reconciliação de números e lacunas,
+  ajuste monotônico, deslocamento exato do início depois do corte, deslocamento de
+  palavras do TTS fake, `check_invariants`.
+- `tests/golden/test_media_builders.py::test_audio_and_final_builders` guarda snapshots
+  das linhas de comando do loudnorm.
 - `tests/integration/test_e2e.py::test_missing_ffmpeg_exits_5`.
 
-## Acceptance criteria
+## Critérios de aceitação
 
-- `timings.json` satisfies the three invariants.
-- `voice.wav` is 48 kHz `pcm_s16le` (checked again by [verify](verify.md)).
-- A repeated run with unchanged lines hits the cross-run cache for every line.
+- `timings.json` satisfaz os três invariantes.
+- `voice.wav` é 48 kHz `pcm_s16le` (conferido de novo pelo [verify](verify.md)).
+- Uma execução repetida com as mesmas linhas encontra todas elas no cache entre
+  execuções.

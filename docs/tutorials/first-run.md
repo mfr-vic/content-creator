@@ -139,12 +139,11 @@ The default `--until` is `assemble`. When it succeeds you have
 `tests/_artifacts/runs/smoke1/07_assemble/final.mp4` plus `subtitles.ass`, `subtitles.srt`
 and `cmd.json`, and `06_verify/report.json` with `passed: true`.
 
-This part of the tutorial was not run while it was written, because ffmpeg was not
-available.
+On Windows, install ffmpeg with `winget install Gyan.FFmpeg` (the full build includes
+libass) and open a new terminal so it is on `PATH`. At the default 1080x1920 with
+`preset: slow`, assembling a 40-second video takes a few minutes.
 
 ## 5. Approve and publish (dry run)
-
-Like step 4, this section was written from the code without ffmpeg available.
 
 Publishing refuses any file that has not been approved:
 

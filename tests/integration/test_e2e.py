@@ -7,6 +7,7 @@ publish) needs ffmpeg and ffprobe with libass and is marked ``integration`` and 
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -127,7 +128,18 @@ def test_report_and_schema_check(tmp_path: Path) -> None:
 @pytest.mark.integration
 @pytest.mark.slow
 def test_full_run_to_publish_dry_run(tmp_path: Path) -> None:
-    code, out = _run(tmp_path, "run", TOPIC, "--until", "assemble", "--run", "f1")
+    # A relative runs_dir, like the default `runs`: ffmpeg runs from the stage folder.
+    try:
+        runs = os.path.relpath(tmp_path, ROOT)
+    except ValueError:  # another drive on Windows
+        runs = str(tmp_path)
+    res = runner.invoke(
+        app,
+        ["-c", CONFIG, "run", TOPIC, "--until", "assemble", "--run", "f1"],
+        env={"STORYFORGE_RUNS_DIR": runs},
+        catch_exceptions=False,
+    )
+    code, out = res.exit_code, res.output
     assert code == 0, out
     final = tmp_path / "f1" / "07_assemble" / "final.mp4"
     from storyforge.media.ffprobe import info, probe

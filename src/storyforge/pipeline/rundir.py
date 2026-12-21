@@ -41,7 +41,8 @@ def slugify(text: str, max_len: int = 48) -> str:
 
 class RunDir:
     def __init__(self, root: Path) -> None:
-        self.root = root
+        # Absolute: tools run with the stage folder as cwd, so relative paths would break.
+        self.root = root.resolve()
 
     @property
     def manifest(self) -> Path:

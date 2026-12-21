@@ -62,7 +62,7 @@ def pick_music(ctx: StageContext) -> tuple[Path, dict[str, str]] | None:
     if not usable:
         return None
     seed = int(hashlib.sha256(ctx.manifest.run_id.encode()).hexdigest(), 16)
-    track = usable[seed % len(usable)]
+    track = usable[seed % len(usable)].resolve()  # ffmpeg runs from the stage folder
     meta = yaml.safe_load(track.with_suffix(".licence.yaml").read_text("utf-8")) or {}
     if ctx.manifest.commercial and not meta.get("commercial_use", False):
         ctx.warn(f"music {track.name} is not cleared for commercial use; no music used")

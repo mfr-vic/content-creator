@@ -68,3 +68,27 @@ Found while writing these pages; see the stage pages for detail.
 
 - ffmpeg-based stages and the slow tests were not run while writing these docs, because
   ffmpeg was not installed on the machine used.
+
+## Known gaps against the specification
+
+Found while writing these pages; the stage pages give file and line references.
+
+- `--force` reruns later stages only when the forced stage's outputs change, because
+  upstream output hashes are part of each cache key.
+- Some inputs are not in any cache key: run history (ideate variation window, verify
+  `similarity.recent`), the TTS engine version at stage level, music files and stock
+  search results.
+- The cross-run cache uses flat `tts/`, `stock-search/` and `stock-files/` folders and
+  always copies, instead of a `cas/<sha[:2]>/<sha>` store with hard links.
+- ffmpeg writes final file names directly; only the stage temporary folder makes the
+  output atomic.
+- Retries (tenacity) cover the YouTube upload only, not LLM calls or stock downloads. The
+  LLM client retries on `max_tokens` only.
+- There is no Coverr adapter, although `coverr` is in the registry.
+- Not implemented: the face-avoidance rule, a `--safe-zone-overlay` flag, an
+  `approval.recorded` log event, a libass check in `doctor`, and codec/fps/pix_fmt checks
+  in verify's `clip.format`.
+- Music is not listed in the credits and is not checked by the licence gate.
+- Unused settings: `max_parallel`, `llm.arbitration_model`, `llm.effort`,
+  `visuals.max_source_duration_s`, `agent_budget_usd`, `agent_timeout_s` and
+  `gemini_api_key`.

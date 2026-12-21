@@ -23,11 +23,11 @@ class KokoroEngine:
 
     def __init__(self, lang_code: str = "a") -> None:
         try:
-            import torch  # noqa: PLC0415
+            import torch  # type: ignore[import-not-found,unused-ignore]  # noqa: PLC0415
 
             if not hasattr(torch.jit, "script"):
                 # misaki still applies torch.jit.script (a speed-up only), gone in torch 2.16.
-                torch.jit.script = lambda obj=None, *_a, **_k: obj  # type: ignore[attr-defined]
+                torch.jit.script = lambda obj=None, *_a, **_k: obj  # type: ignore[attr-defined,unused-ignore]
             import kokoro  # noqa: PLC0415
             from kokoro import KPipeline  # noqa: PLC0415
         except ImportError as e:  # pragma: no cover - depends on the optional extra

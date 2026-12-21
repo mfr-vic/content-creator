@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "title": "Octopuses have three hearts: the short answer",
+  "lines": [
+    {
+      "id": "L001",
+      "beat_id": "B1",
+      "text": "You get 1 clue. Why octopuses have three hearts?",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "ocean waves close up",
+      "on_screen_text": "1 CLUE"
+    },
+    {
+      "id": "L002",
+      "beat_id": "B1",
+      "text": "You pass it 2 times a day.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "city street at night",
+      "on_screen_text": null
+    },
+    {
+      "id": "L003",
+      "beat_id": "B2",
+      "text": "Your clue 3 sits in plain sight. You might miss step 4.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "hands writing notes",
+      "on_screen_text": null
+    },
+    {
+      "id": "L004",
+      "beat_id": "B2",
+      "text": "Your step 5 changes the picture. You can check step 6 in seconds.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "forest light through trees",
+      "on_screen_text": null
+    },
+    {
+      "id": "L005",
+      "beat_id": "B2",
+      "text": "You see it 7 times and never ask. You pass it 8 times a day.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "clock gears turning",
+      "on_screen_text": null
+    },
+    {
+      "id": "L006",
+      "beat_id": "B2",
+      "text": "Your clue 9 sits in plain sight.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "crowd walking past",
+      "on_screen_text": null
+    },
+    {
+      "id": "L007",
+      "beat_id": "B3",
+      "text": "You might miss step 10. Your step 11 changes the picture.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "ocean waves close up",
+      "on_screen_text": null
+    },
+    {
+      "id": "L008",
+      "beat_id": "B3",
+      "text": "You can check step 12 in seconds. You see it 13 times and never ask.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "city street at night",
+      "on_screen_text": null
+    },
+    {
+      "id": "L009",
+      "beat_id": "B4",
+      "text": "You pass it 14 times a day. It comes down to 1 simple reason, not luck.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "hands writing notes",
+      "on_screen_text": null
+    },
+    {
+      "id": "L010",
+      "beat_id": "B4",
+      "text": "You now know all 3 steps.",
+      "voice": "af_heart",
+      "speed": 1.0,
+      "visual_intent": "forest light through trees",
+      "on_screen_text": null
+    }
+  ],
+  "hook_question": "Why octopuses have three hearts?",
+  "payoff_sentence": "It comes down to 1 simple reason, not luck.",
+  "style_card_id": "field_notes",
+  "transformed_rule": null,
+  "fabula": null
+}

@@ -1,0 +1,180 @@
+[
+  {
+    "stage": "prepare",
+    "id": "prepare.audience",
+    "choice": "curious general audience, 18-45",
+    "rationale": "extracted from the topic and sources",
+    "decided_by": "llm",
+    "principle_refs": []
+  },
+  {
+    "stage": "prepare",
+    "id": "prepare.duration",
+    "choice": "45s",
+    "rationale": "configured default; keeps the video a Short on every platform",
+    "decided_by": "rule",
+    "principle_refs": [
+      "mm.captions_lore"
+    ]
+  },
+  {
+    "stage": "ideate",
+    "id": "ideate.variation_window",
+    "choice": "1 earlier runs; style: {'deadpan': 1}; arc: {'rags_to_riches': 1}; template: {'hook_turn_payoff': 1}; hook_archetype: {'contrast': 1}",
+    "rationale": "reuse caps {'style': 3, 'arc': 4, 'template': 3, 'hook_archetype': 3}",
+    "decided_by": "rule",
+    "principle_refs": [
+      "variation.budget"
+    ]
+  },
+  {
+    "stage": "ideate",
+    "id": "ideate.idea",
+    "choice": "I03",
+    "rationale": "highest usefulness+fit among 13 eligible ideas; novelty -0.0, usefulness 8.6",
+    "decided_by": "llm",
+    "principle_refs": [
+      "create.two_scores",
+      "create.novelty_min"
+    ]
+  },
+  {
+    "stage": "ideate",
+    "id": "script.template",
+    "choice": "aristotle",
+    "rationale": "fits the target duration; least used in window",
+    "decided_by": "rule",
+    "principle_refs": [
+      "variation.budget",
+      "template.beats_covered"
+    ]
+  },
+  {
+    "stage": "ideate",
+    "id": "script.arc",
+    "choice": "tragedy",
+    "rationale": "least used arc that 4 beats can express",
+    "decided_by": "rule",
+    "principle_refs": [
+      "emo.declared_arc_matches",
+      "variation.budget"
+    ]
+  },
+  {
+    "stage": "ideate",
+    "id": "script.tension_mode",
+    "choice": "curiosity",
+    "rationale": "rotated over modes the template supports",
+    "decided_by": "rule",
+    "principle_refs": [
+      "tension.curiosity"
+    ]
+  },
+  {
+    "stage": "ideate",
+    "id": "script.style",
+    "choice": "field_notes",
+    "rationale": "least used style card in window",
+    "decided_by": "rule",
+    "principle_refs": [
+      "style.hard_rules",
+      "variation.budget"
+    ]
+  },
+  {
+    "stage": "ideate",
+    "id": "ideate.mode",
+    "choice": "combine",
+    "rationale": "operator combine on direction direction 2: emotion",
+    "decided_by": "rule",
+    "principle_refs": [
+      "create.mode_recorded"
+    ]
+  },
+  {
+    "stage": "script",
+    "id": "script.hook.choice",
+    "choice": "You get 1 clue. Why octopuses have three hearts?",
+    "rationale": "opening line; question: Why octopuses have three hearts?",
+    "decided_by": "llm",
+    "principle_refs": [
+      "hook.rubric_total",
+      "hook.first_3_seconds"
+    ]
+  },
+  {
+    "stage": "script",
+    "id": "script.payoff",
+    "choice": "It comes down to 1 simple reason, not luck.",
+    "rationale": "answers the hook question verbatim",
+    "decided_by": "llm",
+    "principle_refs": [
+      "payoff.verbatim",
+      "payoff.answers_question"
+    ]
+  },
+  {
+    "stage": "critique",
+    "id": "critique.result",
+    "choice": "passed",
+    "rationale": "1 round(s); 3 warning(s)",
+    "decided_by": "rule",
+    "principle_refs": [
+      "causal.but_so",
+      "chekhov.loose_element",
+      "chekhov.setup_before_payoff",
+      "emo.declared_arc_matches",
+      "emo.raters_agree",
+      "ethics.negativity",
+      "hook.banned_phrases",
+      "hook.first_3_seconds",
+      "hook.forward_reference",
+      "hook.partial_knowledge",
+      "hook.resolvable",
+      "hook.rubric_total",
+      "hook.single_question",
+      "hook.specificity",
+      "mm.coherence_deletion",
+      "mm.conversational",
+      "mm.one_idea_per_beat",
+      "mm.signal_sparse",
+      "payoff.answers_question",
+      "payoff.position",
+      "payoff.verbatim",
+      "script.duration_estimate",
+      "style.hard_rules",
+      "style.soft_targets",
+      "template.beats_covered",
+      "tension.belief_trace",
+      "tension.curiosity"
+    ]
+  },
+  {
+    "stage": "voice",
+    "id": "voice.engine",
+    "choice": "kokoro 0.9.4",
+    "rationale": "timings: native x10; loudnorm dynamic, output -14.55 LUFS",
+    "decided_by": "config",
+    "principle_refs": []
+  },
+  {
+    "stage": "visuals",
+    "id": "visuals.routes",
+    "choice": "title_card x10",
+    "rationale": "route order ['stock_video', 'stock_photo', 'title_card']",
+    "decided_by": "config",
+    "principle_refs": [
+      "mm.one_idea_per_beat"
+    ]
+  },
+  {
+    "stage": "assemble",
+    "id": "assemble.output",
+    "choice": "33.66s 1080x1920",
+    "rationale": "10 scene(s); captions engage; voice only; -14.5 LUFS",
+    "decided_by": "rule",
+    "principle_refs": [
+      "mm.signal_sparse"
+    ]
+  }
+]

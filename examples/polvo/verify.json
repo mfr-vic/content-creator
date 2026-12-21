@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "id": "clip.format",
+      "label": "fact",
+      "status": "skipped",
+      "blocking": true,
+      "detail": "0 source file(s) parsed by ffprobe"
+    },
+    {
+      "id": "voice.format",
+      "label": "fact",
+      "status": "pass",
+      "blocking": true,
+      "detail": "pcm_s16le 48000 Hz"
+    },
+    {
+      "id": "voice.loudness",
+      "label": "proposed",
+      "status": "pass",
+      "blocking": true,
+      "detail": "-14.5 LUFS against -14.0 ±1.0 LU"
+    },
+    {
+      "id": "mm.temporal_contiguity",
+      "label": "proposed",
+      "status": "skipped",
+      "blocking": false,
+      "detail": "0 shot(s) checked"
+    },
+    {
+      "id": "captions.safe_zone",
+      "label": "third-party",
+      "status": "pass",
+      "blocking": true,
+      "detail": "band y 1192-1308, x 120-960; zone y 260-1500, x 60-960"
+    },
+    {
+      "id": "hook.first_3_seconds",
+      "label": "lore",
+      "status": "pass",
+      "blocking": false,
+      "detail": "hook words start at 0.0s; hook visual in window: True"
+    },
+    {
+      "id": "licence.assets",
+      "label": "rule",
+      "status": "pass",
+      "blocking": true,
+      "detail": "all assets allowed"
+    },
+    {
+      "id": "similarity.recent",
+      "label": "proposed",
+      "status": "warn",
+      "blocking": false,
+      "detail": "max cosine 0.98 with demo-windows (hashing-bow-512, limit 0.6)"
+    },
+    {
+      "id": "cut.at_action_change",
+      "label": "proposed",
+      "status": "pass",
+      "blocking": false,
+      "detail": "3 cut(s) at beat boundaries (of 3); 6 continuity cut(s) inside beats"
+    },
+    {
+      "id": "collage.qa",
+      "label": "fact",
+      "status": "skipped",
+      "blocking": false,
+      "detail": "no gbro collage shots"
+    },
+    {
+      "id": "onetake.continuity",
+      "label": "non-commercial tool",
+      "status": "skipped",
+      "blocking": false,
+      "detail": "no onetake shots"
+    }
+  ],
+  "passed": true
+}

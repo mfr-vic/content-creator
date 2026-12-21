@@ -23,6 +23,13 @@ class KokoroEngine:
 
     def __init__(self, lang_code: str = "a") -> None:
         try:
+            import torch  # noqa: PLC0415
+
+            if not hasattr(torch.jit, "script"):
+                # shortcut: misaki's curated-transformers 0.1 still decorates with
+                # torch.jit.script, removed in torch 2.16; it was only a speed-up, so a no-op
+                # is safe. Drop once misaki stops pulling curated-transformers.
+                torch.jit.script = lambda obj=None, *_a, **_k: obj  # type: ignore[attr-defined]
             import kokoro  # noqa: PLC0415
             from kokoro import KPipeline  # noqa: PLC0415
         except ImportError as e:  # pragma: no cover - depends on the optional extra
@@ -41,10 +48,13 @@ class KokoroEngine:
         for r in self.pipe(text, voice=voice, speed=speed, split_pattern=None):
             audio = r.audio.cpu().numpy().tolist()
             for t in r.tokens or []:
+                punct = bool(t.text) and not any(c.isalnum() for c in t.text)
+                if punct and words:  # glued to the word before, timed or not
+                    last = words[-1]
+                    end = last.end_s if t.end_ts is None else max(last.end_s, offset + t.end_ts)
+                    words[-1] = SpokenWord(last.text + t.text, last.start_s, end)
+                    continue
                 if t.start_ts is None or t.end_ts is None:
-                    if words and t.text and not t.text.isalnum():
-                        last = words[-1]
-                        words[-1] = SpokenWord(last.text + t.text, last.start_s, last.end_s)
                     continue
                 words.append(SpokenWord(t.text, offset + t.start_ts, offset + t.end_ts))
             samples.extend(float_to_int16(audio))

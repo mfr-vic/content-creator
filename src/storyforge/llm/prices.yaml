@@ -1,0 +1,12 @@
+# USD per million tokens; source: platform.claude.com pricing, 2026-12-21.
+# Every dollar figure computed from this table is an estimate; the invoice is authoritative.
+as_of: 2026-12-21
+models:
+  claude-opus-5-5:   { input: 4.00, output: 20.00, cache_write_5m: 5.00,  cache_write_1h: 8.00, cache_read: 0.20 }
+  claude-sonnet-5-5: { input: 2.00, output: 10.00, cache_write_5m: 2.50,  cache_write_1h: 4.00, cache_read: 0.10 }
+  claude-fable-5-2:  { input: 8.00, output: 40.00, cache_write_5m: 10.00, cache_write_1h: 16.00, cache_read: 0.20 }
+  claude-haiku-5-5:
+    tiers:
+      - { max_prompt_tokens: 100000, input: 0.10, output: 0.50, cache_write_5m: 0.125, cache_write_1h: 0.20, cache_read: 0.01 }
+      - { max_prompt_tokens: null,   input: 0.50, output: 2.50, cache_write_5m: 0.625, cache_write_1h: 1.00, cache_read: 0.05 }
+batch_multiplier: 0.5

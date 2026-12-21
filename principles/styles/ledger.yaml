@@ -1,0 +1,11 @@
+id: ledger
+lineage: null
+description: Every line carries a number; counting is the narrative device.
+hard_rules:
+  - every_line_has_a_number
+  - no_exclamation_marks
+soft_targets:
+  mean_sentence_length: {target: 10, tolerance: 4}
+  question_rate: {target: 0.1, tolerance: 0.1}
+banned: []
+exemplars: []

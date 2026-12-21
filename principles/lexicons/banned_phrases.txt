@@ -1,0 +1,10 @@
+# stock clickbait phrases; matched case-insensitively as substrings
+you won't believe
+doctors hate
+will shock you
+this one trick
+what happens next will
+gone wrong
+mind-blowing
+nobody is talking about
+they don't want you to know

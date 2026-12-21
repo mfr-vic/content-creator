@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "storyforge: run (fake providers)",
+      "type": "debugpy", "request": "launch",
+      "module": "storyforge",
+      "args": ["run", "Why octopuses have three hearts", "--until", "critique"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env",
+      "env": { "STORYFORGE_LLM__PROVIDER": "fake", "STORYFORGE_TTS__ENGINE": "fake" },
+      "console": "integratedTerminal", "justMyCode": true
+    },
+    {
+      "name": "storyforge: stage (prompt for args)",
+      "type": "debugpy", "request": "launch",
+      "module": "storyforge",
+      "args": "${command:pickArgs}",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal", "justMyCode": false
+    },
+    {
+      "name": "storyforge: resume run",
+      "type": "debugpy", "request": "launch",
+      "module": "storyforge",
+      "args": ["resume", "${input:runId}"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env",
+      "subProcess": true
+    },
+    {
+      "name": "pytest: current file",
+      "type": "debugpy", "request": "launch",
+      "module": "pytest", "args": ["${file}", "-x", "-q"],
+      "cwd": "${workspaceFolder}", "justMyCode": false
+    }
+  ],
+  "inputs": [
+    { "id": "runId", "type": "promptString", "description": "Run ID under runs/" }
+  ]
+}

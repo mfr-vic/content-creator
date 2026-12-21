@@ -1,0 +1,29 @@
+{#---
+id: critique/revise
+version: 1
+role: user
+system: system/storyteller
+schema: storyforge.models.llm_io:ScriptDraft
+inputs: [script, failed rules, beats, style]
+---#}
+Revise the script below so that it passes the failed checks. Change as little as possible; keep every line that is not involved.
+
+Failed checks:
+{% for f in failed %}
+- {{ f }}
+{% endfor %}
+
+Constraints that must still hold: lines follow the beat sheet in order; the payoff sentence appears word for word late in the script; style hard rules: {{ style.hard_rules | join(", ") if style.hard_rules else "none" }}{% if banned_words %}; never use: {{ banned_words | join(", ") }}{% endif %}. Target length: about {{ target_words }} words.
+
+Beat sheet:
+{% for b in beats %}
+- {{ b.id }} [{{ b.function }}] share {{ b.share }}
+{% endfor %}
+
+<script>
+{{ script_json }}
+</script>
+
+<brief>
+{{ brief_json }}
+</brief>

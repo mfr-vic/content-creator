@@ -1,0 +1,51 @@
+# Creativity rules, evaluated in the ideate stage (spec sections 7 and 8).
+# Semantic distance and human creativity ratings correlated only about .52 to .55 in one
+# comparison (Koivisto & Grassini 2023): the automatic scores are proxies, not creativity.
+rules:
+  - id: create.mode_recorded
+    label: P
+    source: https://arxiv.org/pdf/2405.18016
+    statement: Every run records Boden's mode, explore, combine or transform.
+    check: {kind: ideate}
+    severity: reject
+  - id: create.novelty_min
+    label: P
+    source: proposed default (spec section 7, stage 1)
+    statement: >-
+      Idea novelty (1 minus max cosine similarity to the archive and to a default idea from a
+      plain prompt) is at least 0.25 against the default idea, calibrated per embedding model.
+    check: {kind: ideate, params: {min: 0.25}}
+    severity: reject
+  - id: create.pool_min_distance
+    label: P
+    source: proposed default (spec section 7, stage 1)
+    statement: No two candidates within cosine distance 0.15; near-duplicates are dropped.
+    check: {kind: ideate, params: {min_distance: 0.15}}
+    severity: warn
+  - id: create.two_scores
+    label: P
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532
+    statement: Novelty and usefulness are stored separately (after Doshi and Hauser's separate measures).
+    check: {kind: ideate}
+    severity: reject
+  - id: create.dat_spread
+    label: P
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC8237676
+    statement: >-
+      DAT-style score over a script's most salient nouns, for comparing variants only. The DAT
+      was validated on people naming words.
+    check: {kind: ideate}
+    severity: log
+  - id: create.field_log
+    label: P
+    source: https://doi.org/10.1017/CBO9780511807916.018
+    from_memory: true
+    statement: Human ratings and platform outcomes are logged beside automatic scores (metrics.jsonl).
+    check: {kind: manual}
+    severity: log
+  - id: variation.budget
+    label: P
+    source: https://support.google.com/youtube/answer/1311392
+    statement: Reuse caps over a rolling window for style, arc, template and hook archetype.
+    check: {kind: ideate}
+    severity: reject

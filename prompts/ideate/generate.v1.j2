@@ -1,0 +1,27 @@
+{#---
+id: ideate/generate
+version: 1
+role: user
+system: system/storyteller
+schema: storyforge.models.llm_io:IdeaDraftList
+inputs: [brief, direction, operator]
+---#}
+Write {{ k }} video ideas for the brief below, all inside this direction:
+{{ direction.name }} ({{ direction.axis }}): {{ direction.description }}
+
+Operator: {{ operator }}. {{ operator_instruction }}
+{% if constraint %}
+Constraint: {{ constraint }}
+{% endif %}
+{% if second_domain %}
+Second domain to blend with the topic: {{ second_domain }}. Fill input_space_a, input_space_b and mapping (what maps to what).
+{% endif %}
+{% if banned %}
+Do not use these words anywhere: {{ banned | join(", ") }}.
+{% endif %}
+
+<brief>
+{{ brief_json }}
+</brief>
+
+Each idea needs a premise (one sentence), a hook (the first spoken line, under 3 seconds), an angle, an emotional target, a hook archetype (one word such as question, number, contrast, secret, claim), and a rationale. Ideas must differ from each other and from the obvious overview of the topic. Use only facts from the brief.

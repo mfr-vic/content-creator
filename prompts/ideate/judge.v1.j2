@@ -1,0 +1,27 @@
+{#---
+id: ideate/judge
+version: 1
+role: user
+system: system/judge
+schema: storyforge.models.llm_io:IdeaJudgement
+inputs: [brief, ideas]
+---#}
+Score each idea on two independent scales from 0 to 10.
+
+- usefulness: can this become a 30 to 90 second narration with one clear question and a one-sentence answer, using only the brief's facts?
+- fit: does it suit the brief's audience and constraints?
+
+Write the justification first, then the two scores. Ideas are listed in an arbitrary order; their order says nothing about quality.
+
+<brief>
+{{ brief_json }}
+</brief>
+
+<ideas>
+{% for i in ideas %}
+- id: {{ i.id }}
+  premise: {{ i.premise }}
+  hook: {{ i.hook }}
+  angle: {{ i.angle }}
+{% endfor %}
+</ideas>

@@ -1,0 +1,15 @@
+{#---
+id: ideate/directions
+version: 1
+role: user
+system: system/storyteller
+schema: storyforge.models.llm_io:DirectionList
+inputs: [brief]
+---#}
+List {{ n }} different directions for a short video about the brief below. Each direction varies one axis: audience, emotion, scale, time frame, antagonist, or medium metaphor. Directions must differ from one another, not restate the topic.
+
+<brief>
+{{ brief_json }}
+</brief>
+
+For each direction give a short name, the axis it varies, and a one-sentence description.

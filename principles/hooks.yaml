@@ -1,0 +1,87 @@
+# Hooks and payoff (spec section 8). Labels: F = study finding, P = proposed default,
+# L = practitioner lore. Only F items are evidence; none of these predicts views.
+# Kang et al. 2009 and Banerjee & Urminsky 2021 are trivia and headline results, used as weak priors.
+rules:
+  - id: hook.single_question
+    label: P
+    source: https://www.cmu.edu/dietrich/sds/docs/loewenstein/WickCandleLearning.pdf
+    statement: The hook implies exactly one question the viewer can state in a sentence.
+    check: {kind: llm_judge, prompt: critique/hook_judge}
+    severity: log          # part of hook.rubric_total
+  - id: hook.partial_knowledge
+    label: P
+    source: https://www.cmu.edu/dietrich/sds/docs/loewenstein/WickCandleLearning.pdf
+    statement: >-
+      The hook supplies enough for a guess. Proxy for Kang's curiosity peak near 50%
+      confidence: the judge's top answer probability sits between 0.2 and 0.7.
+      LLM judges are overconfident; calibrate the band on a small human-rated set.
+    check: {kind: llm_judge, prompt: critique/hook_judge, params: {band: [0.2, 0.7]}}
+    severity: log
+  - id: hook.specificity
+    label: P
+    source: https://home.uchicago.edu/ourminsky/Banerjee_Urminsky_Headlines.pdf
+    statement: >-
+      At least one concrete anchor: a number, a named entity, a physical object or a
+      sensory noun.
+    check: {kind: deterministic}
+    severity: log
+  - id: hook.forward_reference
+    label: P
+    source: https://eprints.kingston.ac.uk/47719
+    statement: >-
+      At most one unresolved pronoun or definite description, resolved later in the script
+      (after Scott's analysis of clickbait).
+    check: {kind: llm_judge, prompt: critique/hook_judge}
+    severity: log
+  - id: hook.resolvable
+    label: P
+    source: proposed default (spec section 8)
+    statement: The question has an answer the script can state in one sentence within the runtime.
+    check: {kind: llm_judge, prompt: critique/hook_judge}
+    severity: log
+  - id: hook.rubric_total
+    label: P
+    source: proposed default (spec section 8)
+    statement: Sum of the five hook items, 0 to 10; passes at 7.
+    check: {kind: llm_judge, prompt: critique/hook_judge, params: {pass: 7}}
+    severity: reject
+  - id: payoff.answers_question
+    label: P
+    source: proposed default (spec section 8)
+    statement: An NLI or LLM judge confirms payoff_sentence answers hook_question.
+    check: {kind: llm_judge, prompt: critique/payoff_nli}
+    severity: reject
+  - id: payoff.verbatim
+    label: P
+    source: proposed default (spec section 8)
+    statement: The payoff span exists verbatim in the narration.
+    check: {kind: deterministic}
+    severity: reject
+  - id: payoff.position
+    label: P
+    source: proposed default (spec section 8)
+    statement: The payoff sits in the final 40% of runtime for story formats, and before the last 2 seconds.
+    check: {kind: deterministic}
+    severity: warn
+  - id: hook.first_3_seconds
+    label: L
+    source: https://jyx.jyu.fi/bitstreams/e568795f-bef8-4663-bc9d-444feb27a09a/download
+    statement: >-
+      The hook's words and visuals occur in the first 3 seconds. Lore, supported only
+      indirectly by ad drop-off data. Checked by estimate here and on real timings in verify.
+    check: {kind: deterministic}
+    severity: warn
+  - id: hook.banned_phrases
+    label: P
+    source: principles/lexicons/banned_phrases.txt
+    statement: No stock clickbait phrases (lexicons/banned_phrases.txt).
+    check: {kind: deterministic}
+    severity: reject
+  - id: hook.no_zeigarnik_claim
+    label: F
+    source: https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html
+    statement: >-
+      Do not justify open loops by better memory. A 2025 meta-analysis found no general memory
+      advantage for unfinished tasks; the tendency to resume interrupted tasks was supported.
+    check: {kind: doc}
+    severity: doc

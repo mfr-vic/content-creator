@@ -1,0 +1,13 @@
+id: deadpan
+lineage: null
+description: Flat delivery of strange facts; the only question is the hook.
+hard_rules:
+  - no_questions_after_hook
+  - no_exclamation_marks
+  - max_sentence_words_14
+soft_targets:
+  mean_sentence_length: {target: 8, tolerance: 3}
+  short_sentence_share: {target: 0.4, tolerance: 0.25}
+  second_person_rate: {target: 0.0, tolerance: 0.03}
+banned: []
+exemplars: []

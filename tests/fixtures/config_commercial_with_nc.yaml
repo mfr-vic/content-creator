@@ -1,0 +1,5 @@
+# Commercial mode with non-commercial components (OmniVoice, onetake): the gate must refuse.
+commercial: true
+llm: {provider: fake}
+tts: {engine: voicestudio, aligner: ctc}
+visuals: {routes: [onetake, title_card]}

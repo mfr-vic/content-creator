@@ -1,0 +1,59 @@
+# Cross-template and style rules (spec section 8). All proposed unless labelled otherwise.
+rules:
+  - id: script.duration_estimate
+    label: P
+    source: proposed default (spec section 7, stage 2)
+    statement: >-
+      Estimated spoken duration (word count at the configured words per minute) is within
+      tolerance of the brief's target. The spec gives no words-per-minute figure; it is config.
+    check: {kind: deterministic}
+    severity: reject
+  - id: causal.but_so
+    label: L
+    source: practitioner heuristic (spec section 8)
+    statement: Each beat links to the previous one with "so" or "but", never "and then".
+    check: {kind: deterministic}
+    severity: warn
+  - id: chekhov.loose_element
+    label: P
+    source: proposed default (spec section 8)
+    statement: Every named entity in the first half recurs or is paid off (in words or visual intent) later.
+    check: {kind: deterministic}
+    severity: warn
+  - id: chekhov.setup_before_payoff
+    label: P
+    source: proposed default (spec section 8)
+    statement: Any named entity essential to the payoff appeared before it.
+    check: {kind: deterministic}
+    severity: reject
+  - id: transport.agent_and_stakes
+    label: P
+    source: https://openaccess.city.ac.uk/id/eprint/6755/1/SSRN-id2033192.pdf
+    statement: >-
+      The script has a character, a concrete scene and a consequence (narrative transportation,
+      carried from the earlier research summary).
+    check: {kind: manual}
+    severity: warn
+  - id: defamiliarize.banned_words
+    label: P
+    source: proposed default (spec section 8)
+    statement: When the operator is on, describe X without its usual name or its most associated words.
+    check: {kind: deterministic}
+    severity: reject
+    applies_when: {operator: defamiliarize}
+  - id: style.hard_rules
+    label: P
+    source: https://en.wikipedia.org/wiki/Exercises_in_Style
+    from_memory: true
+    statement: >-
+      Every hard rule of the chosen style card holds (after a transform drops or inverts
+      exactly one). LLMs drift back to a default register, so rules are checked per sentence.
+    check: {kind: deterministic}
+    severity: reject
+  - id: style.soft_targets
+    label: P
+    source: https://doi.org/10.1093/llc/17.3.267
+    from_memory: true
+    statement: At least half of the style card's measured soft targets fall inside their bands.
+    check: {kind: deterministic}
+    severity: warn

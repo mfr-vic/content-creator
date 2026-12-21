@@ -1,0 +1,159 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "angle": {
+      "title": "Angle",
+      "type": "string"
+    },
+    "direction": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Direction"
+    },
+    "emotional_target": {
+      "title": "Emotional Target",
+      "type": "string"
+    },
+    "hook": {
+      "title": "Hook",
+      "type": "string"
+    },
+    "hook_archetype": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hook Archetype"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "input_space_a": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Space A"
+    },
+    "input_space_b": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Space B"
+    },
+    "mapping": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mapping"
+    },
+    "mode": {
+      "default": "explore",
+      "enum": [
+        "explore",
+        "combine",
+        "transform"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "novelty": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Novelty"
+    },
+    "operator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Operator"
+    },
+    "premise": {
+      "title": "Premise",
+      "type": "string"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "maximum": 10,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score"
+    },
+    "usefulness": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Usefulness"
+    }
+  },
+  "required": [
+    "id",
+    "premise",
+    "hook",
+    "angle",
+    "emotional_target",
+    "rationale"
+  ],
+  "title": "Idea",
+  "type": "object"
+}

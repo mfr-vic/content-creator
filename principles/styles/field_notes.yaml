@@ -1,0 +1,12 @@
+id: field_notes
+lineage: null
+description: Present-tense observation, as if narrating what the camera sees; no exclamations.
+hard_rules:
+  - present_tense
+  - no_exclamation_marks
+soft_targets:
+  mean_sentence_length: {target: 11, tolerance: 4}
+  short_sentence_share: {target: 0.25, tolerance: 0.2}
+  concreteness_share: {target: 0.08, tolerance: 0.06}
+banned: []
+exemplars: []

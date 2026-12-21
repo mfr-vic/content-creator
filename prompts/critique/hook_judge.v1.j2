@@ -1,0 +1,23 @@
+{#---
+id: critique/hook_judge
+version: 1
+role: user
+system: system/judge
+schema: storyforge.models.llm_io:HookJudgement
+inputs: [hook_text]
+---#}
+Judge the opening of a short video. Sample {{ sample }}.
+
+<hook>
+{{ hook_text }}
+</hook>
+
+1. Write out every question a viewer would ask after hearing it (implied_questions).
+2. Give your single best guess at the answer (top_guess) and the probability, from 0 to 1, that your guess is right (guess_probability).
+3. Score each item from 0 to 2, independently:
+   - single_question: exactly one question is implied (2), two or a vague one (1), none (0).
+   - partial_knowledge: enough is given to guess but not to know (2), too little or too much (0 to 1).
+   - specificity: a concrete anchor such as a number, named thing or object (2) or none (0).
+   - forward_reference: at most one unresolved "this", "it" or "the" reference (2); more (0 to 1).
+   - resolvable: the question has an answer that fits in one sentence (2) or not (0).
+Write the justification first.

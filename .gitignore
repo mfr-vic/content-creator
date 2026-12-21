@@ -1,12 +1,36 @@
-__pycache__/*
-BackgroundVideos/*
-OutputVideos/*
-Screenshots/*
-Voiceovers/*
-Lib/*
-Scripts/*
-pyvenv.cfg
-metadata.json
-geckodriver.log
-client_secrets.json
-config.ini
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Secrets: never commit (spec section 13)
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+client_secret*.json
+token*.json
+
+# Run output and local caches
+runs/
+tests/_artifacts/
+evals/runs/
+licences.json
+
+# Local agent memory that would shadow AGENTS.md
+CLAUDE.local.md
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db

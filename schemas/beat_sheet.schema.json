@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "Beat": {
+      "additionalProperties": false,
+      "properties": {
+        "function": {
+          "enum": [
+            "hook",
+            "setup",
+            "escalation",
+            "turn",
+            "payoff",
+            "cta"
+          ],
+          "title": "Function",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "story_time_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Story Time Index"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "target_end_s": {
+          "minimum": 0,
+          "title": "Target End S",
+          "type": "number"
+        },
+        "target_start_s": {
+          "minimum": 0,
+          "title": "Target Start S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "function",
+        "summary",
+        "target_start_s",
+        "target_end_s"
+      ],
+      "title": "Beat",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "arc": {
+      "anyOf": [
+        {
+          "enum": [
+            "rags_to_riches",
+            "tragedy",
+            "man_in_a_hole",
+            "icarus",
+            "cinderella",
+            "oedipus"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Arc"
+    },
+    "beats": {
+      "items": {
+        "$ref": "#/$defs/Beat"
+      },
+      "title": "Beats",
+      "type": "array"
+    },
+    "idea_id": {
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "structure": {
+      "title": "Structure",
+      "type": "string"
+    },
+    "tension_mode": {
+      "default": "none",
+      "enum": [
+        "suspense",
+        "curiosity",
+        "surprise",
+        "none"
+      ],
+      "title": "Tension Mode",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idea_id",
+    "structure",
+    "beats"
+  ],
+  "title": "BeatSheet",
+  "type": "object"
+}

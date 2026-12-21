@@ -1,0 +1,36 @@
+# Ethics rules (spec section 8, lore, experiments and ethics). Grounded in a meta-analysis of
+# 71 studies that found short-form video use correlated with poorer attention (r = -.38) and
+# inhibitory control (r = -.41); critics note the design cannot show causation.
+rules:
+  - id: ethics.payoff_guarantee
+    label: P
+    source: https://ifp.nyu.edu/2025/journal-article-abstracts/bul0000498/
+    statement: The payoff answers the hook (enforced by payoff.verbatim and payoff.answers_question).
+    check: {kind: doc}
+    severity: doc
+  - id: ethics.no_empty_loops
+    label: P
+    source: https://ifp.nyu.edu/2025/journal-article-abstracts/bul0000498/
+    statement: Do not optimise for loops or cliffhangers that add no information.
+    check: {kind: doc}
+    severity: doc
+  - id: ethics.disclosure
+    label: P
+    source: https://support.google.com/youtube/answer/14328491
+    statement: Disclose synthetic voice and AI generation where platforms require it (publish stage).
+    check: {kind: doc}
+    severity: doc
+  - id: ethics.negativity
+    label: P
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC10202797/
+    statement: >-
+      Do not use negativity as a click lever beyond what the content warrants, even though each
+      extra negative word raised Upworthy click-through by about 2.3%.
+    check: {kind: deterministic, params: {max_rate: 0.04}}
+    severity: warn
+  - id: ethics.no_human_expert_persona
+    label: P
+    source: https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/
+    statement: The narrator never presents as a human expert in health, law, finance or politics.
+    check: {kind: doc}
+    severity: doc

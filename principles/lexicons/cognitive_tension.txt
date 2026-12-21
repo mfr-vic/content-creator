@@ -1,0 +1,15 @@
+# seeded from the spec; approximates LIWC cognitive processes
+think
+know
+because
+why
+should
+would
+maybe
+but
+although
+realize
+wonder
+question
+if
+unless

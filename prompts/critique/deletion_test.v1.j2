@@ -1,0 +1,19 @@
+{#---
+id: critique/deletion_test
+version: 1
+role: user
+system: system/judge
+schema: storyforge.models.llm_io:DeletionJudgement
+inputs: [lines, payoff_sentence]
+---#}
+For each line of this narration, ask: if this line were deleted, would the payoff still land just as well? List the ids of lines that could be deleted with no loss. The hook line and the line containing the payoff are never removable.
+
+Payoff: {{ payoff_sentence }}
+
+<lines>
+{% for ln in lines %}
+{{ ln.id }} [{{ ln.beat_id }}]: {{ ln.text }}
+{% endfor %}
+</lines>
+
+Write the justification first. Return an empty list if every line is needed.

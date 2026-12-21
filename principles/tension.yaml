@@ -1,0 +1,71 @@
+# Tension modes (Brewer & Lichtenstein 1982; Ely, Frankel & Kamenica 2015).
+tension_modes:
+  - id: suspense
+    definition: >-
+      An initiating event early and its outcome late: the stakes are stated in beat 1, the
+      outcome lands in the last beat, and at least one beat delays it.
+    prompt_hint: State the stakes in the first beat. Withhold the outcome until the final beat. Include one delay beat.
+  - id: curiosity
+    definition: >-
+      The outcome or a strange state is shown first, its cause is withheld and the viewer knows
+      it is missing (signposted), and the cause is delivered late.
+    prompt_hint: Open on the strange result. Flag plainly that its cause is missing. Deliver the cause late.
+  - id: surprise
+    definition: >-
+      A fact is withheld without the viewer knowing, then revealed at the turn so that an
+      earlier line changes meaning. The hook must not telegraph the reveal.
+    prompt_hint: Withhold one fact silently. Reveal it at the turn so an earlier line reads differently. Do not hint at it in the hook.
+  - id: none
+    definition: A pure explainer with no uncertainty; a flat belief trace is expected.
+    prompt_hint: Explain plainly; no withheld information.
+
+rules:
+  - id: tension.suspense
+    label: F/P
+    source: https://www.ideals.illinois.edu/items/17648/bitstreams/63415/data.pdf
+    statement: Stakes stated in beat 1, outcome in the last beat, at least one delay beat. Fails if no outcome event is present.
+    check: {kind: llm_judge, prompt: critique/tension_judge}
+    severity: reject
+    applies_when: {tension_mode: suspense}
+  - id: tension.curiosity
+    label: F/P
+    source: https://www.ideals.illinois.edu/items/17648/bitstreams/63415/data.pdf
+    statement: Outcome or strange state shown first, cause withheld and signposted, cause delivered late. Fails if the missing piece is never flagged.
+    check: {kind: llm_judge, prompt: critique/tension_judge}
+    severity: reject
+    applies_when: {tension_mode: curiosity}
+  - id: tension.surprise
+    label: F/P
+    source: https://www.ideals.illinois.edu/items/17648/bitstreams/63415/data.pdf
+    statement: >-
+      A fact withheld silently and revealed at the turn. The judge must say how the reveal
+      changes the meaning of an earlier line. Fails if the hook telegraphs the reveal.
+    check: {kind: llm_judge, prompt: critique/tension_judge}
+    severity: reject
+    applies_when: {tension_mode: surprise}
+  - id: tension.belief_trace
+    label: P
+    source: https://econpapers.repec.org/RePEc:ucp:jpolec:doi:10.1086/677350
+    statement: >-
+      After each beat an LLM estimates the outcome probability from what the viewer has seen.
+      Surprise needs one beat with a change of at least 0.4; suspense needs the probability
+      between 0.25 and 0.75 until the penultimate beat. Estimates are noisy; several samples.
+    check: {kind: llm_judge, prompt: critique/belief_trace}
+    severity: warn
+  - id: cut.at_action_change
+    label: F/P
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3208769
+    statement: >-
+      Hard visual changes go at beat boundaries where action or topic changes; within-beat cuts
+      are continuity cuts only (Magliano & Zacks 2011, applied as a proposed default).
+    check: {kind: manual, params: {stage: verify}}
+    severity: warn
+  - id: arousal.before_payoff
+    label: P
+    from_memory: true
+    source: https://doi.org/10.1016/0022-1031(71)90075-8
+    statement: >-
+      Place the high-arousal beat directly before the payoff or call to action. Inferred from
+      laboratory work on unrelated stimuli (excitation transfer).
+    check: {kind: manual}
+    severity: log

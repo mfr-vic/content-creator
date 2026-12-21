@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "sync", "type": "shell", "command": "uv sync --locked --all-extras --dev" },
+    { "label": "lint", "type": "shell", "command": "uv run ruff check . && uv run ruff format --check ." },
+    { "label": "typecheck", "type": "shell", "command": "uv run mypy src" },
+    {
+      "label": "test (fast)", "type": "shell",
+      "command": "uv run pytest -m 'not slow and not live' -n auto",
+      "group": { "kind": "test", "isDefault": true }
+    },
+    { "label": "test (media)", "type": "shell", "command": "uv run pytest -m 'slow and not live'" },
+    {
+      "label": "check", "dependsOrder": "sequence",
+      "dependsOn": ["lint", "typecheck", "test (fast)"],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    { "label": "export schemas", "type": "shell", "command": "uv run storyforge schema" },
+    {
+      "label": "licence gate", "type": "shell",
+      "command": "uv run reuse lint && uv run python -m storyforge.licence.gate"
+    }
+  ]
+}

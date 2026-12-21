@@ -1,0 +1,73 @@
+# Storyforge configuration (non-secret). Secrets come from the environment or .env.
+# Precedence: CLI/init > environment (STORYFORGE_*) > .env > this file > defaults.
+# Values marked "proposed" are conventions with no source; see docs/reference/configuration.md.
+
+commercial: false          # true refuses any non-commercial or unverified component
+runs_dir: runs
+max_parallel: 2
+max_cost_usd: 2.0          # per-run LLM spend guard
+tool_timeout_s: 900
+
+llm:
+  provider: anthropic      # anthropic | fake (offline demo) | fixture (recorded) | ollama
+  ideate_model: claude-sonnet-5-5
+  script_model: claude-opus-5-5
+  critique_model: claude-haiku-5-5
+  ideate_effort: medium
+  script_effort: high
+  critique_effort: medium
+  max_tokens: 8000
+  refusal_fallback: true   # server-side fallback (beta) on Opus/Sonnet 5.5 refusals
+
+tts:
+  engine: kokoro           # kokoro | voicestudio | fake
+  voice: af_heart
+  speed: 1.0
+  lang_code: a
+  pause_within_beat_ms: 200   # proposed
+  pause_section_ms: 500       # proposed
+  aligner: native             # native | faster-whisper | ctc (research only)
+
+script:
+  words_per_minute: 155       # open question in the spec
+  duration_tolerance: 0.25
+  default_platform: youtube_shorts
+  default_duration_s: 45
+
+critique:
+  max_rounds: 2
+  judge_samples: 3
+  hook_pass: 7
+
+visuals:
+  routes: [stock_video, stock_photo, title_card]   # tried in order per shot
+  stock_video_providers: [pexels, pixabay]
+  stock_photo_providers: [pexels, pixabay]
+  gameplay_dir: null       # folder of clips, each with a <clip>.licence.yaml sidecar
+
+captions:
+  mode: engage             # engage (word by word) | signal (key terms only)
+  max_words: 3
+  max_chars: 18
+
+safe_zone: {top: 260, bottom: 1500, left: 60, right: 960}   # proposed, third-party figures
+
+audio:
+  target_lufs: -14
+  true_peak_db: -1.5
+  tolerance_lu: 1.0
+  music_dir: null          # tracks with a <track>.licence.yaml sidecar
+
+video: {width: 1080, height: 1920, fps: 30, crf: 18, preset: slow}
+
+variation:
+  window: 10
+  max_reuse: {style: 3, arc: 4, template: 3, hook_archetype: 3}
+
+publish:
+  platforms: [youtube]
+  privacy: private
+  dry_run: true            # nothing leaves the machine until you set this to false
+  disclosure_default: true
+  max_uploads_per_day: 3
+  oauth_client_file: null

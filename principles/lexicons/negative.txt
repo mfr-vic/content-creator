@@ -1,0 +1,20 @@
+# small seed list of strongly negative words
+horrible
+terrible
+disaster
+disgusting
+worst
+deadly
+destroy
+destroyed
+hate
+hated
+awful
+evil
+shocking
+terrifying
+nightmare
+ruined
+scam
+lie
+lies

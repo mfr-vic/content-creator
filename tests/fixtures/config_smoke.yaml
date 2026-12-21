@@ -1,0 +1,10 @@
+# Offline end-to-end profile: fake LLM, fake TTS, ffmpeg test pattern, tiny frames.
+commercial: false
+runs_dir: tests/_artifacts/runs
+llm: {provider: fake}
+tts: {engine: fake}
+script: {default_duration_s: 20}
+critique: {judge_samples: 1, max_rounds: 1}
+visuals: {routes: [test]}
+video: {width: 108, height: 192, fps: 30, crf: 30, preset: ultrafast}
+publish: {platforms: [youtube, tiktok, instagram], dry_run: true}

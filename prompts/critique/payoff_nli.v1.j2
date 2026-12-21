@@ -1,0 +1,14 @@
+{#---
+id: critique/payoff_nli
+version: 1
+role: user
+system: system/judge
+schema: storyforge.models.llm_io:PayoffJudgement
+inputs: [hook_question, payoff_sentence]
+---#}
+Does the answer sentence answer the question directly? Sample {{ sample }}.
+
+Question: {{ hook_question }}
+Answer sentence: {{ payoff_sentence }}
+
+It answers the question only if a viewer who asked the question would accept it as the answer, without needing anything else. Write the justification first, then answers_question.

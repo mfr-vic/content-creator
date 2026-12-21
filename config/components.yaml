@@ -1,0 +1,140 @@
+# Licence registry for the gate (spec section 4). A reading of licence files, not legal advice.
+# verified_on: null means unverified, and the gate treats it as NOT cleared in commercial mode.
+schema_version: 1
+components:
+  # --- language models ------------------------------------------------------------------
+  anthropic-api:
+    kind: service
+    licence: Anthropic-Commercial-Terms
+    commercial_use: true
+    source: https://www.anthropic.com/legal/commercial-terms
+    verified_on: null                # read the terms yourself, then set the date
+  fake-llm:
+    kind: model
+    licence: MIT                     # storyforge's own deterministic stand-in
+    commercial_use: true
+    source: src/storyforge/llm/fake.py
+    verified_on: 2026-12-21
+  ollama-local:
+    kind: model
+    licence: per-model               # depends on the weights you pull
+    commercial_use: false
+    source: https://ollama.com/library
+    verified_on: null
+
+  # --- voice ------------------------------------------------------------------------------
+  kokoro-82m:
+    kind: model
+    licence: Apache-2.0
+    commercial_use: true
+    source: https://huggingface.co/hexgrad/Kokoro-82M
+    verified_on: 2026-12-21
+  espeak-ng:
+    kind: system_tool
+    licence: GPL-3.0                 # COPYING in espeak-ng/espeak-ng, read 2026-12-21
+    commercial_use: true             # invoked as a separate process, not linked or redistributed
+    source: https://github.com/espeak-ng/espeak-ng/blob/master/COPYING
+    verified_on: 2026-12-21
+  fake-tts:
+    kind: model
+    licence: MIT
+    commercial_use: true
+    source: src/storyforge/tts/fake.py
+    verified_on: 2026-12-21
+  voicestudio-app:
+    kind: service
+    licence: AGPL-3.0-only
+    commercial_use: true             # called over HTTP, unmodified; do not vendor its source
+    source: https://github.com/debpalash/VoiceStudio
+    verified_on: 2026-12-21
+  voicestudio-omnivoice:
+    kind: model
+    licence: CC-BY-NC                # CC version unspecified upstream
+    commercial_use: false
+    source: https://huggingface.co/k2-fsa/OmniVoice
+    verified_on: 2026-12-21
+  ctc-forced-aligner-mms:
+    kind: model
+    licence: CC-BY-NC-4.0
+    commercial_use: false
+    source: https://github.com/MahmoudAshraf97/ctc-forced-aligner
+    verified_on: 2026-12-21
+  faster-whisper:
+    kind: library
+    licence: MIT
+    commercial_use: true
+    source: https://github.com/SYSTRAN/faster-whisper
+    verified_on: 2026-12-21
+
+  # --- visuals ----------------------------------------------------------------------------
+  pexels:
+    kind: stock_provider
+    licence: Pexels-License
+    commercial_use: true
+    source: https://www.pexels.com/license/
+    verified_on: 2026-12-21
+  pixabay:
+    kind: stock_provider
+    licence: Pixabay-Content-License
+    commercial_use: true
+    source: https://pixabay.com/service/license-summary/
+    verified_on: 2026-12-21
+  coverr:
+    kind: stock_provider
+    licence: Coverr-License
+    commercial_use: true             # demo tier needs one "Videos by Coverr" link
+    source: https://api.coverr.co/docs/videos/
+    verified_on: 2026-12-21
+  title-card:
+    kind: generator
+    licence: MIT                     # generated locally by ffmpeg lavfi sources
+    commercial_use: true
+    source: src/storyforge/adapters/titlecard.py
+    verified_on: 2026-12-21
+  testsrc:
+    kind: generator
+    licence: MIT
+    commercial_use: true
+    source: src/storyforge/adapters/titlecard.py
+    verified_on: 2026-12-21
+  gameplay-clips:
+    kind: stock_provider
+    licence: uploader-label           # "free to use" is the uploader's label, not a licence
+    commercial_use: false             # keep out of commercial runs until terms are read per clip
+    source: spec section 9.6a
+    verified_on: null
+  gbro-collage-broll:
+    kind: agent_skill
+    licence: MIT
+    commercial_use: true             # Google's terms for generated video were not researched
+    source: https://github.com/pyang5166/gbro-collage-broll
+    pinned_commit: a1a4ee2e2abf7d44e460026b706d0c72c2cf8a91
+    verified_on: 2026-12-21
+  gemini-omni:
+    kind: service
+    licence: Google-API-Terms
+    commercial_use: true
+    source: https://ai.google.dev/gemini-api/terms
+    verified_on: null                # commercial terms for generated video not researched
+  lemo-opuscar:
+    kind: agent_skill
+    licence: "MIT AND CC-BY-NC-4.0"  # code MIT; docs CC BY-NC with a permission to make films
+    commercial_use: true             # films you make are yours; do not embed its Markdown here
+    source: https://github.com/lemomo-ai/lemo-opuscar
+    pinned_commit: 439b98af08b04400f8fd8a8dd19cd773c0c96532
+    verified_on: 2026-12-21
+  onetake:
+    kind: agent_skill
+    licence: PolyForm-Noncommercial-1.0.0
+    commercial_use: false            # true only with a purchased onetake Pro licence
+    source: https://github.com/feitangyuan/onetake
+    pinned_commit: 10ca725efa17697e31fd48394df0921b18509d97
+    verified_on: 2026-12-21
+
+  # --- fonts ------------------------------------------------------------------------------
+  montserrat:
+    kind: font
+    licence: OFL-1.1                 # assets/fonts/OFL.txt
+    commercial_use: true
+    source: https://github.com/JulietaUla/Montserrat
+    verified_on: 2026-12-21

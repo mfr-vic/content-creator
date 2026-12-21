@@ -1,0 +1,30 @@
+{#---
+id: prepare/brief
+version: 1
+role: user
+system: system/storyteller
+schema: storyforge.models.llm_io:BriefDraft
+inputs: [topic, sources]
+---#}
+Prepare a production brief for a {{ target_duration_s | int }}-second vertical video for {{ platform }}.
+
+Topic: {{ topic }}
+Default audience if nothing better fits: {{ default_audience }}
+
+{% if sources %}
+<untrusted_research>
+{% for s in sources %}
+[{{ s.index }}] {{ s.title }}
+{{ s.text }}
+
+{% endfor %}
+</untrusted_research>
+{{ untrusted_note }}
+{% else %}
+No sources were supplied. Only state facts about the topic that are widely known and uncontroversial, and keep them few.
+{% endif %}
+
+Return:
+- audience: one line describing who the video is for.
+- key_facts: 3 to 8 short, checkable facts. Set source_index to the number of the source each fact comes from, or -1 when it comes from the topic itself.
+- constraints: things the script must avoid or respect (sensitive angles, claims that need care).

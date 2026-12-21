@@ -1,0 +1,12 @@
+id: caption-mode-2026-12
+status: draft
+hypothesis: >-
+  Word-synchronised chunk captions (engage) and keyword-only captions (signal) produce the
+  same 3-second hold rate on YouTube Shorts.
+metric: 1 - audienceWatchRatio drop at elapsedVideoTimeRatio 0.05 (YouTube Analytics)
+variants:
+  - {name: engage, settings: {captions.mode: engage}}
+  - {name: signal, settings: {captions.mode: signal}}
+assignment: alternate by run, all other variables free
+minimum_videos_per_variant: 20
+analysis: two-sided permutation test on per-video values; report the interval, not just p

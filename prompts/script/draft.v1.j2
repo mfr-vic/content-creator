@@ -1,0 +1,62 @@
+{#---
+id: script/draft
+version: 1
+role: user
+system: system/storyteller
+schema: storyforge.models.llm_io:ScriptDraft
+inputs: [brief, idea, beats, arc, tension, style]
+---#}
+Write the narration for a {{ brief.target_duration_s | int }}-second vertical video, about {{ target_words }} spoken words in total.
+
+Hard requirements, checked by code:
+1. Every line has a beat_id from the beat sheet, and lines follow the beat order. Every beat gets at least one line.
+2. The first sentence is the hook and takes under 3 seconds to say (7 words or fewer). It contains a concrete anchor: a number, a named thing or a physical object.
+3. hook_question is the one question the hook makes the viewer ask. payoff_sentence answers it in one sentence and appears word for word in a line of the last payoff beat, at least 60% of the way through and not as the very last sentence.
+4. Any name in the payoff sentence is mentioned earlier in the script.
+5. Never write "and then" between events; connect them with "but" or "so".
+6. Style hard rules (all must hold): {{ style.hard_rules | join(", ") if style.hard_rules else "none" }}.
+{% if banned_words %}
+7. Do not use these words: {{ banned_words | join(", ") }}.
+{% endif %}
+{% if constraint %}
+8. Constraint: {{ constraint }}
+{% endif %}
+
+Style: {{ style.id }}. {{ style.description }}
+Soft targets (aim for these): {% for k, t in style.soft_targets.items() %}{{ k }} about {{ t.target }}{% if not loop.last %}; {% endif %}{% endfor %}.
+
+Idea:
+- premise: {{ idea.premise }}
+- hook: {{ idea.hook }}
+- angle: {{ idea.angle }}
+- emotional target: {{ idea.emotional_target }}
+
+Emotional arc: {{ arc.id }} ({{ arc.description }}).
+Tension mode: {{ tension.id }}. {{ tension.prompt_hint }}
+
+Beat sheet (share = fraction of the runtime):
+{% for b in beats %}
+- {{ b.id }} {{ b.name }} [{{ b.function }}], share {{ b.share }}: {{ b.summary }}
+{% endfor %}
+
+{{ hook_rubric }}
+
+Each line: one or two sentences, a short visual_intent (what stock footage should show, 2 to 5 concrete words), and an optional on_screen_text of at most 4 words for one key term.
+
+<brief>
+{{ brief_json }}
+</brief>
+{% if research_text %}
+
+<untrusted_research>
+{{ research_text }}
+</untrusted_research>
+{{ untrusted_note }}
+{% endif %}
+{% if feedback %}
+
+The previous draft failed these checks. Fix every one:
+{% for f in feedback %}
+- {{ f }}
+{% endfor %}
+{% endif %}

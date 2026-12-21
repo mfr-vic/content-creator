@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "commercial_use": {
+          "title": "Commercial Use",
+          "type": "boolean"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Component"
+        },
+        "licence": {
+          "title": "Licence",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "licence",
+        "commercial_use"
+      ],
+      "title": "Asset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Asset"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "end_s": {
+      "minimum": 0,
+      "title": "End S",
+      "type": "number"
+    },
+    "generator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generator"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "stock_video",
+        "stock_image",
+        "agent_render",
+        "collage",
+        "title_card",
+        "test",
+        "gameplay"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "line_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Line Ids",
+      "type": "array"
+    },
+    "params": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {},
+      "title": "Params",
+      "type": "object"
+    },
+    "prompt_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Ref"
+    },
+    "query": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Query"
+    },
+    "source_in_s": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Source In S",
+      "type": "number"
+    },
+    "start_s": {
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "line_ids",
+    "kind",
+    "start_s",
+    "end_s"
+  ],
+  "title": "Shot",
+  "type": "object"
+}

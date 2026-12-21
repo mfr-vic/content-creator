@@ -1,0 +1,1024 @@
+{
+  "$defs": {
+    "AudioSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "lra": {
+          "default": 11.0,
+          "title": "Lra",
+          "type": "number"
+        },
+        "music_dir": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Music Dir"
+        },
+        "music_gain_db": {
+          "default": -15.0,
+          "title": "Music Gain Db",
+          "type": "number"
+        },
+        "target_lufs": {
+          "default": -14.0,
+          "title": "Target Lufs",
+          "type": "number"
+        },
+        "tolerance_lu": {
+          "default": 1.0,
+          "title": "Tolerance Lu",
+          "type": "number"
+        },
+        "true_peak_db": {
+          "default": -1.5,
+          "title": "True Peak Db",
+          "type": "number"
+        }
+      },
+      "title": "AudioSettings",
+      "type": "object"
+    },
+    "CaptionSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "font_file": {
+          "default": "assets\\fonts\\Montserrat-ExtraBold.ttf",
+          "format": "path",
+          "title": "Font File",
+          "type": "string"
+        },
+        "font_name": {
+          "default": "Montserrat ExtraBold",
+          "title": "Font Name",
+          "type": "string"
+        },
+        "font_size": {
+          "default": 84,
+          "title": "Font Size",
+          "type": "integer"
+        },
+        "highlight_bgr": {
+          "default": "00E5FF",
+          "title": "Highlight Bgr",
+          "type": "string"
+        },
+        "margin_x": {
+          "default": 120,
+          "title": "Margin X",
+          "type": "integer"
+        },
+        "max_chars": {
+          "default": 18,
+          "title": "Max Chars",
+          "type": "integer"
+        },
+        "max_gap_s": {
+          "default": 0.6,
+          "title": "Max Gap S",
+          "type": "number"
+        },
+        "max_words": {
+          "default": 3,
+          "title": "Max Words",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "engage",
+          "enum": [
+            "engage",
+            "signal"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "outline": {
+          "default": 6,
+          "title": "Outline",
+          "type": "integer"
+        },
+        "pop": {
+          "default": true,
+          "title": "Pop",
+          "type": "boolean"
+        },
+        "shadow": {
+          "default": 2,
+          "title": "Shadow",
+          "type": "integer"
+        },
+        "y": {
+          "default": 1250,
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "title": "CaptionSettings",
+      "type": "object"
+    },
+    "CritiqueSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "hook_pass": {
+          "default": 7.0,
+          "title": "Hook Pass",
+          "type": "number"
+        },
+        "judge_samples": {
+          "default": 3,
+          "title": "Judge Samples",
+          "type": "integer"
+        },
+        "max_rounds": {
+          "default": 2,
+          "title": "Max Rounds",
+          "type": "integer"
+        }
+      },
+      "title": "CritiqueSettings",
+      "type": "object"
+    },
+    "IdeateSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "ideas_per_direction": {
+          "default": 2,
+          "title": "Ideas Per Direction",
+          "type": "integer"
+        },
+        "min_pool": {
+          "default": 6,
+          "title": "Min Pool",
+          "type": "integer"
+        },
+        "n_directions": {
+          "default": 8,
+          "title": "N Directions",
+          "type": "integer"
+        },
+        "novelty_min": {
+          "default": 0.25,
+          "title": "Novelty Min",
+          "type": "number"
+        },
+        "pool_min_distance": {
+          "default": 0.15,
+          "title": "Pool Min Distance",
+          "type": "number"
+        }
+      },
+      "title": "IdeateSettings",
+      "type": "object"
+    },
+    "LLMSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "arbitration_model": {
+          "default": "claude-opus-5-5",
+          "title": "Arbitration Model",
+          "type": "string"
+        },
+        "critique_effort": {
+          "default": "medium",
+          "title": "Critique Effort",
+          "type": "string"
+        },
+        "critique_model": {
+          "default": "claude-haiku-5-5",
+          "title": "Critique Model",
+          "type": "string"
+        },
+        "effort": {
+          "default": "high",
+          "title": "Effort",
+          "type": "string"
+        },
+        "fixtures_dir": {
+          "default": "tests\\fixtures\\llm",
+          "format": "path",
+          "title": "Fixtures Dir",
+          "type": "string"
+        },
+        "ideate_effort": {
+          "default": "medium",
+          "title": "Ideate Effort",
+          "type": "string"
+        },
+        "ideate_model": {
+          "default": "claude-sonnet-5-5",
+          "title": "Ideate Model",
+          "type": "string"
+        },
+        "max_tokens": {
+          "default": 8000,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "ollama_base_url": {
+          "default": "http://127.0.0.1:11434/v1",
+          "title": "Ollama Base Url",
+          "type": "string"
+        },
+        "provider": {
+          "default": "anthropic",
+          "enum": [
+            "anthropic",
+            "fake",
+            "fixture",
+            "ollama"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "record": {
+          "default": false,
+          "title": "Record",
+          "type": "boolean"
+        },
+        "refusal_fallback": {
+          "default": true,
+          "title": "Refusal Fallback",
+          "type": "boolean"
+        },
+        "script_effort": {
+          "default": "high",
+          "title": "Script Effort",
+          "type": "string"
+        },
+        "script_model": {
+          "default": "claude-opus-5-5",
+          "title": "Script Model",
+          "type": "string"
+        }
+      },
+      "title": "LLMSettings",
+      "type": "object"
+    },
+    "PublishSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "category_id": {
+          "default": "22",
+          "title": "Category Id",
+          "type": "string"
+        },
+        "disclosure_default": {
+          "default": true,
+          "title": "Disclosure Default",
+          "type": "boolean"
+        },
+        "dry_run": {
+          "default": true,
+          "title": "Dry Run",
+          "type": "boolean"
+        },
+        "max_uploads_per_day": {
+          "default": 3,
+          "title": "Max Uploads Per Day",
+          "type": "integer"
+        },
+        "oauth_client_file": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Oauth Client File"
+        },
+        "platforms": {
+          "default": [
+            "youtube"
+          ],
+          "items": {
+            "enum": [
+              "youtube",
+              "tiktok",
+              "instagram"
+            ],
+            "type": "string"
+          },
+          "title": "Platforms",
+          "type": "array"
+        },
+        "privacy": {
+          "default": "private",
+          "enum": [
+            "private",
+            "unlisted",
+            "public"
+          ],
+          "title": "Privacy",
+          "type": "string"
+        }
+      },
+      "title": "PublishSettings",
+      "type": "object"
+    },
+    "SafeZone": {
+      "additionalProperties": false,
+      "description": "Proposed default box (1080x1920 coordinates) from third-party estimates (spec 11).",
+      "properties": {
+        "bottom": {
+          "default": 1500,
+          "title": "Bottom",
+          "type": "integer"
+        },
+        "left": {
+          "default": 60,
+          "title": "Left",
+          "type": "integer"
+        },
+        "right": {
+          "default": 960,
+          "title": "Right",
+          "type": "integer"
+        },
+        "top": {
+          "default": 260,
+          "title": "Top",
+          "type": "integer"
+        }
+      },
+      "title": "SafeZone",
+      "type": "object"
+    },
+    "ScriptSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "default_audience": {
+          "default": "curious general audience, 18-45",
+          "title": "Default Audience",
+          "type": "string"
+        },
+        "default_duration_s": {
+          "default": 45.0,
+          "title": "Default Duration S",
+          "type": "number"
+        },
+        "default_platform": {
+          "default": "youtube_shorts",
+          "enum": [
+            "youtube_shorts",
+            "tiktok",
+            "reels"
+          ],
+          "title": "Default Platform",
+          "type": "string"
+        },
+        "duration_tolerance": {
+          "default": 0.25,
+          "title": "Duration Tolerance",
+          "type": "number"
+        },
+        "words_per_minute": {
+          "default": 155.0,
+          "title": "Words Per Minute",
+          "type": "number"
+        }
+      },
+      "title": "ScriptSettings",
+      "type": "object"
+    },
+    "TTSSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "aligner": {
+          "default": "native",
+          "enum": [
+            "native",
+            "faster-whisper",
+            "ctc"
+          ],
+          "title": "Aligner",
+          "type": "string"
+        },
+        "engine": {
+          "default": "kokoro",
+          "enum": [
+            "kokoro",
+            "voicestudio",
+            "fake"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "lang_code": {
+          "default": "a",
+          "title": "Lang Code",
+          "type": "string"
+        },
+        "min_match_ratio": {
+          "default": 0.9,
+          "title": "Min Match Ratio",
+          "type": "number"
+        },
+        "pause_section_ms": {
+          "default": 500,
+          "title": "Pause Section Ms",
+          "type": "integer"
+        },
+        "pause_within_beat_ms": {
+          "default": 200,
+          "title": "Pause Within Beat Ms",
+          "type": "integer"
+        },
+        "speed": {
+          "default": 1.0,
+          "title": "Speed",
+          "type": "number"
+        },
+        "trim_threshold_db": {
+          "default": -50.0,
+          "title": "Trim Threshold Db",
+          "type": "number"
+        },
+        "voice": {
+          "default": "af_heart",
+          "title": "Voice",
+          "type": "string"
+        },
+        "voicestudio": {
+          "$ref": "#/$defs/VoiceStudioSettings",
+          "default": {
+            "clone": false,
+            "consent_ref": null,
+            "engine_component": "voicestudio-omnivoice",
+            "model": "tts-1",
+            "url": "http://127.0.0.1:3900",
+            "voice": "default"
+          }
+        }
+      },
+      "title": "TTSSettings",
+      "type": "object"
+    },
+    "VariationSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "max_reuse": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {
+            "arc": 4,
+            "hook_archetype": 3,
+            "style": 3,
+            "template": 3
+          },
+          "title": "Max Reuse",
+          "type": "object"
+        },
+        "window": {
+          "default": 10,
+          "title": "Window",
+          "type": "integer"
+        }
+      },
+      "title": "VariationSettings",
+      "type": "object"
+    },
+    "VerifySettings": {
+      "additionalProperties": false,
+      "properties": {
+        "contiguity_s": {
+          "default": 0.5,
+          "title": "Contiguity S",
+          "type": "number"
+        },
+        "hook_window_s": {
+          "default": 3.0,
+          "title": "Hook Window S",
+          "type": "number"
+        },
+        "similarity_max": {
+          "default": 0.6,
+          "title": "Similarity Max",
+          "type": "number"
+        },
+        "similarity_window": {
+          "default": 10,
+          "title": "Similarity Window",
+          "type": "integer"
+        }
+      },
+      "title": "VerifySettings",
+      "type": "object"
+    },
+    "VideoSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "bufsize": {
+          "default": "24M",
+          "title": "Bufsize",
+          "type": "string"
+        },
+        "crf": {
+          "default": 18,
+          "title": "Crf",
+          "type": "integer"
+        },
+        "duration_tolerance_s": {
+          "default": 0.5,
+          "title": "Duration Tolerance S",
+          "type": "number"
+        },
+        "fps": {
+          "default": 30,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "height": {
+          "default": 1920,
+          "title": "Height",
+          "type": "integer"
+        },
+        "max_duration_s": {
+          "default": 180.0,
+          "title": "Max Duration S",
+          "type": "number"
+        },
+        "maxrate": {
+          "default": "12M",
+          "title": "Maxrate",
+          "type": "string"
+        },
+        "preset": {
+          "default": "slow",
+          "title": "Preset",
+          "type": "string"
+        },
+        "width": {
+          "default": 1080,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "title": "VideoSettings",
+      "type": "object"
+    },
+    "VisualsSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_budget_usd": {
+          "default": 2.0,
+          "title": "Agent Budget Usd",
+          "type": "number"
+        },
+        "agent_timeout_s": {
+          "default": 3600,
+          "title": "Agent Timeout S",
+          "type": "number"
+        },
+        "gameplay_dir": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gameplay Dir"
+        },
+        "max_download_mb": {
+          "default": 200,
+          "title": "Max Download Mb",
+          "type": "integer"
+        },
+        "max_source_duration_s": {
+          "default": 1800,
+          "title": "Max Source Duration S",
+          "type": "number"
+        },
+        "routes": {
+          "default": [
+            "stock_video",
+            "stock_photo",
+            "title_card"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Routes",
+          "type": "array"
+        },
+        "search_cache_hours": {
+          "default": 24,
+          "title": "Search Cache Hours",
+          "type": "integer"
+        },
+        "stock_photo_providers": {
+          "default": [
+            "pexels",
+            "pixabay"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Stock Photo Providers",
+          "type": "array"
+        },
+        "stock_video_providers": {
+          "default": [
+            "pexels",
+            "pixabay"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Stock Video Providers",
+          "type": "array"
+        },
+        "title_card_colors": {
+          "default": [
+            "0x1d3557",
+            "0x457b9d",
+            "0xe63946",
+            "0x2a9d8f"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Title Card Colors",
+          "type": "array"
+        }
+      },
+      "title": "VisualsSettings",
+      "type": "object"
+    },
+    "VoiceStudioSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "clone": {
+          "default": false,
+          "title": "Clone",
+          "type": "boolean"
+        },
+        "consent_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consent Ref"
+        },
+        "engine_component": {
+          "default": "voicestudio-omnivoice",
+          "title": "Engine Component",
+          "type": "string"
+        },
+        "model": {
+          "default": "tts-1",
+          "title": "Model",
+          "type": "string"
+        },
+        "url": {
+          "default": "http://127.0.0.1:3900",
+          "title": "Url",
+          "type": "string"
+        },
+        "voice": {
+          "default": "default",
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "title": "VoiceStudioSettings",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "ANTHROPIC_API_KEY": {
+      "anyOf": [
+        {
+          "format": "password",
+          "type": "string",
+          "writeOnly": true
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Anthropic Api Key"
+    },
+    "GEMINI_API_KEY": {
+      "anyOf": [
+        {
+          "format": "password",
+          "type": "string",
+          "writeOnly": true
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gemini Api Key"
+    },
+    "OMNIVOICE_API_KEY": {
+      "anyOf": [
+        {
+          "format": "password",
+          "type": "string",
+          "writeOnly": true
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Omnivoice Api Key"
+    },
+    "PEXELS_API_KEY": {
+      "anyOf": [
+        {
+          "format": "password",
+          "type": "string",
+          "writeOnly": true
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pexels Api Key"
+    },
+    "PIXABAY_API_KEY": {
+      "anyOf": [
+        {
+          "format": "password",
+          "type": "string",
+          "writeOnly": true
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pixabay Api Key"
+    },
+    "audio": {
+      "$ref": "#/$defs/AudioSettings",
+      "default": {
+        "lra": 11.0,
+        "music_dir": null,
+        "music_gain_db": -15.0,
+        "target_lufs": -14.0,
+        "tolerance_lu": 1.0,
+        "true_peak_db": -1.5
+      }
+    },
+    "captions": {
+      "$ref": "#/$defs/CaptionSettings",
+      "default": {
+        "font_file": "assets\\fonts\\Montserrat-ExtraBold.ttf",
+        "font_name": "Montserrat ExtraBold",
+        "font_size": 84,
+        "highlight_bgr": "00E5FF",
+        "margin_x": 120,
+        "max_chars": 18,
+        "max_gap_s": 0.6,
+        "max_words": 3,
+        "mode": "engage",
+        "outline": 6,
+        "pop": true,
+        "shadow": 2,
+        "y": 1250
+      }
+    },
+    "cas_dir": {
+      "anyOf": [
+        {
+          "format": "path",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cas Dir"
+    },
+    "commercial": {
+      "default": false,
+      "title": "Commercial",
+      "type": "boolean"
+    },
+    "components_file": {
+      "default": "config\\components.yaml",
+      "format": "path",
+      "title": "Components File",
+      "type": "string"
+    },
+    "critique": {
+      "$ref": "#/$defs/CritiqueSettings",
+      "default": {
+        "hook_pass": 7.0,
+        "judge_samples": 3,
+        "max_rounds": 2
+      }
+    },
+    "ideate": {
+      "$ref": "#/$defs/IdeateSettings",
+      "default": {
+        "ideas_per_direction": 2,
+        "min_pool": 6,
+        "n_directions": 8,
+        "novelty_min": 0.25,
+        "pool_min_distance": 0.15
+      }
+    },
+    "llm": {
+      "$ref": "#/$defs/LLMSettings",
+      "default": {
+        "arbitration_model": "claude-opus-5-5",
+        "critique_effort": "medium",
+        "critique_model": "claude-haiku-5-5",
+        "effort": "high",
+        "fixtures_dir": "tests\\fixtures\\llm",
+        "ideate_effort": "medium",
+        "ideate_model": "claude-sonnet-5-5",
+        "max_tokens": 8000,
+        "ollama_base_url": "http://127.0.0.1:11434/v1",
+        "provider": "anthropic",
+        "record": false,
+        "refusal_fallback": true,
+        "script_effort": "high",
+        "script_model": "claude-opus-5-5"
+      }
+    },
+    "max_cost_usd": {
+      "default": 2.0,
+      "title": "Max Cost Usd",
+      "type": "number"
+    },
+    "max_parallel": {
+      "default": 2,
+      "title": "Max Parallel",
+      "type": "integer"
+    },
+    "principles_dir": {
+      "default": "principles",
+      "format": "path",
+      "title": "Principles Dir",
+      "type": "string"
+    },
+    "prompts_dir": {
+      "default": "prompts",
+      "format": "path",
+      "title": "Prompts Dir",
+      "type": "string"
+    },
+    "publish": {
+      "$ref": "#/$defs/PublishSettings",
+      "default": {
+        "category_id": "22",
+        "disclosure_default": true,
+        "dry_run": true,
+        "max_uploads_per_day": 3,
+        "oauth_client_file": null,
+        "platforms": [
+          "youtube"
+        ],
+        "privacy": "private"
+      }
+    },
+    "runs_dir": {
+      "default": "runs",
+      "format": "path",
+      "title": "Runs Dir",
+      "type": "string"
+    },
+    "safe_zone": {
+      "$ref": "#/$defs/SafeZone",
+      "default": {
+        "bottom": 1500,
+        "left": 60,
+        "right": 960,
+        "top": 260
+      }
+    },
+    "script": {
+      "$ref": "#/$defs/ScriptSettings",
+      "default": {
+        "default_audience": "curious general audience, 18-45",
+        "default_duration_s": 45.0,
+        "default_platform": "youtube_shorts",
+        "duration_tolerance": 0.25,
+        "words_per_minute": 155.0
+      }
+    },
+    "tool_timeout_s": {
+      "default": 900.0,
+      "title": "Tool Timeout S",
+      "type": "number"
+    },
+    "tts": {
+      "$ref": "#/$defs/TTSSettings",
+      "default": {
+        "aligner": "native",
+        "engine": "kokoro",
+        "lang_code": "a",
+        "min_match_ratio": 0.9,
+        "pause_section_ms": 500,
+        "pause_within_beat_ms": 200,
+        "speed": 1.0,
+        "trim_threshold_db": -50.0,
+        "voice": "af_heart",
+        "voicestudio": {
+          "clone": false,
+          "consent_ref": null,
+          "engine_component": "voicestudio-omnivoice",
+          "model": "tts-1",
+          "url": "http://127.0.0.1:3900",
+          "voice": "default"
+        }
+      }
+    },
+    "variation": {
+      "$ref": "#/$defs/VariationSettings",
+      "default": {
+        "max_reuse": {
+          "arc": 4,
+          "hook_archetype": 3,
+          "style": 3,
+          "template": 3
+        },
+        "window": 10
+      }
+    },
+    "verify": {
+      "$ref": "#/$defs/VerifySettings",
+      "default": {
+        "contiguity_s": 0.5,
+        "hook_window_s": 3.0,
+        "similarity_max": 0.6,
+        "similarity_window": 10
+      }
+    },
+    "video": {
+      "$ref": "#/$defs/VideoSettings",
+      "default": {
+        "bufsize": "24M",
+        "crf": 18,
+        "duration_tolerance_s": 0.5,
+        "fps": 30,
+        "height": 1920,
+        "max_duration_s": 180.0,
+        "maxrate": "12M",
+        "preset": "slow",
+        "width": 1080
+      }
+    },
+    "visuals": {
+      "$ref": "#/$defs/VisualsSettings",
+      "default": {
+        "agent_budget_usd": 2.0,
+        "agent_timeout_s": 3600.0,
+        "gameplay_dir": null,
+        "max_download_mb": 200,
+        "max_source_duration_s": 1800.0,
+        "routes": [
+          "stock_video",
+          "stock_photo",
+          "title_card"
+        ],
+        "search_cache_hours": 24,
+        "stock_photo_providers": [
+          "pexels",
+          "pixabay"
+        ],
+        "stock_video_providers": [
+          "pexels",
+          "pixabay"
+        ],
+        "title_card_colors": [
+          "0x1d3557",
+          "0x457b9d",
+          "0xe63946",
+          "0x2a9d8f"
+        ]
+      }
+    }
+  },
+  "title": "Settings",
+  "type": "object"
+}

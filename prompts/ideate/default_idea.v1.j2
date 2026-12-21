@@ -1,0 +1,15 @@
+{#---
+id: ideate/default_idea
+version: 1
+role: user
+system: system/storyteller
+schema: storyforge.models.llm_io:IdeaDraftList
+inputs: [brief]
+---#}
+Write the single most obvious video idea for the brief below: the one most creators would make first. It is used only as a reference point for novelty, so do not try to make it original.
+
+<brief>
+{{ brief_json }}
+</brief>
+
+Return exactly one idea.

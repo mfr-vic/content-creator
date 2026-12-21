@@ -1,0 +1,17 @@
+{#---
+id: critique/beat_valence
+version: 1
+role: user
+system: system/judge
+schema: storyforge.models.llm_io:ValenceJudgement
+inputs: [beats]
+---#}
+Rate the emotional valence of each beat on a 1 to 9 scale (1 very negative, 5 neutral, 9 very positive), judging each beat on its own words. Sample {{ sample }}.
+
+<beats>
+{% for b in beats %}
+{{ b.id }}: {{ b.text }}
+{% endfor %}
+</beats>
+
+Write the justification first, then one rating per beat id.

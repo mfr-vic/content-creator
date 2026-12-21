@@ -1,0 +1,21 @@
+{#---
+id: critique/belief_trace
+version: 1
+role: user
+system: system/judge
+schema: storyforge.models.llm_io:BeliefTrace
+inputs: [beats, outcome]
+---#}
+Read the narration beat by beat, as a first-time viewer would. Sample {{ sample }}.
+
+Outcome to track: {{ outcome }}
+
+After each beat, estimate the probability (0 to 1) that a viewer who has heard only the beats so far expects this outcome. Do not use knowledge of later beats.
+
+<beats>
+{% for b in beats %}
+{{ b.id }} [{{ b.function }}]: {{ b.text }}
+{% endfor %}
+</beats>
+
+Write the justification first, then one probability per beat id.

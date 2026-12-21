@@ -1,0 +1,139 @@
+{
+  "$defs": {
+    "ScriptLine": {
+      "additionalProperties": false,
+      "properties": {
+        "beat_id": {
+          "title": "Beat Id",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "on_screen_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On Screen Text"
+        },
+        "speed": {
+          "default": 1.0,
+          "exclusiveMaximum": 2.0,
+          "exclusiveMinimum": 0.5,
+          "title": "Speed",
+          "type": "number"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "visual_intent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Intent"
+        },
+        "voice": {
+          "default": "af_heart",
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "beat_id",
+        "text"
+      ],
+      "title": "ScriptLine",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "fabula": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fabula"
+    },
+    "hook_question": {
+      "default": "",
+      "title": "Hook Question",
+      "type": "string"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/ScriptLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "payoff_sentence": {
+      "default": "",
+      "title": "Payoff Sentence",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "style_card_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Style Card Id"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "transformed_rule": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transformed Rule"
+    }
+  },
+  "required": [
+    "title",
+    "lines"
+  ],
+  "title": "Script",
+  "type": "object"
+}

@@ -1,0 +1,269 @@
+{
+  "$defs": {
+    "Idea": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "title": "Angle",
+          "type": "string"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "emotional_target": {
+          "title": "Emotional Target",
+          "type": "string"
+        },
+        "hook": {
+          "title": "Hook",
+          "type": "string"
+        },
+        "hook_archetype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hook Archetype"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "input_space_a": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Space A"
+        },
+        "input_space_b": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Space B"
+        },
+        "mapping": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapping"
+        },
+        "mode": {
+          "default": "explore",
+          "enum": [
+            "explore",
+            "combine",
+            "transform"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "novelty": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Novelty"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operator"
+        },
+        "premise": {
+          "title": "Premise",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "usefulness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Usefulness"
+        }
+      },
+      "required": [
+        "id",
+        "premise",
+        "hook",
+        "angle",
+        "emotional_target",
+        "rationale"
+      ],
+      "title": "Idea",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "``01_ideate/chosen.json``: the selected idea plus every structural choice.",
+  "properties": {
+    "arc": {
+      "enum": [
+        "rags_to_riches",
+        "tragedy",
+        "man_in_a_hole",
+        "icarus",
+        "cinderella",
+        "oedipus"
+      ],
+      "title": "Arc",
+      "type": "string"
+    },
+    "banned_words": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Banned Words",
+      "type": "array"
+    },
+    "constraint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Constraint"
+    },
+    "idea": {
+      "$ref": "#/$defs/Idea"
+    },
+    "mode": {
+      "enum": [
+        "explore",
+        "combine",
+        "transform"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "style_card": {
+      "title": "Style Card",
+      "type": "string"
+    },
+    "template": {
+      "title": "Template",
+      "type": "string"
+    },
+    "tension_mode": {
+      "enum": [
+        "suspense",
+        "curiosity",
+        "surprise",
+        "none"
+      ],
+      "title": "Tension Mode",
+      "type": "string"
+    },
+    "transformed_rule": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transformed Rule"
+    },
+    "visual_style": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Visual Style"
+    }
+  },
+  "required": [
+    "idea",
+    "template",
+    "arc",
+    "tension_mode",
+    "style_card",
+    "mode"
+  ],
+  "title": "Chosen",
+  "type": "object"
+}

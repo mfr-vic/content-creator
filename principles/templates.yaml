@@ -1,0 +1,125 @@
+# Narrative templates (spec section 8). Runtime shares are proposed defaults. Summaries of
+# the primary texts are from memory and three rely on encyclopedia pages; add page-level
+# citations before publishing anything about them. The first beat of every template carries
+# the hook function. ``story: false`` marks explainer shapes (tension peaks last).
+templates:
+  - id: hook_turn_payoff
+    source: earlier research summary
+    check: payoff rules
+    max_duration_s: 45
+    beats:
+      - {name: hook, function: hook, share: 0.25}
+      - {name: turn, function: turn, share: 0.45}
+      - {name: payoff, function: payoff, share: 0.30}
+  - id: aristotle
+    source: https://www.gutenberg.org/ebooks/1974
+    check: one protagonist goal; deletion test; reversal and recognition in the same beat
+    min_duration_s: 25
+    beats:
+      - {name: setup, function: hook, share: 0.15}
+      - {name: complication, function: escalation, share: 0.40}
+      - {name: reversal_with_recognition, function: turn, share: 0.25}
+      - {name: consequence, function: payoff, share: 0.20}
+  - id: freytag
+    source: https://archive.org/details/freytagstechniqu00freyuoft
+    check: order preserved
+    min_duration_s: 30
+    beats:
+      - {name: hook_and_exposition, function: hook, share: 0.10}
+      - {name: rising_action, function: escalation, share: 0.35}
+      - {name: climax, function: turn, share: 0.20}
+      - {name: falling_action, function: escalation, share: 0.20}
+      - {name: resolution, function: payoff, share: 0.15}
+  - id: todorov
+    source: https://doi.org/10.2307/464558
+    check: final state differs from the opening state on a named attribute
+    min_duration_s: 30
+    beats:
+      - {name: equilibrium, function: hook, share: 0.15}
+      - {name: disruption, function: escalation, share: 0.20}
+      - {name: recognition, function: turn, share: 0.15}
+      - {name: repair_attempt, function: escalation, share: 0.30}
+      - {name: new_equilibrium, function: payoff, share: 0.20}
+  - id: labov
+    source: https://doi.org/10.1075/jnlh.7.02nar
+    check: an explicit evaluation line exists
+    min_duration_s: 35
+    beats:
+      - {name: abstract, function: hook, share: 0.10}
+      - {name: orientation, function: setup, share: 0.15}
+      - {name: complicating_action, function: escalation, share: 0.35}
+      - {name: evaluation, function: turn, share: 0.15}
+      - {name: resolution, function: payoff, share: 0.20}
+      - {name: coda, function: cta, share: 0.05, required: false}
+  - id: kishotenketsu
+    source: https://en.wikipedia.org/wiki/Kish%C5%8Dtenketsu
+    check: the ten beat has cosine similarity below 0.5 to ki and sho; ketsu mentions entities from both sides
+    min_duration_s: 25
+    beats:
+      - {name: ki, function: hook, share: 0.20}
+      - {name: sho, function: setup, share: 0.30}
+      - {name: ten, function: turn, share: 0.25}
+      - {name: ketsu, function: payoff, share: 0.25}
+  - id: propp_lite
+    source: https://en.wikipedia.org/wiki/Vladimir_Propp
+    check: Propp's order preserved
+    min_duration_s: 30
+    beats:
+      - {name: lack, function: hook, share: 0.15}
+      - {name: departure, function: setup, share: 0.15}
+      - {name: test_or_helper, function: escalation, share: 0.25}
+      - {name: struggle, function: turn, share: 0.20}
+      - {name: victory_and_return, function: payoff, share: 0.25}
+  - id: monomyth_lite
+    # One template among several. Christensen & Bond (2021) argue Campbell cherry-picked
+    # sources, misread non-Western material and centred a male individualist hero.
+    source: https://lareviewofbooks.org/article/the-man-behind-the-myth-should-we-question-the-heros-journey
+    check: order preserved
+    min_duration_s: 35
+    beats:
+      - {name: ordinary_world, function: hook, share: 0.15}
+      - {name: call, function: setup, share: 0.15}
+      - {name: threshold, function: escalation, share: 0.20}
+      - {name: ordeal, function: turn, share: 0.25}
+      - {name: return_with_change, function: payoff, share: 0.25}
+  - id: in_medias_res
+    source: https://www.cornellpress.cornell.edu/book/9780801492594/narrative-discourse/
+    check: first story_time_index is not the minimum
+    min_duration_s: 30
+    beats:
+      - {name: flash_forward, function: hook, share: 0.12}
+      - {name: cut_back, function: setup, share: 0.20}
+      - {name: build, function: escalation, share: 0.28}
+      - {name: return_and_pass, function: turn, share: 0.20}
+      - {name: payoff, function: payoff, share: 0.20}
+  - id: explainer
+    source: proposed (spec section 8, arc.tension_peak non-fiction shape)
+    from_memory: false
+    check: tension peaks in the last segment
+    story: false
+    beats:
+      - {name: hook, function: hook, share: 0.15}
+      - {name: context, function: setup, share: 0.25}
+      - {name: mechanism, function: escalation, share: 0.35}
+      - {name: answer, function: payoff, share: 0.25}
+
+rules:
+  - id: template.beats_covered
+    label: P
+    source: proposed default (spec section 7, stage 2 structural checks)
+    statement: Every line belongs to a beat, lines follow template order, and every beat is narrated.
+    check: {kind: deterministic}
+    severity: reject
+  - id: template.in_medias_res
+    label: P
+    source: https://www.cornellpress.cornell.edu/book/9780801492594/narrative-discourse/
+    statement: For in_medias_res, the first beat's story_time_index is not the minimum.
+    check: {kind: deterministic}
+    severity: warn
+    applies_when: {template: in_medias_res}
+  - id: template.overlap
+    label: P
+    source: proposed default (spec section 8)
+    statement: Pairwise beat-function overlap between templates in use stays low, so variants are distinguishable.
+    check: {kind: manual}
+    severity: log

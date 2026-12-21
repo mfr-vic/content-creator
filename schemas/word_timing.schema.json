@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "end_s": {
+      "minimum": 0,
+      "title": "End S",
+      "type": "number"
+    },
+    "index": {
+      "title": "Index",
+      "type": "integer"
+    },
+    "line_id": {
+      "title": "Line Id",
+      "type": "string"
+    },
+    "start_s": {
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+    },
+    "word": {
+      "title": "Word",
+      "type": "string"
+    }
+  },
+  "required": [
+    "line_id",
+    "index",
+    "word",
+    "start_s",
+    "end_s"
+  ],
+  "title": "WordTiming",
+  "type": "object"
+}

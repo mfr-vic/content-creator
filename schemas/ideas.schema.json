@@ -1,0 +1,326 @@
+{
+  "$defs": {
+    "Idea": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "title": "Angle",
+          "type": "string"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "emotional_target": {
+          "title": "Emotional Target",
+          "type": "string"
+        },
+        "hook": {
+          "title": "Hook",
+          "type": "string"
+        },
+        "hook_archetype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hook Archetype"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "input_space_a": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Space A"
+        },
+        "input_space_b": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Space B"
+        },
+        "mapping": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapping"
+        },
+        "mode": {
+          "default": "explore",
+          "enum": [
+            "explore",
+            "combine",
+            "transform"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "novelty": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Novelty"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operator"
+        },
+        "premise": {
+          "title": "Premise",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "usefulness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Usefulness"
+        }
+      },
+      "required": [
+        "id",
+        "premise",
+        "hook",
+        "angle",
+        "emotional_target",
+        "rationale"
+      ],
+      "title": "Idea",
+      "type": "object"
+    },
+    "PoolStats": {
+      "additionalProperties": false,
+      "properties": {
+        "elaboration": {
+          "title": "Elaboration",
+          "type": "number"
+        },
+        "flexibility": {
+          "title": "Flexibility",
+          "type": "integer"
+        },
+        "fluency": {
+          "title": "Fluency",
+          "type": "integer"
+        },
+        "mean_pairwise_distance": {
+          "title": "Mean Pairwise Distance",
+          "type": "number"
+        },
+        "min_pairwise_distance": {
+          "title": "Min Pairwise Distance",
+          "type": "number"
+        },
+        "originality": {
+          "title": "Originality",
+          "type": "number"
+        }
+      },
+      "required": [
+        "fluency",
+        "flexibility",
+        "originality",
+        "elaboration",
+        "mean_pairwise_distance",
+        "min_pairwise_distance"
+      ],
+      "title": "PoolStats",
+      "type": "object"
+    },
+    "RuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "spread": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spread"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "warn",
+            "skipped",
+            "not_evaluated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "rule_id",
+        "label",
+        "severity",
+        "status"
+      ],
+      "title": "RuleResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "default_idea": {
+      "title": "Default Idea",
+      "type": "string"
+    },
+    "directions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Directions",
+      "type": "array"
+    },
+    "dropped": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Dropped",
+      "type": "array"
+    },
+    "embedder": {
+      "title": "Embedder",
+      "type": "string"
+    },
+    "ideas": {
+      "items": {
+        "$ref": "#/$defs/Idea"
+      },
+      "title": "Ideas",
+      "type": "array"
+    },
+    "pool": {
+      "$ref": "#/$defs/PoolStats"
+    },
+    "rules": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RuleResult"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "directions",
+    "default_idea",
+    "ideas",
+    "pool",
+    "embedder"
+  ],
+  "title": "Ideas",
+  "type": "object"
+}

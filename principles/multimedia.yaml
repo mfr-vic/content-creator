@@ -1,0 +1,67 @@
+# Multimedia rules (Mayer, Research-Based Principles for Designing Multimedia Instruction).
+# Median effect sizes come from instructional lessons measured by tests, mostly with students,
+# not entertainment video or watch time: coherence d=0.86, signaling 0.70, redundancy 0.10,
+# temporal contiguity 1.31, segmenting 0.67, personalization 1.00, human voice 0.74.
+rules:
+  - id: mm.coherence_deletion
+    label: F/P
+    source: https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf
+    statement: >-
+      A judge deletes each sentence and reports whether the payoff still stands; removable
+      sentences are flagged. Applied strictly this can strip vivid detail, so it only warns.
+    check: {kind: llm_judge, prompt: critique/deletion_test}
+    severity: warn
+  - id: mm.elements_per_shot
+    label: P
+    source: proposed default (spec section 8)
+    statement: At most 3 distinct on-screen elements per shot.
+    check: {kind: manual, params: {stage: verify}}
+    severity: warn
+  - id: mm.signal_sparse
+    label: F/P
+    source: https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf
+    statement: At most one emphasised keyword per sentence (on-screen text stays short).
+    check: {kind: deterministic}
+    severity: warn
+  - id: mm.temporal_contiguity
+    label: F/P
+    source: https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf
+    statement: The visual for a line is on screen within plus or minus 0.5 s of its spoken words (threshold proposed).
+    check: {kind: manual, params: {stage: verify}}
+    severity: warn
+  - id: mm.caption_chunks
+    label: P
+    source: proposed default (spec section 8)
+    statement: Default captions are 2 to 5 word chunks synchronised word by word; a full caption file is kept.
+    check: {kind: doc}
+    severity: config
+  - id: mm.one_idea_per_beat
+    label: F/P
+    source: https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf
+    statement: One idea per beat with a visible boundary between beats; lines carry at most two sentences.
+    check: {kind: deterministic}
+    severity: warn
+  - id: mm.conversational
+    label: F/P
+    source: https://home.uchicago.edu/ourminsky/Banerjee_Urminsky_Headlines.pdf
+    statement: >-
+      First or second person and contractions. In tension with the Upworthy finding that "you"
+      and "we" lowered headline clicks; that measured click-through, this concerns learning from
+      narration. Logged as an experiment variable.
+    check: {kind: deterministic}
+    severity: log
+  - id: mm.voice_open
+    label: F
+    source: https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf
+    statement: The human-over-machine voice result predates modern neural TTS; voice choice is an experiment.
+    check: {kind: doc}
+    severity: log
+  - id: mm.captions_lore
+    label: L
+    source: https://econtent.hogrefe.com/doi/10.1027/1864-1105/a000208
+    statement: >-
+      "Burned-in captions raise retention", "a cut every 2 to 3 seconds" and "ideal length is
+      21 to 34 seconds" are practitioner claims. Duration, cut rate and caption style are
+      logged experiment variables (see principles/experiments/).
+    check: {kind: doc}
+    severity: log

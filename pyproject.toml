@@ -1,0 +1,94 @@
+[project]
+name = "storyforge"
+version = "0.1.0"
+description = "Automated end-to-end short-form video pipeline with a recorded creative rationale."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"                       # the project's own licence; components are gated separately
+dependencies = [
+  "pydantic>=2.14,<3",
+  "pydantic-settings[yaml]>=2.16,<3",
+  "typer>=0.29,<0.30",
+  "anthropic>=2.23,<3",
+  "jinja2>=3.1.6,<4",
+  "structlog>=26.1",
+  "filelock>=4.7",
+  "tenacity>=9.2",
+  "platformdirs>=4.16",
+  "pyyaml>=6.0.5",
+  "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+agent = ["claude-agent-sdk>=0.2.200,<0.3"]
+tts-kokoro = ["kokoro>=0.9.4,<0.10", "soundfile"]
+litellm = ["litellm>=1.114,<2"]
+ollama = ["ollama>=0.6.5,<0.7"]
+upload = ["keyring>=25.7", "google-api-python-client>=2.150", "google-auth-oauthlib>=1.2"]
+
+[project.scripts]
+storyforge = "storyforge.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.2,<10", "pytest-asyncio>=1.5", "pytest-xdist>=3.9", "pytest-cov>=7.1",
+  "pytest-timeout>=2.4", "syrupy>=7,<8", "hypothesis>=6.177", "respx>=0.23",
+  "ruff>=0.17.8", "mypy>=2.5", "pre-commit>=4.7", "types-pyyaml",
+]
+licence = ["pip-licenses>=6.0.2", "reuse[charset-normalizer]>=6.3"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PTH", "RUF", "S", "ASYNC", "PL"]
+# S603/S607: subprocess calls with list args are deliberate. PLR2004: rule thresholds are
+# named in the principles YAML and settings, so inline numbers are the published values.
+# PLR0917: pure command builders take positional paths. PTH105: os.replace is the atomic
+# commit the spec requires.
+ignore = ["PLR0913", "S603", "S607", "PLR2004", "PLR0917", "PTH105"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "PLC0415", "S105"]
+# pydantic copies field defaults per instance, so list/dict defaults are safe in models
+"src/storyforge/models/**" = ["RUF012"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["kokoro.*", "soundfile.*", "googleapiclient.*", "google_auth_oauthlib.*", "google.*", "keyring.*", "claude_agent_sdk.*", "numpy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+timeout = 120
+markers = [
+  "slow: renders media or takes more than a few seconds",
+  "integration: needs ffmpeg/ffprobe/espeak-ng on PATH",
+  "live: calls a paid external API; never runs in CI",
+]
+
+[tool.coverage.run]
+source = ["storyforge"]
+branch = true

@@ -1,0 +1,99 @@
+# Narrative arc (Boyd, Blackburn & Pennebaker 2020) and emotional arc (Reagan et al. 2016).
+# Boyd et al. found no meaningful link between arc shape and how much audiences liked a story,
+# so these are descriptive checks and planning parameters, never popularity predictors.
+arcs:
+  - id: rags_to_riches
+    name: Rags to riches
+    shape: [-1.0, 1.0]
+    description: "rise: start low and climb steadily to the best moment at the end"
+  - id: tragedy
+    name: Tragedy
+    shape: [1.0, -1.0]
+    description: "fall: start high and decline steadily to the lowest moment at the end"
+  - id: man_in_a_hole
+    name: Man in a hole
+    shape: [0.0, -1.0, 1.0]
+    description: "fall-rise: start neutral, drop by beat 2, recover above the start by the last beat"
+  - id: icarus
+    name: Icarus
+    shape: [-1.0, 1.0, -1.0]
+    description: "rise-fall: climb to a high in the middle, then fall below the start"
+  - id: cinderella
+    name: Cinderella
+    shape: [-1.0, 0.6, -0.4, 1.0]
+    description: "rise-fall-rise: climb, suffer a setback, then rise to the highest point"
+    min_beats: 4
+  - id: oedipus
+    name: Oedipus
+    shape: [1.0, -0.6, 0.4, -1.0]
+    description: "fall-rise-fall: decline, recover briefly, then fall to the lowest point"
+    min_beats: 4
+
+rules:
+  - id: arc.staging_falls
+    label: F/P
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7413736/
+    statement: >-
+      Staging words (articles, prepositions) start highest and fall. Check: negative slope of
+      the staging rate across 3 segments. Approximates LIWC with an owned word list.
+    check: {kind: descriptor, params: {segments: 3, min_words: 150}}
+    severity: warn
+  - id: arc.plot_rises
+    label: F/P
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7413736/
+    statement: >-
+      Plot-progression words (pronouns, auxiliaries, negations, conjunctions) start low and rise.
+    check: {kind: descriptor, params: {segments: 3, min_words: 150}}
+    severity: warn
+  - id: arc.tension_peak
+    label: F/P
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7413736/
+    statement: >-
+      Cognitive-tension words peak mid to late in stories; non-fiction such as TED talks and news
+      lacks the mid-story peak. Peak segment is the middle for story templates and the last for
+      explainer templates.
+    check: {kind: descriptor, params: {segments: 3, min_words: 150}}
+    severity: warn
+  - id: arc.never_gate
+    label: F
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7413736/
+    statement: >-
+      Never block on the arc for scripts under 150 words and never feed it to a popularity
+      prediction: structure was unrelated to how much audiences liked a story.
+    check: {kind: doc}
+    severity: doc
+  - id: emo.declared_arc_matches
+    label: P
+    source: https://epjdatascience.springeropen.com/articles/10.1140/epjds/s13688-016-0093-1
+    statement: >-
+      The measured arc matches the arc declared in the beat sheet. Per-beat valence is
+      mean-centred and correlated with the six shapes; ambiguous when the best r < 0.6 or the
+      margin over the second best < 0.15. A three-point arc cannot tell Cinderella from rags to riches.
+    check: {kind: descriptor, prompt: critique/beat_valence}
+    severity: warn
+  - id: emo.raters_agree
+    label: P
+    source: https://ar5iv.labs.arxiv.org/html/1512.00531
+    statement: >-
+      Independent valence raters agree on the sign of the first-to-last change; otherwise the arc
+      is marked unverified. Dictionary sentiment is unreliable on short text (best F1 0.44 on
+      single sentences). This build has one rater family (the LLM) sampled several times.
+    check: {kind: descriptor, prompt: critique/beat_valence}
+    severity: warn
+  - id: emo.arousal_at_hook_and_turn
+    label: P
+    from_memory: true
+    source: https://doi.org/10.1509/jmr.10.0353
+    statement: >-
+      Mean arousal of content words is high at the hook and the turn. Needs the NRC-VAD lexicon,
+      whose terms are research-only, so it is not bundled; logged as an experiment variable.
+    check: {kind: manual}
+    severity: log
+  - id: emo.no_fourier
+    label: F
+    source: https://benschmidt.org/2015/04/03/commodius-vici-of-recirculation-the-real-problem-with-syuzhet/
+    statement: >-
+      Do not smooth with a Fourier filter; it assumes periodicity and produces ringing. Use a
+      2-point moving average if needed.
+    check: {kind: doc}
+    severity: doc

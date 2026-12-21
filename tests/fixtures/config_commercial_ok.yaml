@@ -1,0 +1,5 @@
+# Commercial mode with only cleared components: the gate must pass.
+commercial: true
+llm: {provider: fake}
+tts: {engine: kokoro, aligner: native}
+visuals: {routes: [stock_video, stock_photo, title_card]}

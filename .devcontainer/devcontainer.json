@@ -1,0 +1,21 @@
+{
+  "name": "storyforge",
+  "build": { "dockerfile": "Dockerfile", "context": ".." },
+  "remoteUser": "vscode",
+  "containerEnv": { "UV_LINK_MODE": "copy", "UV_PROJECT_ENVIRONMENT": "/home/vscode/.venvs/storyforge",
+                    "PLAYWRIGHT_BROWSERS_PATH": "/ms-playwright" },
+  "remoteEnv": { "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}" },
+  "mounts": [
+    "source=storyforge-uv-cache,target=/home/vscode/.cache/uv,type=volume",
+    "source=storyforge-hf-cache,target=/home/vscode/.cache/huggingface,type=volume"
+  ],
+  "postCreateCommand": "uv sync --locked --all-extras --dev && uv run pre-commit install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-python.vscode-pylance", "ms-python.debugpy",
+                     "charliermarsh.ruff", "tamasfe.even-better-toml", "redhat.vscode-yaml",
+                     "anthropic.claude-code"],
+      "settings": { "python.defaultInterpreterPath": "/home/vscode/.venvs/storyforge/bin/python" }
+    }
+  }
+}

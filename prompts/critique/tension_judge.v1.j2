@@ -1,0 +1,19 @@
+{#---
+id: critique/tension_judge
+version: 1
+role: user
+system: system/judge
+schema: storyforge.models.llm_io:TensionJudgement
+inputs: [mode, lines]
+---#}
+Does this narration create {{ mode }} as defined below? Sample {{ sample }}.
+
+Definition: {{ definition }}
+
+<lines>
+{% for ln in lines %}
+{{ ln.id }}: {{ ln.text }}
+{% endfor %}
+</lines>
+
+Write the justification first, then passes (true or false).

@@ -1,0 +1,301 @@
+{
+ "note": "Every sound effect, where it came from and what its maker allows. use = the seconds taken from the file.",
+ "sounds": [
+  {
+   "file": "wood_breaking_01.ogg",
+   "title": "100 CC0 metal and wood SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "sha256": "83a0e17e536a17897d5915e88c9e70d0be06d0a43bb3a38f44314ada46b06a3e"
+  },
+  {
+   "file": "wood_cracking_03.ogg",
+   "title": "100 CC0 metal and wood SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "sha256": "9d0a3e8ee99fbf4e83472fcc26a48f834a6ac01c60769b9712e93f1e2a7f3116"
+  },
+  {
+   "file": "wood_hit_05.ogg",
+   "title": "100 CC0 metal and wood SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "sha256": "a6e1a4cfb65c4fc46248b3db84666275d466c2434c283028c7f0ce70035e75de"
+  },
+  {
+   "file": "plop_01.ogg",
+   "title": "Plop!",
+   "creator": "Breviceps",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/447910/",
+   "sha256": "9da33408ec0919ed09bf000d5cd44f8b2881e6a52480ff256827ee3c0fd9cbbd"
+  },
+  {
+   "file": "drops_01.ogg",
+   "title": "40 CC0 water, splash and slime SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "use": [
+    0.025,
+    0.5
+   ],
+   "sha256": "ae2cff9a47934ece590dda45ff18acf89c5c98cb5497ce71c50b3a315b225a94"
+  },
+  {
+   "file": "drops_02.ogg",
+   "title": "40 CC0 water, splash and slime SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "use": [
+    0.03,
+    0.62
+   ],
+   "sha256": "eab0bb4bc01386528ba1e6244c6fd8940ee8d3c91ddb9e9cfea186e8560e04de"
+  },
+  {
+   "file": "plop_02.ogg",
+   "title": "100 CC0 SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "use": [
+    0.085,
+    0.36
+   ],
+   "sha256": "b4cbe7e0c49ad1caf2dc02dc218897bdf9b5bce2e5d11b3b87861dd5269c1749"
+  },
+  {
+   "file": "glass_01.ogg",
+   "title": "100 CC0 SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "sha256": "1a767c588055d9db08b548fbe32e0fb5ef9d998318fda269973e31f2d459c431"
+  },
+  {
+   "file": "glass_02.ogg",
+   "title": "100 CC0 SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "sha256": "f93e91479793e618fabd6a1607e3ce6a382a0ccdba09d82cd5e209980feed4d5"
+  },
+  {
+   "file": "glass_04.ogg",
+   "title": "100 CC0 SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "sha256": "4bd640a2bd50919f78076b4f204a63dabf76915e74e9e6e8457444a40fee737f"
+  },
+  {
+   "file": "glass_05.ogg",
+   "title": "100 CC0 SFX",
+   "creator": "rubberduck",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/100-cc0-sfx",
+   "sha256": "6eebcedf7d0a084e9c40c3420591acef9c75a678cd03266e2c51e94707c694d9"
+  },
+  {
+   "file": "big_splash.ogg",
+   "title": "Big Water Splash",
+   "creator": "qubodup",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/442773/",
+   "sha256": "7cc6d6dd46e2c52e8737f65c6e0fd82acb78f6bc61d6ecb00d278865f75a2e7e"
+  },
+  {
+   "file": "waves.ogg",
+   "title": "Fiji Beach",
+   "creator": "c97059890",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/21754/",
+   "use": [
+    4,
+    9.5
+   ],
+   "sha256": "ed6908bfbae33bbd4ec0a8b1e9d96b8159c7422af53594ee13a4224e46e9db9a"
+  },
+  {
+   "file": "wind.ogg",
+   "title": "Desert Simple",
+   "creator": "Proxima4",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/104320/",
+   "use": [
+    0,
+    4.5
+   ],
+   "sha256": "40f78bbe21e89a4ae83c75639157b034c096108ec737bbb7599d800a0b72e8b6"
+  },
+  {
+   "file": "thunder.ogg",
+   "title": "thunder3",
+   "creator": "Josh74000MC",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/475094/",
+   "sha256": "928430290f7bdc4917a50780642f6bdbab4b0cf83d42864a76ff3941a1f696ef"
+  },
+  {
+   "file": "fire.ogg",
+   "title": "Fire in fireplace",
+   "creator": "16FThumaF",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/499032/",
+   "use": [
+    5.5,
+    10.5
+   ],
+   "sha256": "7c283383ba367686691c0e9cda01b2b6d3b3a6d2e95778e681e552f39a604845"
+  },
+  {
+   "file": "cricket.ogg",
+   "title": "Cricket chirping",
+   "creator": "GB01",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/530477/",
+   "use": [
+    0,
+    4.2
+   ],
+   "sha256": "a8f863a0bfe53032656b3d4dc00d269dd30cfd3d2c13a8f3cb4526bf334ee09d",
+   "denoise": true
+  },
+  {
+   "file": "wings.ogg",
+   "title": "Large wings flap",
+   "creator": "AntumDeluge",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/content/large-wings-flap",
+   "sha256": "060d1e2b9403893c4aaff7148ea604c4bcfc6bf3e7bab44913a56429ff261a9c"
+  },
+  {
+   "file": "crow.ogg",
+   "title": "Craw",
+   "creator": "inchadney",
+   "rights": "CC-BY-4.0",
+   "page": "https://freesound.org/s/52450/",
+   "use": [
+    0,
+    1.18
+   ],
+   "sha256": "67722a2c1cdbab96bb30dfcf44a41634271ef2e88008d7b0371194335f5d52d5",
+   "denoise": true
+  },
+  {
+   "file": "duck.ogg",
+   "title": "single quack from a duck",
+   "creator": "Mikes-MultiMedia",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/418509/",
+   "sha256": "0e3c5a543be487ba6c7e2a0a516209c673a328e012e0d8e5f39c00f551339ded",
+   "denoise": true
+  },
+  {
+   "file": "whoosh.ogg",
+   "title": "LanzarFruta",
+   "creator": "JuanD20",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/392591/",
+   "sha256": "d10b383a1c56b1b850851fa2377c9594986cd8d9f2ffb0d4e7ed97b240c3ee16"
+  },
+  {
+   "file": "vhs.ogg",
+   "title": "VHS Rewind/Forward and Eject",
+   "creator": "lucaslima",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/339521/",
+   "use": [
+    0.5,
+    1.12
+   ],
+   "sha256": "ce3a427db68b8f009c1891b59f7d140be6723dcf24cf508d4e01ac45ea900304"
+  },
+  {
+   "file": "clock.ogg",
+   "title": "Ticking Clock",
+   "creator": "AntumDeluge",
+   "rights": "CC0-1.0",
+   "page": "https://opengameart.org/node/16323",
+   "use": [
+    0,
+    0.25
+   ],
+   "sha256": "69f19efe1b67654df57b6db2813bc1172b228e031e5ae853f073a6bc92705d1c"
+  },
+  {
+   "file": "gulls.ogg",
+   "title": "Seagulls clean wildtrack",
+   "creator": "Soojay",
+   "rights": "CC0-1.0",
+   "page": "https://freesound.org/s/462462/",
+   "use": [
+    0,
+    1.9
+   ],
+   "sha256": "20cebd8cb07df8a8301cd1abbbb7271967d4c84d27b83af41be6abd0cf5d7dd0",
+   "denoise": true
+  },
+  {
+   "file": "poof.wav",
+   "title": "SFX Kit",
+   "creator": "Wyzowl",
+   "rights": "CC0-1.0",
+   "page": "https://github.com/wyzowl/sfx-kit",
+   "sha256": "88e8c95ef27249fb4808a55e74537027fb8ed2b86d3c255014d3efb26815e7fb"
+  },
+  {
+   "file": "pop_1.wav",
+   "title": "SFX Kit",
+   "creator": "Wyzowl",
+   "rights": "CC0-1.0",
+   "page": "https://github.com/wyzowl/sfx-kit",
+   "sha256": "1e9da202369ae1c9d54eb1156e0217b9c1cc4a20aceba2c698d877539b104033"
+  },
+  {
+   "file": "pop_2.wav",
+   "title": "SFX Kit",
+   "creator": "Wyzowl",
+   "rights": "CC0-1.0",
+   "page": "https://github.com/wyzowl/sfx-kit",
+   "sha256": "73691f1ecec5b2f8d1dc231244281558479a42e347f738c16aa6551be21e6124"
+  },
+  {
+   "file": "pop_3.wav",
+   "title": "SFX Kit",
+   "creator": "Wyzowl",
+   "rights": "CC0-1.0",
+   "page": "https://github.com/wyzowl/sfx-kit",
+   "sha256": "56f506f676c31359741540589958aab20151f947f5be1e76fe054e28d5bff38e"
+  },
+  {
+   "file": "ding.wav",
+   "title": "SFX Kit",
+   "creator": "Wyzowl",
+   "rights": "CC0-1.0",
+   "page": "https://github.com/wyzowl/sfx-kit",
+   "sha256": "4a77d6a7a7d10956997e9bf8353fc1aaa6bb5f191f5e1ffbb36c33471b162f92"
+  },
+  {
+   "file": "fanfare.wav",
+   "title": "SFX Kit",
+   "creator": "Wyzowl",
+   "rights": "CC0-1.0",
+   "page": "https://github.com/wyzowl/sfx-kit",
+   "sha256": "717e3dee5075a2cf06aa2dfeaa666bb7628e1336105fad38f66a18ca80cff1f5"
+  },
+  {
+   "file": "fall.wav",
+   "title": "SFX Kit",
+   "creator": "Wyzowl",
+   "rights": "CC0-1.0",
+   "page": "https://github.com/wyzowl/sfx-kit",
+   "sha256": "137045628ec4b9c5f06ab48c074328555edd09a7a4711e278d83fddfad1b17b8"
+  }
+ ]
+}

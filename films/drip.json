@@ -1,0 +1,225 @@
+{
+ "format": "feed",
+ "title": "The slowest experiment in the world",
+ "gameplay": "minecraft-parkour",
+ "quiet_at": "d8",
+ "voice": {
+  "voice": "af_bella",
+  "speed": 1.07,
+  "range": 1.3
+ },
+ "items": [
+  {
+   "id": "d1",
+   "kind": "fact",
+   "badge": "STARTED IN 1927",
+   "text": "This might be the slowest experiment [[in the world.]]",
+   "say": "This might be the *slowest* experiment in the world.",
+   "quip": "/ Somebody has been watching it since nineteen *twenty seven.*",
+   "after": 0.35,
+   "shot": "A funnel of black pitch on its stand. The professor stares at it, delighted.",
+   "art": {
+    "name": "pitch",
+    "before": {
+     "drop": 0.35,
+     "prof": 150
+    },
+    "after": {}
+   }
+  },
+  {
+   "id": "d2",
+   "kind": "fact",
+   "badge": "WHAT IT IS",
+   "text": "Pitch. It looks solid. It is actually a [[very, very slow liquid.]]",
+   "say": "It's a lump of *pitch.* / It looks solid, but it's *actually* a very, / *very* slow liquid.",
+   "quip": "// Like honey, / with *no* plans.",
+   "after": 0.4,
+   "shot": "Close on the funnel. A honey pot slides in for the joke.",
+   "art": {
+    "name": "pitch",
+    "before": {
+     "drop": 0.45
+    },
+    "after": {
+     "prop": "honey"
+    }
+   }
+  },
+  {
+   "id": "d3",
+   "kind": "fact",
+   "badge": "THE FIRST DROP",
+   "text": "A professor puts it in a funnel and waits for a drip. It takes [[eight years.]]",
+   "say": "A professor puts it in a funnel, / and waits for it to *drip.* // It takes *eight* years.",
+   "quip": "/ And nobody sees it *fall.*",
+   "after": 0.45,
+   "shot": "The drop swells under his nose. Next card: it has already landed, and he has gone.",
+   "art": {
+    "name": "pitch",
+    "before": {
+     "drop": 0.75,
+     "prof": 150
+    },
+    "after": {
+     "drop": 0.1,
+     "fell": true,
+     "pool": 0,
+     "prof": null
+    }
+   }
+  },
+  {
+   "id": "d4",
+   "kind": "meme",
+   "picture": "house",
+   "look": [
+    0.487,
+    0.592,
+    4.4
+   ],
+   "text": "me checking if it dripped yet",
+   "say": "So the *next* professor takes over. / He's going to *see* one.",
+   "quip": "/ He *checks.* // And he *checks.*",
+   "after": 0.4,
+   "shot": "A painting of someone peering through a window, captioned like a meme."
+  },
+  {
+   "id": "d5",
+   "kind": "fact",
+   "badge": "1979",
+   "text": "One Sunday he stays home. [[It drips.]]",
+   "say": "Nineteen seventy *nine.* One Sunday, / he stays *home.* // It *drips.*",
+   "after": 0.6,
+   "shot": "A calendar says Sunday. The drop looks around, then lets go.",
+   "art": {
+    "name": "pitch",
+    "before": {
+     "drop": 1,
+     "pool": 0.8,
+     "prop": "calendar"
+    },
+    "after": {
+     "fell": true
+    }
+   }
+  },
+  {
+   "id": "d6",
+   "kind": "fact",
+   "badge": "1988",
+   "text": "He goes for a drink. Five minutes. [[It drips.]]",
+   "say": "Nineteen eighty *eight.* He goes to get a drink. / *Five* minutes. // It *drips.*",
+   "after": 0.6,
+   "shot": "\"Back in 5.\" The drop takes its chance.",
+   "art": {
+    "name": "pitch",
+    "before": {
+     "drop": 1,
+     "pool": 1,
+     "prop": "cup"
+    },
+    "after": {
+     "fell": true
+    }
+   }
+  },
+  {
+   "id": "d7",
+   "kind": "fact",
+   "badge": "2000",
+   "text": "He points a camera at it. The power goes out. [[It drips.]]",
+   "say": "Two *thousand.* / He points a *camera* at it. The power goes *out.* /// ...Yep.",
+   "after": 0.7,
+   "shot": "A camera is watching. The lights go out.",
+   "art": {
+    "name": "pitch",
+    "before": {
+     "drop": 1,
+     "pool": 1.2,
+     "prop": "camera"
+    },
+    "after": {
+     "fell": true,
+     "dark": true
+    }
+   }
+  },
+  {
+   "id": "d8",
+   "kind": "fact",
+   "badge": "2014",
+   "text": "Three cameras. It is finally caught. It lands [[without falling.]]",
+   "say": "Twenty fourteen. *Three* cameras. / And they finally *get* it! // The drop comes down so gently, it just sort of... / *sits.*",
+   "after": 0.9,
+   "shot": "Three cameras. The music drops out. The drop settles onto the pile and closes its eyes.",
+   "art": {
+    "name": "pitch",
+    "before": {
+     "drop": 0.95,
+     "pool": 1.3,
+     "prop": "cameras"
+    },
+    "after": {
+     "drop": 1.18,
+     "pool": 1.5,
+     "asleep": true
+    }
+   }
+  },
+  {
+   "id": "d9",
+   "kind": "fact",
+   "badge": "RIGHT NOW",
+   "text": "Drop number ten is on its way. [[You can watch.]]",
+   "say": "And drop number *ten* / is on its way right *now.*",
+   "quip": "// Bring *snacks.*",
+   "after": 0.6,
+   "shot": "A new drop, a patient professor, and popcorn.",
+   "art": {
+    "name": "pitch",
+    "before": {
+     "drop": 0.3,
+     "pool": 1.5,
+     "prof": 150
+    },
+    "after": {
+     "prop": "popcorn"
+    }
+   }
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "text": "what would you wait eight years for?",
+   "foot": "Read by an AI voice. Sources in the description.",
+   "say": "So. / What would *you* wait eight years for?",
+   "after": 1.2,
+   "shot": "Dark end card with the question for the comments."
+  }
+ ],
+ "post": {
+  "hook": "It drips about once a decade, and it always knows when you look away.",
+  "made": "Voice: Kokoro (AI). Script and edit: made with AI. The experiment is real and still running.",
+  "studies": [
+   [
+    "The University of Queensland, the pitch drop explained",
+    "https://news.uq.edu.au/2014-11-10-explainer-pitch-drop-experiment"
+   ],
+   [
+    "The University of Queensland, the ninth drop",
+    "https://news.uq.edu.au/2014-04-17-pitch-drop-touches-down-oh-so-gently"
+   ],
+   [
+    "Smithsonian Magazine",
+    "https://www.smithsonianmag.com/smart-news/physicists-have-been-waiting-for-this-painfully-slow-experiment-for-nearly-86-years-46953806/"
+   ]
+  ],
+  "tags": [
+   "science",
+   "true story",
+   "curious facts",
+   "physics"
+  ]
+ }
+}

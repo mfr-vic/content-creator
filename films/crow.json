@@ -1,0 +1,242 @@
+{
+ "format": "explainer",
+ "scene": "crow.html",
+ "title": "The crow, the jar, and the scientists who checked",
+ "voice": {
+  "voice": "af_bella",
+  "speed": 1.03,
+  "range": 1.3
+ },
+ "lines": [
+  {
+   "id": "reach",
+   "say": "How do you get a drink out of a jar, / when your beak won't *reach?*",
+   "after": 0.6,
+   "shot": "Shadow theatre. A crow stands on a glass jar against a huge sun, beak in the neck, the water far below."
+  },
+  {
+   "id": "once",
+   "say": "There's a very old story about a thirsty *crow.* She's been flying all *day.* / And she finds a jar.",
+   "after": 0.35,
+   "shot": "She crosses the hills, sees the jar, and lands."
+  },
+  {
+   "id": "bottom",
+   "say": "There *is* water in it. // Way down at the *bottom.*",
+   "after": 0.5,
+   "shot": "The jar turns to glass for a moment. A thin blue line, far below the beak."
+  },
+  {
+   "id": "push",
+   "say": "She pushes it. / It won't *budge.* // She shouts at it. / That doesn't help *either.*",
+   "after": 0.6,
+   "shot": "One big shove, nothing. One big caw, nothing."
+  },
+  {
+   "id": "stone",
+   "say": "So she picks up a stone. // [plop]",
+   "after": 0.4,
+   "shot": "A stone, held over the rim, dropped."
+  },
+  {
+   "id": "tiny",
+   "say": "And the water comes up. / A *tiny* bit.",
+   "after": 0.5,
+   "shot": "The blue line rises by a finger."
+  },
+  {
+   "id": "again",
+   "say": "Another stone. [plop] / Another. [plop] / Another.",
+   "after": 0.35,
+   "shot": "The same move, faster. Behind her the sun slides down the sky."
+  },
+  {
+   "id": "drink",
+   "say": "And by evening, / she has a *drink.*",
+   "after": 0.9,
+   "shot": "The first stars. She drinks. The music rests."
+  },
+  {
+   "id": "lab",
+   "say": "Nice story. / But would it *work?* // In two thousand nine, scientists gave four *rooks* a tube of water, a floating worm, / and a pile of *stones.*",
+   "after": 0.4,
+   "shot": "The shadow puppets change sets: a clean white lab, a clear tube, a wriggling worm."
+  },
+  {
+   "id": "worm",
+   "say": "All *four* of them got the worm.",
+   "after": 0.5,
+   "shot": "Plop, plop, and up it comes. A very proud bird."
+  },
+  {
+   "id": "big",
+   "say": "And when they could choose, they learned to pick the *big* stones. / *Less* work.",
+   "after": 0.6,
+   "shot": "Small stone, big stone. The bird looks at both, then at us."
+  },
+  {
+   "id": "today",
+   "say": "So if something is out of *reach* today, / you don't need a longer *beak.*",
+   "after": 0.4,
+   "shot": "A child's room. A cookie jar on a high shelf, and one book on the floor."
+  },
+  {
+   "id": "more",
+   "say": "You just need / *one* more stone.",
+   "after": 0.5,
+   "shot": "Another book. Another. A small hand reaches the jar."
+  },
+  {
+   "id": "plop",
+   "say": "[plop]",
+   "after": 1.5,
+   "shot": "Back to the first picture. The jar is full, and the crow looks at us."
+  }
+ ],
+ "hush": [
+  [
+   "drink",
+   "drink",
+   1.4
+  ],
+  [
+   "plop",
+   0,
+   1.6
+  ]
+ ],
+ "sounds": [
+  [
+   "reach",
+   0,
+   "crickets",
+   0.07
+  ],
+  [
+   "once",
+   0,
+   "flap",
+   0.3
+  ],
+  [
+   "once",
+   "flying",
+   "flap",
+   0.3
+  ],
+  [
+   "push",
+   "pushes",
+   "thud",
+   0.4
+  ],
+  [
+   "push",
+   "shouts",
+   "caw",
+   0.3
+  ],
+  [
+   "tiny",
+   "up",
+   "pop",
+   0.16
+  ],
+  [
+   "again",
+   "another#3",
+   "plop",
+   0.55,
+   0.45
+  ],
+  [
+   "drink",
+   "evening",
+   "crickets",
+   0.07
+  ],
+  [
+   "drink",
+   "drink",
+   "ding",
+   0.12,
+   0.3
+  ],
+  [
+   "lab",
+   "work",
+   "whoosh",
+   0.2
+  ],
+  [
+   "lab",
+   "stones",
+   "pops",
+   0.16
+  ],
+  [
+   "worm",
+   "all",
+   "plop",
+   0.32
+  ],
+  [
+   "worm",
+   "them",
+   "plop",
+   0.32
+  ],
+  [
+   "worm",
+   "worm",
+   "fanfare",
+   0.18
+  ],
+  [
+   "big",
+   "big",
+   "thud",
+   0.4
+  ],
+  [
+   "more",
+   "one",
+   "pop",
+   0.16
+  ],
+  [
+   "more",
+   "stone",
+   "ding",
+   0.12
+  ]
+ ],
+ "notes": [
+  [
+   "lab",
+   "two",
+   "today",
+   "Bird and Emery, Current Biology, 2009"
+  ]
+ ],
+ "post": {
+  "hook": "Aesop told this one more than two thousand years ago. Then somebody tested it.",
+  "made": "Voice: Kokoro (AI). Script and animation: made with AI. The fable is Aesop's and the experiment is real.",
+  "studies": [
+   [
+    "Cambridge University on the rooks",
+    "https://cam.ac.uk/node/24286"
+   ],
+   [
+    "National Geographic on the experiment",
+    "https://www.nationalgeographic.com/science/article/confirming-aesop-rooks-use-stones-to-raise-the-level-of-water-in-a-pitcher"
+   ]
+  ],
+  "tags": [
+   "fable",
+   "animals",
+   "true story",
+   "curious facts"
+  ]
+ }
+}

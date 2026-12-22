@@ -1,0 +1,16 @@
+# Use Python 3.10, 3.11 or 3.12. misaki, which works out pronunciation, does not install on 3.13.
+kokoro-onnx==0.6.1
+onnx>=1.17
+onnxruntime>=1.20
+misaki==0.9.4          # without its [en] extra, which pulls in PyTorch for nothing
+spacy>=3.8,<3.9
+num2words
+addict
+regex
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+soundfile==0.14.0
+scipy>=1.13
+opencv-python-headless>=4.10
+numpy>=2.0
+Pillow>=11
+pytest

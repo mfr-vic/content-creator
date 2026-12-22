@@ -1,0 +1,22 @@
+# made by the program: safe to delete, rebuilt on the next run
+work/
+dist/
+__pycache__/
+.pytest_cache/
+
+# installed from requirements.txt and package-lock.json
+.venv/
+node_modules/
+
+# yours, or licensed in a way that does not allow sharing the files
+media/
+sounds/local/
+voice/
+.env
+
+# left by editors and operating systems
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

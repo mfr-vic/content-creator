@@ -1,0 +1,9 @@
+{
+ "name": "content-creator",
+ "private": true,
+ "type": "module",
+ "description": "Draws the cards and films the 3D pages",
+ "dependencies": {
+  "playwright": "1.63.0"
+ }
+}

@@ -1,0 +1,399 @@
+{
+ "format": "explainer",
+ "scene": "lighthouse.html",
+ "title": "Como se constrói um farol?",
+ "voice": {
+  "voice": "beatriz",
+  "speed": 1.07,
+  "range": 1.15
+ },
+ "lines": [
+  {
+   "id": "fire",
+   "say": "Se você acende uma *fogueira* na praia, isso não é um farol. // É um *churrasco.*",
+   "cues": {
+    "barbecue": "churrasco"
+   },
+   "after": 0.32,
+   "shot": "Noite. Otto ao lado da fogueira, muito satisfeito, com uma salsicha no espeto."
+  },
+  {
+   "id": "hidden",
+   "say": "O navio lá longe nem *vê* o fogo. // [crunch] / E lá se vai o navio.",
+   "after": 0.7,
+   "shot": "Do mar, uma pedra escura esconde o fogo. Um barquinho vai direto nas rochas."
+  },
+  {
+   "id": "tower",
+   "say": "Então você põe o fogo lá no *alto.* / Agora dá pra ver a *quilômetros* de distância. Essa é a *torre.*",
+   "cues": {
+    "up": "lá",
+    "now": "agora"
+   },
+   "after": 0.28,
+   "shot": "A fita volta. Uma torre cresce debaixo do fogo."
+  },
+  {
+   "id": "wind",
+   "say": "Mas lá em cima *venta.* // [poof] / E lá se vai o navio.",
+   "cues": {
+    "windy": "venta",
+    "there#2": "lá#2"
+   },
+   "after": 0.7,
+   "shot": "Otto se agarra no topo. A chama inclina e apaga. Crac."
+  },
+  {
+   "id": "glass",
+   "say": "Então você constrói uma salinha de *vidro* em volta. / Essa é a *lanterna.*",
+   "cues": {
+    "glass": "vidro",
+    "around": "volta"
+   },
+   "after": 0.28,
+   "shot": "A fita volta. Vidros e um telhado vermelho se encaixam. A chama fica firme."
+  },
+  {
+   "id": "spill",
+   "say": "Mas a chama brilha pra *todo* lado. / Pra cima, nas *gaivotas.* / Pra baixo, nos seus *pés.* // E lá se vai o navio.",
+   "cues": {
+    "every": "todo",
+    "gulls": "gaivotas",
+    "feet": "pés",
+    "there": "lá"
+   },
+   "after": 0.7,
+   "shot": "Luz pra todo lado, menos pro mar. Uma gaivota aperta os olhos. Crac."
+  },
+  {
+   "id": "lens",
+   "say": "Então você cerca a chama com anéis de *vidro,* que curvam a luz num único *feixe.* / É a lente de *Fresnel.*",
+   "cues": {
+    "rings": "anéis",
+    "bend": "curvam"
+   },
+   "after": 0.24,
+   "shot": "Em corte. Anéis de vidro cercam a chama e os raios soltos se alinham."
+  },
+  {
+   "id": "far",
+   "say": "A primeira podia ser vista a mais de *trinta* quilômetros.",
+   "after": 0.42,
+   "shot": "Plano aberto. Um feixe forte vai até o horizonte."
+  },
+  {
+   "id": "which",
+   "say": "Só que agora todos os faróis são *iguais.* O capitão confunde o seu com o *próximo.* // E lá se vai / o *navio.*",
+   "cues": {
+    "next": "próximo",
+    "ship": "navio"
+   },
+   "after": 0.77,
+   "shot": "O capitão vira o mapa pra um lado e pro outro. Três luzes iguais. Crac."
+  },
+  {
+   "id": "spin",
+   "say": "Então você faz a lente *girar.* / Agora, de longe, ela *pisca.* E cada farol pisca no seu próprio *ritmo.*",
+   "cues": {
+    "turn": "girar",
+    "now": "agora"
+   },
+   "after": 0.35,
+   "shot": "A fita volta. A lente gira e os feixes varrem o mar."
+  },
+  {
+   "id": "count",
+   "say": "Por isso os marinheiros contam os segundos entre os *lampejos.* / Estão lendo o *nome* dele.",
+   "after": 0.42,
+   "shot": "A luz passa no rosto do capitão. Ele conta nos dedos e o barco desvia das pedras."
+  },
+  {
+   "id": "done",
+   "say": "Parabéns! / Você construiu um *farol.* // E o capitão / quer um barco *novo.*",
+   "cues": {
+    "captain": "capitão"
+   },
+   "after": 0.7,
+   "shot": "Amanhece. Otto comemora. O capitão, de braços cruzados, ao lado de um barco todo remendado."
+  },
+  {
+   "id": "vote",
+   "say": "E agora, o que o Otto constrói? / Uma *ponte,* / ou um *submarino?*",
+   "cues": {
+    "bridge": "ponte",
+    "submarine": "submarino"
+   },
+   "after": 1.12,
+   "shot": "Otto pesa uma mão contra a outra. Duas opções aparecem."
+  }
+ ],
+ "tags": [
+  [
+   "tower",
+   "torre",
+   "wind",
+   "TORRE"
+  ],
+  [
+   "glass",
+   "lanterna",
+   "spill",
+   "LANTERNA"
+  ],
+  [
+   "lens",
+   "fresnel",
+   "far",
+   "LENTE DE FRESNEL"
+  ],
+  [
+   "spin",
+   "ritmo",
+   "count",
+   "RITMO PRÓPRIO"
+  ]
+ ],
+ "hud": [
+  [
+   "hidden",
+   "crunch",
+   "NAVIOS PERDIDOS  1"
+  ],
+  [
+   "wind",
+   "lá#2",
+   "NAVIOS PERDIDOS  2"
+  ],
+  [
+   "spill",
+   "lá",
+   "NAVIOS PERDIDOS  3"
+  ],
+  [
+   "which",
+   "lá",
+   "NAVIOS PERDIDOS  4"
+  ],
+  [
+   "done",
+   0,
+   ""
+  ]
+ ],
+ "rewind": [
+  "tower",
+  "glass",
+  "lens",
+  "spin"
+ ],
+ "choice": [
+  "vote",
+  "ponte",
+  "1  PONTE",
+  "submarino",
+  "2  SUBMARINO"
+ ],
+ "hush": [
+  [
+   "hidden",
+   "crunch",
+   1.6
+  ],
+  [
+   "wind",
+   "poof",
+   1.8
+  ],
+  [
+   "spill",
+   "e",
+   1.6
+  ],
+  [
+   "which",
+   "e",
+   1.8
+  ]
+ ],
+ "sounds": [
+  [
+   "fire",
+   0,
+   "crackle",
+   0.16
+  ],
+  [
+   "fire",
+   0,
+   "waves",
+   0.13
+  ],
+  [
+   "fire",
+   "churrasco",
+   "pop",
+   0.18
+  ],
+  [
+   "hidden",
+   0,
+   "waves",
+   0.13
+  ],
+  [
+   "tower",
+   "lá",
+   "whoosh",
+   0.22
+  ],
+  [
+   "tower",
+   "alto",
+   "thud",
+   0.4
+  ],
+  [
+   "wind",
+   0,
+   "wind",
+   0.22
+  ],
+  [
+   "wind",
+   "lá#2",
+   "crunch",
+   0.32
+  ],
+  [
+   "glass",
+   "vidro",
+   "pops",
+   0.2
+  ],
+  [
+   "glass",
+   "lanterna",
+   "ding",
+   0.12
+  ],
+  [
+   "spill",
+   0,
+   "crackle",
+   0.16
+  ],
+  [
+   "spill",
+   "lá",
+   "crunch",
+   0.32
+  ],
+  [
+   "spill",
+   "gaivotas",
+   "gulls",
+   0.2,
+   -0.1
+  ],
+  [
+   "lens",
+   "anéis",
+   "clinks",
+   0.22
+  ],
+  [
+   "lens",
+   "curvam",
+   "whoosh",
+   0.22
+  ],
+  [
+   "lens",
+   "fresnel",
+   "ding",
+   0.12
+  ],
+  [
+   "far",
+   0,
+   "whoosh",
+   0.22
+  ],
+  [
+   "which",
+   "lá",
+   "crunch",
+   0.32
+  ],
+  [
+   "spin",
+   "girar",
+   "ticks",
+   0.3
+  ],
+  [
+   "count",
+   0,
+   "waves",
+   0.13
+  ],
+  [
+   "count",
+   "segundos",
+   "ticks",
+   0.3
+  ],
+  [
+   "done",
+   0,
+   "fanfare",
+   0.2
+  ],
+  [
+   "vote",
+   "ponte",
+   "pop",
+   0.18
+  ],
+  [
+   "vote",
+   "submarino",
+   "pop",
+   0.18
+  ]
+ ],
+ "notes": [
+  [
+   "far",
+   0,
+   "which",
+   "Cordouan, França, 1823"
+  ],
+  [
+   "count",
+   0,
+   "done",
+   "Os marinheiros chamam esse padrão de característica"
+  ]
+ ],
+ "post": {
+  "hook": "Foram quatro navios até dar certo. O que o Otto deve construir agora: uma ponte ou um submarino?",
+  "made": "Voz: Canora (IA). Roteiro e animação: feitos com IA. Otto é um personagem original. Simplificado pra ficar divertido, então não navegue por este vídeo.",
+  "tags": [
+   "farol",
+   "como funciona",
+   "engenharia",
+   "animação"
+  ],
+  "studies": [
+   [
+    "Cordouan lighthouse, the first Fresnel lens",
+    "https://cordouan.culture.gouv.fr/en/cordouans-first-lens"
+   ],
+   [
+    "US National Park Service, the Fresnel lens",
+    "https://www.nps.gov/articles/fresnel-lens.htm"
+   ]
+  ]
+ }
+}

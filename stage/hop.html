@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Inter;font-weight:600;src:url(Inter-SemiBold.otf)}@font-face{font-family:Inter;font-weight:700 900;src:url(Inter-Bold.otf)}body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1080" height="860"></canvas>
+<script type="module">
+// An original bunny-hop course. Everything is a function of time, so any frame can be drawn on its own.
+import * as T from './three.module.js';
+const W=1080,H=860,HOP=.64,cv=document.getElementById('c');
+let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const r=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setSize(W,H,false);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;
+const s=new T.Scene();s.fog=new T.Fog(0xbfd9ea,45,190);
+const cam=new T.PerspectiveCamera(74,W/H,.05,600);
+function tex(w,h,f,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;t.colorSpace=T.SRGBColorSpace;return t}
+function grit(x,w,h,n,a){for(let i=0;i<n;i++){x.fillStyle=`rgba(${R()>.5?'255,255,255':'0,0,0'},${R()*a})`;x.fillRect(R()*w,R()*h,1+R()*3,1+R()*3)}}
+const concrete=(base,line)=>(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);grit(x,w,h,5200,.09);for(let i=0;i<14;i++){x.fillStyle=`rgba(0,0,0,${.02+R()*.04})`;x.beginPath();x.ellipse(R()*w,R()*h,20+R()*70,10+R()*40,R()*3,0,7);x.fill()}x.strokeStyle=line;x.lineWidth=5;x.strokeRect(0,0,w,h);x.strokeStyle='rgba(0,0,0,.16)';x.lineWidth=2;x.beginPath();x.moveTo(w/2,0);x.lineTo(w/2,h);x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke()};
+const wood=(x,w,h)=>{for(let i=0;i<4;i++){const v=118+R()*26;x.fillStyle=`rgb(${v+38},${v},${v-44})`;x.fillRect(0,i*h/4,w,h/4);for(let k=0;k<26;k++){x.strokeStyle=`rgba(60,34,10,${.05+R()*.13})`;x.beginPath();const y=i*h/4+R()*h/4;x.moveTo(0,y);x.bezierCurveTo(w/3,y+R()*7-3,w/1.5,y+R()*7-3,w,y);x.stroke()}x.fillStyle='rgba(0,0,0,.4)';x.fillRect(0,i*h/4,w,3)}x.strokeStyle='#5b3b1c';x.lineWidth=22;x.strokeRect(0,0,w,h);x.lineWidth=16;x.beginPath();x.moveTo(0,0);x.lineTo(w,h);x.stroke()};
+const M=(m,o={})=>new T.MeshStandardMaterial({map:m,roughness:.9,...o});
+const tops=[['#e8835a','#fff1e4'],['#3fb3a6','#e8fffb'],['#e6b945','#fff8df'],['#6d8ce0','#eef2ff']].map(([a,b])=>M(tex(256,256,concrete(a,b))));
+const side=M(tex(256,256,concrete('#8f8a80','rgba(0,0,0,.35)'))),crate=M(tex(256,256,wood)),wall=M(tex(512,512,concrete('#b9a88d','rgba(70,50,30,.5)'),5,5)),wall2=M(tex(512,512,concrete('#a58f78','rgba(70,50,30,.5)'),4,6));
+// sky
+const sky=new T.Mesh(new T.SphereGeometry(400,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 p;float h(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5);}float n(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float q(vec2 v){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(v);v*=2.1;a*=.5;}return s;}
+void main(){float y=max(p.y,0.);vec3 c=mix(vec3(.80,.89,.95),vec3(.20,.47,.80),pow(y,.55));vec2 u=p.xz/(y+.12);float k=smoothstep(.48,.78,q(u*1.3+4.));c=mix(c,vec3(1.),k*smoothstep(.02,.25,p.y)*.9);float d=max(dot(p,normalize(vec3(.5,.62,.35))),0.);c+=vec3(1.,.85,.6)*(pow(d,300.)*2.+pow(d,8.)*.13);gl_FragColor=vec4(c,1.);}`}));s.add(sky);
+s.add(new T.HemisphereLight(0xcfe6ff,0x8a7452,1.5));const sun=new T.DirectionalLight(0xfff0d2,3.1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:110});sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;s.add(sun,sun.target);
+const box=(w,h,d,m,x,y,z,ry=0)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.rotation.y=ry;b.castShadow=b.receiveShadow=true;s.add(b);return b};
+// the run: each hop turns one way while strafing, like a player holding A or D
+const N=130,hops=[];let x=0,y=0,z=0,a=0,drift=0;
+for(let i=0;i<N;i++){const dir=i%2?1:-1;if(i%7==0)drift=(R()-.5)*.26;const turn=dir*(.34+R()*.2)+drift,len=5.5+R()*1.0,dy=(R()<.35?.55:R()<.5?-.5:0);const pts=[];let hx=x,hz=z,ha=a;for(let k=0;k<=24;k++){pts.push([hx,hz,ha]);ha+=turn/24;hx+=-Math.sin(ha)*len/24;hz+=-Math.cos(ha)*len/24}
+ hops.push({pts,y0:y,y1:y+dy,dir,x,z,a,speed:250+Math.round(len*26+Math.min(i,40)*1.8)});x=hx;z=hz;a=ha;y+=dy}
+const clear=(x,z,q)=>hops.every(k=>Math.hypot(k.x-x,k.z-z)>q);
+hops.forEach((h,i)=>{const big=i%9==0,w=big?5:2.1+R()*1.1,d=big?5:2.1+R()*1.1,t=.5+R()*.4;
+ if(!big&&R()<.24){box(2,2,2,crate,h.x,h.y0-1,h.z,h.a+R());if(R()<.5)box(2,2,2,crate,h.x+.2,h.y0-3,h.z-.1,h.a+R())}
+ else{const m=tops[Math.floor(i/9)%4];const b=box(w,t,d,[side,side,m,side,side,side],h.x,h.y0-t/2,h.z,h.a);if(R()<.5)box(.5,14,.5,side,h.x,h.y0-t-7,h.z,h.a)}
+ if(i%2==0){const e=R()>.5?1:-1,q=9+R()*12,X=h.x+Math.cos(h.a)*q*e,Z=h.z-Math.sin(h.a)*q*e,w=3+R()*5,d=3+R()*5;if(clear(X,Z,Math.hypot(w,d)/2+2.6))box(w,12+R()*26,d,R()>.5?wall:wall2,X,h.y0-6+R()*7,Z,h.a+(R()-.5)*.6)}
+ if(i%6==3){const g=new T.Vector3(h.x,0,h.z),c=Math.cos(h.a),n=Math.sin(h.a);box(.9,9,.9,wall,g.x+c*3.6,h.y0+1.5,g.z-n*3.6,h.a);box(.9,9,.9,wall,g.x-c*3.6,h.y0+1.5,g.z+n*3.6,h.a);box(8.3,1.1,1.1,tops[(i/6|0)%4],g.x,h.y0+6.2,g.z,h.a)}
+ if(i%5==2){for(let k=0;k<3;k++){const e=R()>.5?1:-1,q=5+R()*6,X=h.x+Math.cos(h.a)*q*e,Z=h.z-Math.sin(h.a)*q*e;if(clear(X,Z,2.8))box(1.4,1.4,1.4,crate,X,h.y0-1+R()*3,Z,R()*3)}}});
+for(let i=0;i<46;i++){const h=hops[(R()*N)|0],q=60+R()*70,g=R()*7;const X=h.x+Math.cos(g)*q,Z=h.z+Math.sin(g)*q;if(clear(X,Z,34))box(14+R()*22,40+R()*60,14+R()*22,R()>.5?wall:wall2,X,h.y0-22+R()*8,Z,R()*3)}
+const sea=new T.Mesh(new T.PlaneGeometry(1400,1400),new T.MeshStandardMaterial({color:0x2f86a3,roughness:.25,metalness:.1}));sea.rotation.x=-Math.PI/2;sea.position.y=-24;s.add(sea);
+// what you hold in this game is a banana
+const vm=new T.Group();cam.add(vm);s.add(cam);
+{const c=new T.CatmullRomCurve3([[0,-.13,0],[.035,-.05,-.03],[.045,.05,-.05],[.02,.15,-.045],[-.03,.22,-.02]].map(p=>new T.Vector3(...p)));const g=new T.TubeGeometry(c,48,.034,14);const P=g.attributes.position,q=new T.Vector3();for(let i=0;i<=48;i++){const u=i/48,k=Math.min(1,Math.min(u/.16,(1-u)/.16)),f=.32+.68*Math.sqrt(Math.max(0,k)),o=c.getPointAt(u);for(let j=0;j<=14;j++){const n=i*15+j;q.fromBufferAttribute(P,n).sub(o).multiplyScalar(f).add(o);P.setXYZ(n,q.x,q.y,q.z)}}g.computeVertexNormals();
+ vm.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0xf2c81f,roughness:.5})));const st=new T.Mesh(new T.CylinderGeometry(.010,.014,.05,8),new T.MeshStandardMaterial({color:0x5b4a1c}));st.position.set(-.047,.243,-.01);st.rotation.z=.6;vm.add(st);
+ const sk=new T.MeshStandardMaterial({color:0xc98d66,roughness:.7}),sl=new T.MeshStandardMaterial({color:0x2c3f63,roughness:.95});const cap=(rr,l,m,p,ro)=>{const e=new T.Mesh(new T.CapsuleGeometry(rr,l,6,14),m);e.position.set(...p);e.rotation.set(...ro);vm.add(e)};
+ for(let i=0;i<4;i++)cap(.0165,.062,sk,[.012,-.112+i*.032,.036-i*.004],[0,.25,1.5]);cap(.018,.06,sk,[-.030,-.02,.006],[.5,0,-.5]);cap(.046,.05,sk,[.048,-.075,.045],[.3,0,.25]);cap(.040,.10,sk,[.085,-.16,.13],[.95,0,.35]);cap(.062,.34,sl,[.135,-.31,.34],[.95,0,.35])}
+vm.traverse(o=>{if(o.isMesh)o.castShadow=false});
+const hud=document.createElement('canvas');hud.width=W;hud.height=H;const g=hud.getContext('2d');const out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d');
+const lerp=(a,b,k)=>a+(b-a)*k;
+function state(t){const i=Math.floor(t/HOP),u=t/HOP-i,h=hops[i],k=u*24,j=Math.min(23,k|0),f=k-j,p=h.pts[j],q=h.pts[j+1];return{i,u,h,x:lerp(p[0],q[0],f),z:lerp(p[1],q[1],f),a:lerp(p[2],q[2],f),y:lerp(h.y0,h.y1,u)+4*1.05*u*(1-u)}}
+window.start=()=>Promise.all([600,700].map(w=>document.fonts.load(w+' 30px Inter')));  // the timer and the speed use different files
+window.frame=t=>{const c=state(t+2),n=state(t+2.22);const yaw=lerp(c.a,n.a,.55),land=Math.exp(-c.u*9)*.09;
+ const wob=Math.sin(t*2.3)*.008+Math.sin(t*5.1+1)*.004;cam.position.set(c.x,c.y+1.62-land,c.z);cam.rotation.order='YXZ';cam.rotation.set(-.13+wob-.05*Math.sin(c.u*3.14)*.6,yaw+Math.sin(t*3.7)*.006,c.h.dir*Math.sin(c.u*3.14)*.012);
+ const sw=-(n.a-c.a)*.10;vm.position.set(.235+sw*.5,-.205-land*.5+Math.sin(c.u*3.14)*.012,-.43);vm.rotation.set(-.15+land,.35+sw,-.12);
+ sun.position.set(c.x+26,c.y+40,c.z+18);sun.target.position.set(c.x-Math.sin(yaw)*9,c.y,c.z-Math.cos(yaw)*9);sky.position.copy(cam.position);sea.position.x=c.x;sea.position.z=c.z;
+ r.render(s,cam);o.drawImage(cv,0,0);
+ g.clearRect(0,0,W,H);g.lineCap='butt';g.strokeStyle='#54ff6a';g.lineWidth=4;const X=W/2,Y=H/2;g.beginPath();for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){g.moveTo(X+dx*7,Y+dy*7);g.lineTo(X+dx*20,Y+dy*20)}g.stroke();
+ g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=6;g.fillStyle='#fff';g.textAlign='center';g.font='700 54px Inter';const v=Math.round(c.h.speed+Math.sin(c.u*3.14)*9);g.fillText(v,X,H-150);
+ g.textAlign='left';g.font='600 30px "Inter"';const tt=t+31.4;g.fillText(`0${tt/60|0}:${(tt%60).toFixed(2).padStart(5,'0')}`,36,H-70);g.fillText(`jumps ${c.i+46}`,36,H-34);
+ const key=(l,x0,y0,on)=>{g.shadowBlur=0;g.fillStyle=on?'rgba(255,255,255,.92)':'rgba(0,0,0,.38)';g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2.5;g.beginPath();g.roundRect(x0,y0,l.length>1?142:44,44,7);g.fill();g.stroke();g.fillStyle=on?'#111':'#fff';g.font='700 24px Inter';g.textAlign='center';g.fillText(l,x0+(l.length>1?71:22),y0+31)};
+ const kx=X-71,ky=H-128;key('A',kx,ky,c.h.dir>0&&c.u>.08);key('S',kx+49,ky,false);key('D',kx+98,ky,c.h.dir<0&&c.u>.08);key('SPACE',kx,ky+50,c.u<.12||c.u>.93);
+ o.drawImage(hud,0,0)};
+window.shot=()=>out.toDataURL('image/jpeg',.93);</script>

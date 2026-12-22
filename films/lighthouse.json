@@ -1,0 +1,359 @@
+{
+ "format": "explainer",
+ "scene": "lighthouse.html",
+ "title": "How do you build a lighthouse?",
+ "voice": {
+  "voice": "af_bella",
+  "speed": 1.07,
+  "range": 1.3
+ },
+ "lines": [
+  {
+   "id": "fire",
+   "say": "If you light a *fire* on a beach, you don't have a lighthouse. // You have a *barbecue.*",
+   "after": 0.32,
+   "shot": "Night. Otto beside a campfire, very pleased, sausage on a stick."
+  },
+  {
+   "id": "hidden",
+   "say": "The ship out there can't even *see* it. // [crunch] / And there goes the ship.",
+   "after": 0.7,
+   "shot": "From the water: a dark hump of rock hides the fire. A small boat sails straight into the stones."
+  },
+  {
+   "id": "tower",
+   "say": "So you lift the fire up *high.* / Now it shows from *miles* away. That's the *tower.*",
+   "after": 0.28,
+   "shot": "Rewind. A tower shoots up under the fire. The camera climbs with it."
+  },
+  {
+   "id": "wind",
+   "say": "But up there, it's *windy.* // [poof] / And there goes the ship.",
+   "after": 0.7,
+   "shot": "Otto clings to the top. The flame leans, then goes out. Crunch."
+  },
+  {
+   "id": "glass",
+   "say": "So you build a little glass room *around* it. / That's the *lantern* room.",
+   "after": 0.28,
+   "shot": "Rewind. Glass panes and a red roof snap into place. The flame stands still."
+  },
+  {
+   "id": "spill",
+   "say": "But a flame shines in *every* direction. / Up at the *gulls.* / Down at your *feet.* // And there goes the ship.",
+   "after": 0.7,
+   "shot": "Light spills everywhere except out to sea. A gull squints. Crunch."
+  },
+  {
+   "id": "lens",
+   "say": "So you wrap it in rings of *glass,* that bend the light into one flat *beam.* / That's a *Fresnel* lens.",
+   "after": 0.24,
+   "shot": "Cutaway. Glass rings slide in around the flame and the loose rays bend level."
+  },
+  {
+   "id": "far",
+   "say": "The first one could be seen from more than *thirty* kilometers.",
+   "after": 0.42,
+   "shot": "Wide. One bright beam runs all the way to the horizon."
+  },
+  {
+   "id": "which",
+   "say": "But now every lighthouse looks the *same.* The captain thinks yours is the *next* one. // And there goes / the *ship.*",
+   "after": 0.77,
+   "shot": "The captain turns his map one way, then the other. Three identical lights. Crunch."
+  },
+  {
+   "id": "spin",
+   "say": "So you make the lens *turn.* / Now, from far away, it *blinks.* And every lighthouse blinks to its own *rhythm.*",
+   "after": 0.35,
+   "shot": "Rewind. The lens turns and the beams sweep over the sea."
+  },
+  {
+   "id": "count",
+   "say": "That's why sailors count the seconds between *flashes.* / They're reading its *name.*",
+   "after": 0.42,
+   "shot": "Light crosses the captain's face. He counts on his fingers, and the boat slips past the rocks."
+  },
+  {
+   "id": "done",
+   "say": "Congratulations! / You built a *lighthouse.* // And the captain / would like a *new* boat.",
+   "after": 0.7,
+   "shot": "Sunrise. Otto cheers. The captain, arms folded, next to a boat that is mostly patches."
+  },
+  {
+   "id": "vote",
+   "say": "So, what should Otto build *next?* / A *bridge,* / or a *submarine?*",
+   "after": 1.12,
+   "shot": "Otto weighs one hand against the other. Two choices appear."
+  }
+ ],
+ "tags": [
+  [
+   "tower",
+   "tower",
+   "wind",
+   "TOWER"
+  ],
+  [
+   "glass",
+   "lantern",
+   "spill",
+   "LANTERN ROOM"
+  ],
+  [
+   "lens",
+   "fresnel",
+   "far",
+   "FRESNEL LENS"
+  ],
+  [
+   "spin",
+   "rhythm",
+   "count",
+   "ITS OWN RHYTHM"
+  ]
+ ],
+ "hud": [
+  [
+   "hidden",
+   "crunch",
+   "SHIPS LOST  1"
+  ],
+  [
+   "wind",
+   "there#2",
+   "SHIPS LOST  2"
+  ],
+  [
+   "spill",
+   "there",
+   "SHIPS LOST  3"
+  ],
+  [
+   "which",
+   "there",
+   "SHIPS LOST  4"
+  ],
+  [
+   "done",
+   0,
+   ""
+  ]
+ ],
+ "rewind": [
+  "tower",
+  "glass",
+  "lens",
+  "spin"
+ ],
+ "choice": [
+  "vote",
+  "bridge",
+  "1  BRIDGE",
+  "submarine",
+  "2  SUBMARINE"
+ ],
+ "hush": [
+  [
+   "hidden",
+   "crunch",
+   1.6
+  ],
+  [
+   "wind",
+   "poof",
+   1.8
+  ],
+  [
+   "spill",
+   "and",
+   1.6
+  ],
+  [
+   "which",
+   "and",
+   1.8
+  ]
+ ],
+ "sounds": [
+  [
+   "fire",
+   0,
+   "crackle",
+   0.16
+  ],
+  [
+   "fire",
+   0,
+   "waves",
+   0.13
+  ],
+  [
+   "fire",
+   "barbecue",
+   "pop",
+   0.18
+  ],
+  [
+   "hidden",
+   0,
+   "waves",
+   0.13
+  ],
+  [
+   "tower",
+   "up",
+   "whoosh",
+   0.22
+  ],
+  [
+   "tower",
+   "high",
+   "thud",
+   0.4
+  ],
+  [
+   "wind",
+   0,
+   "wind",
+   0.22
+  ],
+  [
+   "wind",
+   "there#2",
+   "crunch",
+   0.32
+  ],
+  [
+   "glass",
+   "glass",
+   "pops",
+   0.2
+  ],
+  [
+   "glass",
+   "lantern",
+   "ding",
+   0.12
+  ],
+  [
+   "spill",
+   0,
+   "crackle",
+   0.16
+  ],
+  [
+   "spill",
+   "there",
+   "crunch",
+   0.32
+  ],
+  [
+   "spill",
+   "gulls",
+   "gulls",
+   0.2,
+   -0.1
+  ],
+  [
+   "lens",
+   "rings",
+   "clinks",
+   0.22
+  ],
+  [
+   "lens",
+   "bend",
+   "whoosh",
+   0.22
+  ],
+  [
+   "lens",
+   "fresnel",
+   "ding",
+   0.12
+  ],
+  [
+   "far",
+   0,
+   "whoosh",
+   0.22
+  ],
+  [
+   "which",
+   "there",
+   "crunch",
+   0.32
+  ],
+  [
+   "spin",
+   "turn",
+   "ticks",
+   0.3
+  ],
+  [
+   "count",
+   0,
+   "waves",
+   0.13
+  ],
+  [
+   "count",
+   "seconds",
+   "ticks",
+   0.3
+  ],
+  [
+   "done",
+   0,
+   "fanfare",
+   0.2
+  ],
+  [
+   "vote",
+   "bridge",
+   "pop",
+   0.18
+  ],
+  [
+   "vote",
+   "submarine",
+   "pop",
+   0.18
+  ]
+ ],
+ "notes": [
+  [
+   "far",
+   0,
+   "which",
+   "Cordouan, France, 1823"
+  ],
+  [
+   "count",
+   0,
+   "done",
+   "Sailors call the pattern its characteristic"
+  ]
+ ],
+ "post": {
+  "hook": "It took four ships to get this right. What should Otto build next, a bridge or a submarine?",
+  "made": "Voice: Kokoro (AI). Script and animation: made with AI. Otto is an original character. Simplified for fun, so please do not navigate by it.",
+  "studies": [
+   [
+    "Cordouan lighthouse, the first Fresnel lens",
+    "https://cordouan.culture.gouv.fr/en/cordouans-first-lens"
+   ],
+   [
+    "US National Park Service, the Fresnel lens",
+    "https://www.nps.gov/articles/fresnel-lens.htm"
+   ]
+  ],
+  "tags": [
+   "lighthouse",
+   "how things work",
+   "engineering",
+   "animation"
+  ]
+ }
+}

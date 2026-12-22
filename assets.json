@@ -1,0 +1,16 @@
+{
+ "note": "Every painting used by the example films, with proof that it may be used freely.",
+ "assets": [
+  {
+   "id": "house",
+   "kind": "image",
+   "creator": "Gerhard Munthe",
+   "creator_died": 1929,
+   "title": null,
+   "url": "https://raw.githubusercontent.com/standardebooks/nathaniel-hawthorne_the-house-of-the-seven-gables/4174f4f50d0f83844881963a93f2b79ac3ff93d9/images/cover.source.jpg",
+   "evidence": "https://github.com/standardebooks/nathaniel-hawthorne_the-house-of-the-seven-gables/blob/4174f4f50d0f83844881963a93f2b79ac3ff93d9/LICENSE.md",
+   "rights": "public-domain",
+   "sha256": "b34ef2a90d6c10b052abb647c0f91eb97d4c38665e9e891228812b293a2d6e0d"
+  }
+ ]
+}
